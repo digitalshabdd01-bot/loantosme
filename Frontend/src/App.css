@@ -1,66 +1,66 @@
 #root {
-    overflow: hidden
+  overflow: hidden;
 }
 
 .container {
-    width: min(1440px, calc(100% - 150px));
-    margin-inline: auto
+  width: min(1440px, calc(100% - 150px));
+  margin-inline: auto;
 }
 
 .serif {
-    font-family: 'Playfair Display', Georgia, serif
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .eyebrow {
-    color: #087645;
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .11em;
-    margin: 0 0 8px
+  color: #087645;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  margin: 0 0 8px;
 }
 
 .button {
-    border: 0;
-    border-radius: 28px;
-    padding: 12px 22px;
-    font-weight: 700;
-    font-size: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: transform .2s, box-shadow .2s
+  border: 0;
+  border-radius: 28px;
+  padding: 12px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform .2s, box-shadow .2s;
 }
 
 .button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px #063f251f
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #063f251f;
 }
 
 .button.green {
-    color: #fff;
-    background: #007c49
+  color: #fff;
+  background: #007c49;
 }
 
 .button.coral {
-    color: #fff;
-    background: #ff644d
+  color: #fff;
+  background: #ff644d;
 }
 
 .button.outline {
-    color: #076b42;
-    background: transparent;
-    border: 1px solid #168053
+  color: #076b42;
+  background: transparent;
+  border: 1px solid #168053;
 }
 
 .text-link {
-    border: 0;
-    background: none;
-    color: #006c3c;
-    font-weight: 800;
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    padding: 0
+  border: 0;
+  background: none;
+  color: #006c3c;
+  font-weight: 800;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
 }
