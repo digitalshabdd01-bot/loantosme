@@ -50,8 +50,13 @@
 }
 
 .nav-links a {
-  font-size: 12px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
   white-space: nowrap;
 }
 
@@ -60,9 +65,9 @@
 }
 
 .chevron {
-  font-size: 17px;
-  margin-left: 4px;
-  line-height: 0;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .header-actions {
@@ -107,7 +112,7 @@
     gap: 12px;
   }
   .nav-links a {
-    font-size: 11px;
+    font-size: 13px;
   }
   .header-actions {
     gap: 6px;

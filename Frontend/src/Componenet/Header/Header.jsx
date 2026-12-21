@@ -9,7 +9,7 @@ export default function Header() {
       <a className="brand" href="#top" aria-label="Paisabazaar home">paisabazaar<span className="brand-reg">®</span>
         <span className="brand-swoosh" />
       </a>
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">{links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}{label !== 'Credit Score' && <span className="chevron">⌄</span>}</a>)}</nav>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">{links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}{label !== 'Credit Score' && <svg className="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}</a>)}</nav>
      
       <div className="header-actions">
 
