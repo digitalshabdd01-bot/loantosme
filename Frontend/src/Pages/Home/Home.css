@@ -780,9 +780,6 @@ main {
 }
 
 @media(max-width:760px) {
-  .container {
-    width: min(100% - 36px,600px);
-  }
   .hero-section {
     grid-template-columns: 1fr;
     padding-top: 32px;
@@ -1182,7 +1179,38 @@ main {
     text-align: center;
   }
 
+}
+
+@media (max-width: 500px) {
+  .products-section {
+    min-width: 0;
+  }
+
   .product-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .product-card h3 {
+    font-size: clamp(16px, 5vw, 21px);
+  }
+
+  .product-card img {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 280px) {
+  .product-grid, .calculator-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

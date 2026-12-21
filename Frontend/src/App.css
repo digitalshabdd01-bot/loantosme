@@ -77,3 +77,11 @@
     width: calc(100% - 36px);
   }
 }
+
+@media (max-width: 500px) {
+  .container {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    min-width: 0;
+  }
+}
