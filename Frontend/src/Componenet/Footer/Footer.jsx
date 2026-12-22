@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2025 Paisabazaar. All rights reserved.</span>
+        <span>© 2026 Paisabazaar. All rights reserved.</span>
         <div>
           <Link to="/#top">Terms of Use</Link>
           <Link to="/#top">Privacy Policy</Link>
