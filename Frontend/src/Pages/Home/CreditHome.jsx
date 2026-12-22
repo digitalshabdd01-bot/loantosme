@@ -10,6 +10,7 @@ import {
   UserRound,
 } from 'lucide-react'
 import appPhone from '../../assets/images/home/app-phone.svg'
+import Testimonials from './Testimonials'
 
 const calculators = [
   { title: 'Loan EMI', icon: FileText },
@@ -82,6 +83,8 @@ export default function CreditHome() {
           ))}
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="app-banner container">
         <div className="app-banner-phone"><img src={appPhone} alt="Paisabazaar app preview" /></div>

@@ -9,6 +9,7 @@ import loansHero from '../../assets/images/home/loans-hero.png'
 import investmentsHero from '../../assets/images/home/investments-hero.png'
 import creditScoreHero from '../../assets/images/home/credit-score-hero.png'
 import creditCardHero from '../../assets/images/home/credit-card-hero.png'
+import Testimonials from './Testimonials'
 
 // Each slide keeps its text, photograph and category together.
 const heroSlides = [
@@ -216,6 +217,8 @@ function HeroIcon({ index }) {
           <span className="calculator-arrow">→</span>
         </a>)}</div>
     </section>
+
+    <Testimonials/>
     <section id="app" className="app-section container">
       <div className="app-orb"/>
       <img src={appArt} alt="Paisabazaar app preview on a phone" />
