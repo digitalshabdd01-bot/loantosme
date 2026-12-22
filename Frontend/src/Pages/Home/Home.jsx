@@ -41,17 +41,15 @@ function HeroIcon({ index }) {
   export default function Home() {
   const [period, setPeriod] = useState('3M')
   const [activeSlide, setActiveSlide] = useState(0)
-  const [heroPaused, setHeroPaused] = useState(false)
   const slide = heroSlides[activeSlide]
 
-  // Keep autoplay running even when the pointer is over the hero.
+  // Automatically advance to the next slide every four seconds.
   useEffect(() => {
-    if (heroPaused) return
     const timer = setTimeout(() => {
       setActiveSlide((index) => (index + 1) % heroSlides.length)
     }, 4000)
     return () => clearTimeout(timer)
-  }, [activeSlide, heroPaused])
+  }, [activeSlide])
 
   return <main id="top">
     <section className="container finance-hero" aria-label="Financial products">
@@ -89,9 +87,6 @@ function HeroIcon({ index }) {
             aria-pressed={activeSlide === index} className={activeSlide === index ? 'current' : ''}
             onClick={() => setActiveSlide(index)} />
         ))}
-        <button type="button" className="finance-pause" onClick={() => setHeroPaused(!heroPaused)}>
-          {heroPaused ? 'Play' : 'Pause'}
-        </button>
       </div>
     </section>
     <section id="products" className="products-section container">
