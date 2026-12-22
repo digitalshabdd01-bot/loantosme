@@ -5,13 +5,17 @@ import cardsArt from '../../assets/images/home/cards.svg'
 import investmentArt from '../../assets/images/home/investments.svg'
 import scoreArt from '../../assets/images/home/score.svg'
 import appArt from '../../assets/images/home/app-phone.svg'
+import loansHero from '../../assets/images/home/loans-hero.png'
+import investmentsHero from '../../assets/images/home/investments-hero.png'
+import creditScoreHero from '../../assets/images/home/credit-score-hero.png'
+import creditCardHero from '../../assets/images/home/credit-card-hero.png'
 
 // Each slide keeps its text, photograph and category together.
 const heroSlides = [
-  { title: 'Loans', description: 'Find financing options for your business, home and personal goals.', icon: loanArt, color: '#087645', background: '#edf5eb', image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85', alt: 'Business team working together in an office', href: '#products' },
-  { title: 'Credit Cards', description: 'Get cards with exciting rewards, cashback and benefits that match your lifestyle.', icon: cardsArt, color: '#244e9b', background: '#edf3fc', image: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1100&q=85', alt: 'Customer at a retail checkout', href: '#products' },
-  { title: 'Investments', description: 'Explore investment options and plan for your financial future.', icon: investmentArt, color: '#925508', background: '#fff4e3', image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1100&q=85', alt: 'Financial market charts on a screen', href: '#products' },
-  { title: 'Credit Score', description: 'Understand your credit health and discover ways to build a stronger credit profile.', icon: scoreArt, color: '#6944a3', background: '#f3effa', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85', alt: 'Financial documents and calculator', href: '#credit-health' },
+  { title: 'Loans', description: 'Find financing options for your business, home and personal goals.', icon: loanArt, color: '#087645', background: '#edf5eb', image: loansHero, alt: 'Family meeting with a financial advisor about loans', href: '#products' },
+  { title: 'Credit Cards', description: 'Get cards with exciting rewards, cashback and benefits that match your lifestyle.', icon: cardsArt, color: '#244e9b', background: '#edf3fc', image: creditCardHero, alt: 'Credit card and successful mobile payment', href: '#products' },
+  { title: 'Investments', description: 'Explore investment options and plan for your financial future.', icon: investmentArt, color: '#925508', background: '#fff4e3', image: investmentsHero, alt: 'Financial analyst reviewing investment charts', href: '#products' },
+  { title: 'Credit Score', description: 'Understand your credit health and discover ways to build a stronger credit profile.', icon: scoreArt, color: '#6944a3', background: '#f3effa', image: creditScoreHero, alt: 'Person checking a credit score on a smartphone', href: '#credit-health' },
 ]
 
 const products = [
@@ -58,7 +62,7 @@ function HeroIcon({ index }) {
           <p className="finance-eyebrow">YOUR FINANCIAL PARTNER</p>
           <h1>Discover Better<br /><span>{slide.title}.</span></h1>
           <p className="finance-description">{slide.description}</p>
-          <a className="button green" href={slide.href}>Explore Now <Arrow /></a>
+          <a className="button green" href={slide.href}>Apply <Arrow /></a>
         </div>
         <div className="finance-photo">
           <img key={slide.image} src={slide.image} alt={slide.alt} />

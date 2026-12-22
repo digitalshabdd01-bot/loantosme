@@ -1269,6 +1269,7 @@
 @media (max-width: 820px) {
   .finance-banner { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; }
   .finance-photo { aspect-ratio: 16 / 9; }
+  .finance-description { display: none; }
   .finance-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
 }
 @media (max-width: 500px) {
