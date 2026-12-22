@@ -15,7 +15,7 @@
 
 .brand {
   position: relative;
-  font-family: Georgia,serif;
+  font-family: inherit;
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -1.5px;
@@ -24,7 +24,7 @@
 }
 
 .brand-reg {
-  font-family: Arial,sans-serif;
+  font-family: inherit;
   color: #07864d;
   font-size: 13px;
   vertical-align: top;
@@ -54,7 +54,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   color: #000000;

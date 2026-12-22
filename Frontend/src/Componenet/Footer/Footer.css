@@ -13,7 +13,7 @@
 }
 
 .footer-logo {
-  font-family: Georgia,serif;
+  font-family: inherit;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -1px;
