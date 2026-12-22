@@ -5,6 +5,11 @@
   padding: 28px 0 72px;
 }
 
+.credit-home h2,
+.testimonials h2 {
+  font-size: var(--h2-size);
+}
+
 .credit-hero { position: relative; display: grid; grid-template-columns: .72fr 1.28fr; gap: 58px; align-items: center; padding-block: 34px 62px; }
 .credit-hero::before { content: ''; position: absolute; width: 240px; height: 240px; left: -150px; top: -100px; border-radius: 0 0 100% 0; background: #d9f8e3; }
 .credit-hero-copy, .score-dashboard { position: relative; z-index: 1; }

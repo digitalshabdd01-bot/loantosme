@@ -1,4 +1,5 @@
 import './Testimonials.css'
+import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Quote, Star, UserRound } from 'lucide-react'
 
 const testimonials = [
@@ -20,6 +21,24 @@ const testimonials = [
     name: 'Rohan Sinha',
     date: '23-May-2026',
   },
+  {
+    title: 'A Simple Way to Manage My Finances',
+    text: 'The app makes it easy to keep track of my credit cards, loans and payments in one place. Everything feels organised and simple to use.',
+    name: 'Neha Sharma',
+    date: '18-May-2026',
+  },
+  {
+    title: 'Quick and Helpful Credit Guidance',
+    text: 'I checked my credit score and got useful suggestions to improve it. The information was clear and helped me make better financial decisions.',
+    name: 'Vikram Mehta',
+    date: '12-May-2026',
+  },
+  {
+    title: 'Great Experience from Start to Finish',
+    text: 'Comparing different options was quick and transparent. I found the right product without visiting multiple websites or filling out confusing forms.',
+    name: 'Priya Kapoor',
+    date: '6-May-2026',
+  },
 ]
 
 function Stars() {
@@ -27,13 +46,26 @@ function Stars() {
 }
 
 export default function Testimonials() {
+  const [activeIndex, setActiveIndex] = useState(1)
+  const total = testimonials.length
+  const moveSlide = (direction) => setActiveIndex((index) => (index + direction + total) % total)
+
+  useEffect(() => {
+    const timer = setInterval(() => setActiveIndex((index) => (index + 1) % total), 4000)
+    return () => clearInterval(timer)
+  }, [total])
+
   return (
     <section className="testimonials container" aria-labelledby="testimonials-title">
       <p className="testimonials-kicker"><span />TESTIMONIALS<span /></p>
       <h2 id="testimonials-title">What Our Customers Say</h2>
       <div className="testimonial-list">
-        {testimonials.map((item) => (
-          <article className="testimonial-card" key={item.name}>
+        {testimonials.map((item, index) => {
+          const rawOffset = index - activeIndex
+          const offset = rawOffset > total / 2 ? rawOffset - total : rawOffset < -total / 2 ? rawOffset + total : rawOffset
+          const distance = Math.abs(offset)
+          return (
+          <article className={'testimonial-card' + (offset === 0 ? ' is-active' : '')} key={item.name} style={{ transform: `translateX(calc(-50% + ${offset * 106}%)) scale(${distance === 0 ? 1 : .82}) rotateY(${offset === 0 ? 0 : offset > 0 ? -18 : 18}deg)`, opacity: distance > 2 ? 0 : distance === 0 ? 1 : .72, zIndex: 10 - distance }}>
             <Quote className="testimonial-quote" size={44} fill="currentColor" />
             <h3>{item.title}</h3>
             <p className="testimonial-text">{item.text}</p>
@@ -42,12 +74,13 @@ export default function Testimonials() {
               <Stars />
             </div>
           </article>
-        ))}
+          )
+        })}
       </div>
       <div className="testimonial-controls" aria-label="Testimonials navigation">
-        <button type="button" aria-label="Previous testimonials"><ChevronLeft size={28} /></button>
-        <span className="testimonial-dots"><i /><i className="active" /><i /><i /></span>
-        <button type="button" aria-label="Next testimonials"><ChevronRight size={28} /></button>
+        <button type="button" aria-label="Previous testimonials" onClick={() => moveSlide(-1)}><ChevronLeft size={28} /></button>
+        <span className="testimonial-dots">{testimonials.map((item, index) => <i className={index === activeIndex ? 'active' : ''} key={item.name} />)}</span>
+        <button type="button" aria-label="Next testimonials" onClick={() => moveSlide(1)}><ChevronRight size={28} /></button>
       </div>
     </section>
   )

@@ -5,8 +5,9 @@
 .testimonials-kicker { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 20px; color: #087c31; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
 .testimonials-kicker span { width: 92px; height: 3px; background: #409d52; }
 .testimonials > h2 { margin: 0 0 42px; color: #17202d; text-align: center; font-size: clamp(32px, 3.2vw, 48px); line-height: 1; letter-spacing: -.04em; }
-.testimonial-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.testimonial-card { position: relative; min-height: 430px; padding: 62px 48px 34px; border: 1px solid #dce9de; border-radius: 24px; background: linear-gradient(145deg, #effbed 0%, #fff 25%); box-shadow: 0 12px 30px #173b2410; }
+.testimonial-list { position: relative; height: 430px; perspective: 1200px; perspective-origin: 50% 50%; overflow: hidden; }
+.testimonial-card { position: absolute; top: 0; left: 50%; width: calc((100% - 52px) / 3); min-height: 430px; padding: 62px 48px 34px; border: 1px solid #dce9de; border-radius: 24px; background: linear-gradient(145deg, #effbed 0%, #fff 25%); box-shadow: 0 12px 30px #173b2410; transform-origin: center center; transform-style: preserve-3d; transition: transform .45s ease, opacity .45s ease, box-shadow .45s ease; }
+.testimonial-card.is-active { box-shadow: 0 18px 36px #173b2418; }
 .testimonial-quote { position: absolute; top: 30px; right: 34px; padding: 9px; border-radius: 14px; color: #15933d; background: #d9f7d9; }
 .testimonial-card h3 { max-width: 360px; margin: 0 0 18px; color: #075b36; font-size: 21px; line-height: 1.18; }
 .testimonial-text { margin: 0; color: #34383e; font-size: 16px; line-height: 1.5; }
@@ -24,7 +25,7 @@
 .testimonial-dots i { display: block; width: 13px; height: 13px; border-radius: 50%; background: #d4f0d8; }
 .testimonial-dots i.active { background: #008a37; }
 @media (max-width: 1050px) {
-  .testimonial-card { padding-inline: 28px; }
+  .testimonial-card { width: calc((100% - 40px) / 3); padding-inline: 28px; }
   .testimonial-card h3 { font-size: 20px; }
   .testimonial-text { font-size: 15px; }
   .testimonial-footer { align-items: flex-start; flex-direction: column; }
@@ -34,8 +35,8 @@
   .testimonials-kicker { font-size: 16px; gap: 9px; }
   .testimonials-kicker span { width: 34px; height: 2px; }
   .testimonials > h2 { margin-bottom: 30px; font-size: 34px; }
-  .testimonial-list { grid-template-columns: 1fr; gap: 18px; }
-  .testimonial-card { min-height: 0; padding: 52px 24px 26px; }
+  .testimonial-list { height: 390px; }
+  .testimonial-card { width: 100%; min-height: 0; padding: 52px 24px 26px; }
   .testimonial-card h3 { font-size: 19px; }
   .testimonial-text { font-size: 15px; }
   .testimonial-footer { flex-direction: row; margin-top: 28px; }
