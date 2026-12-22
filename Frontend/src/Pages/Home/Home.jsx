@@ -99,7 +99,6 @@ function HeroIcon({ index }) {
           <p className="eyebrow">Explore</p>
           <h2 className="serif">Find the right financial<br />product for you</h2>
         </div>
-        <p>A curated range of financial solutions to help you borrow, spend, invest and build a stronger credit profile.</p>
         <a href="#product-grid" className="text-link">View All Products <Arrow />
         </a>
       </div>
@@ -117,7 +116,7 @@ function HeroIcon({ index }) {
         <div className="credit-copy">
           <p className="eyebrow">Credit Health</p>
           <h2 className="serif">Know Your<br />Credit Health</h2>
-          <p>Check your credit score, track changes over time and get simple steps to improve it.</p>
+          <hr/>
           <a href="#score-panel" className="button coral">Check My Credit Score <Arrow />
           </a>
         </div>
