@@ -23,23 +23,19 @@ export default function Header() {
           className={menuOpen ? 'nav-links open' : 'nav-links'}
           aria-label="Main navigation"
         >
-          <a href="#products" onClick={closeMenu}>
-            Loans
-            <svg
-              className="chevron"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 6l5 5 5-5"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
+          {[
+            ['Loans', '#products'],
+            ['Calculators', '#calculators'],
+            ['Resources', '#how-it-works'],
+            ['Company', '#partners'],
+          ].map(([label, href]) => (
+            <a href={href} onClick={closeMenu} key={label}>
+              {label}
+              <svg className="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          ))}
         </nav>
 
         {/* Search and account links */}

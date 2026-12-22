@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44">
-  <rect width="180" height="44" rx="8" fill="#007d49"/>
-  <path d="M12 29V15h5v9h10v5z" fill="#fff"/>
-  <text x="36" y="28" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Loan to SME</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44">
+  <path d="M8 31 12 9c.5-2.5 2.5-4 5-4h4c2.4 0 4 2 3.5 4.5L21 28h10c2.6 0 4.2 1.8 3.7 4.2-.4 2.1-2.2 3.8-4.5 3.8H12c-3 0-4.7-1.8-4-5Z" fill="#00864a"/>
+  <path d="M23 20c1.6-3 4.2-4.5 7.5-4.5h1.5l-1.1 7.2c-.6 3.9-3.4 5.6-8 5.6h-2.2Z" fill="#31b65f"/>
+  <text x="43" y="31" font-family="Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="-1" fill="#080b0c">Loan to SME</text>
 </svg>
