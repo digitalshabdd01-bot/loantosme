@@ -45,8 +45,9 @@
 .nav-links {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
   gap: 24px;
-  margin-left: auto;
 }
 
 .nav-links a {
