@@ -1,30 +1,65 @@
 import './Footer.css'
 import Logo from '../Logo/Logo'
-const groups = [['Products',['Personal Loan','Home Loan','Business Loan','Credit Cards','Investments']],['Tools & Calculators',['Loan EMI Calculator','Loan Eligibility Calculator','SIP Calculator','FD Calculator','Credit Card EMI Calculator']],['Resources',['Credit Score Guide','Loan Guide','Credit Card Guide','Investment Guide','Personal Finance Blog']],['Company',['About Us','Careers','Contact Us','Partner With Us','Press']]]
-  export default function Footer() {return <footer className="footer">
+import { Link } from 'react-router-dom'
+export default function Footer() {
+  return <footer className="footer">
     <div className="container">
       <div className="footer-main">
         <div className="footer-about">
           <Logo />
-          <p>India's personal finance marketplace for loans, credit cards, investments and credit health.</p>
+          <p>
+            India’s personal finance marketplace for loans, credit cards, investments, and credit health.
+          </p>
           <div className="socials">
             <a href="https://www.linkedin.com/company/paisabazaar/" aria-label="LinkedIn">in</a>
             <a href="https://www.instagram.com/paisabazaar/" aria-label="Instagram">◎</a>
             <a href="https://www.youtube.com/@Paisabazaar" aria-label="YouTube">▶</a>
             <a href="https://x.com/PaisaBazaar_in" aria-label="X">𝕏</a>
           </div>
-        </div>{groups.map(([title,items])=>
-        <div className="footer-group" key={title}>
-          <h3>{title}</h3>{items.map(item=>
-          <a key={item} href={title==='Tools & Calculators'?'#calculators':'#products'}>{item}</a>)}</div>)}</div>
+        </div>
+        <div className="footer-group">
+          <h3>Products</h3>
+          <Link to="/#products">Personal Loan</Link>
+          <Link to="/#products">Home Loan</Link>
+          <Link to="/#products">Business Loan</Link>
+          <Link to="/#products">Credit Cards</Link>
+          <Link to="/#products">Investments</Link>
+        </div>
+        <div className="footer-group">
+          <h3>Tools &amp; Calculators</h3>
+          <Link to="/#calculators">Loan EMI Calculator</Link>
+          <Link to="/#calculators">Loan Eligibility Calculator</Link>
+          <Link to="/#calculators">SIP Calculator</Link>
+          <Link to="/#calculators">FD Calculator</Link>
+          <Link to="/#calculators">Credit Card EMI Calculator</Link>
+        </div>
+        <div className="footer-group">
+          <h3>Resources</h3>
+          <Link to="/#products">Credit Score Guide</Link>
+          <Link to="/#products">Loan Guide</Link>
+          <Link to="/#products">Credit Card Guide</Link>
+          <Link to="/#products">Investment Guide</Link>
+          <Link to="/#products">Personal Finance Blog</Link>
+        </div>
+        <div className="footer-group">
+          <h3>Company</h3>
+          <Link to="/#products">About Us</Link>
+          <Link to="/#products">Careers</Link>
+          <Link to="/#products">Contact Us</Link>
+          <Link to="/#products">Partner With Us</Link>
+          <Link to="/#products">Press</Link>
+
+        </div>
+      </div>
       <div className="footer-bottom">
         <span>© 2025 Paisabazaar. All rights reserved.</span>
         <div>
-          <a href="#top">Terms of Use</a>
-          <a href="#top">Privacy Policy</a>
-          <a href="#top">Grievance Redressal</a>
-          <a href="#top">Site Map</a>
+          <Link to="/#top">Terms of Use</Link>
+          <Link to="/#top">Privacy Policy</Link>
+          <Link to="/#top">Grievance Redressal</Link>
+          <Link to="/#top">Site Map</Link>
         </div>
       </div>
     </div>
-  </footer>}
+  </footer>
+}
