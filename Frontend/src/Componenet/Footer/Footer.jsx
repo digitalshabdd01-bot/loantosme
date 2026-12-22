@@ -11,10 +11,11 @@ export default function Footer() {
             India’s personal finance marketplace for loans, credit cards, investments, and credit health.
           </p>
           <div className="socials">
-            <a href="https://www.linkedin.com/company/paisabazaar/" aria-label="LinkedIn">in</a>
-            <a href="https://www.instagram.com/paisabazaar/" aria-label="Instagram">◎</a>
-            <a href="https://www.youtube.com/@Paisabazaar" aria-label="YouTube">▶</a>
-            <a href="https://x.com/PaisaBazaar_in" aria-label="X">𝕏</a>
+            <a href="https://www.facebook.com/PaisaBazaarIndia" aria-label="Facebook" target="_blank" rel="noreferrer">f</a>
+            <a href="https://www.linkedin.com/company/paisabazaar/" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a>
+            <a href="https://x.com/PaisaBazaar_in" aria-label="X" target="_blank" rel="noreferrer">𝕏</a>
+            <a href="https://www.youtube.com/@Paisabazaar" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a>
+            <a href="https://www.instagram.com/paisabazaar/" aria-label="Instagram" target="_blank" rel="noreferrer">◎</a>
           </div>
         </div>
         <div className="footer-group">

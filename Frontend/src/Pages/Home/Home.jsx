@@ -29,8 +29,7 @@ const calculators = [
         <p className="eyebrow hero-eyebrow">India’s personal finance marketplace <span />
         </p>
         <h1 className="serif">Compare. Choose.<br />Grow Your Money.</h1>
-        <p className="hero-description">Find the right loans, credit cards and investment options, check your credit health, and make smarter money decisions — all in one trusted place.</p>
-        <div className="hero-buttons">
+               <div className="hero-buttons">
           <a className="button green" href="#products">Explore Financial Products <Arrow />
           </a>
           <a className="how-link" href="#how-it-works">
