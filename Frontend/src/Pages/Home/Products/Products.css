@@ -10,7 +10,7 @@
 }
 
 .section-heading h2 {
-  font-size: 32px;
+  font-size: var(--h2-size);
   line-height: 1.04;
   letter-spacing: -.03em;
   margin: 0;

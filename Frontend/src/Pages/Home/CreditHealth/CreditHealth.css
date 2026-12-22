@@ -1,5 +1,5 @@
 .credit-copy h2 {
-  font-size: 32px;
+  font-size: var(--h2-size);
   line-height: 1.04;
   letter-spacing: -.03em;
   margin: 0;
@@ -50,7 +50,7 @@
 }
 
 .credit-copy h2 {
-  font-size: 34px;
+  font-size: var(--h2-size);
   margin-bottom: 18px;
 }
 
