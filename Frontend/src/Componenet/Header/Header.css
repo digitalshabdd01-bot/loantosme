@@ -13,35 +13,6 @@
   gap: 22px;
 }
 
-.brand {
-  position: relative;
-  font-family: inherit;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  white-space: nowrap;
-  line-height: 1;
-}
-
-.brand-reg {
-  font-family: inherit;
-  color: #07864d;
-  font-size: 13px;
-  vertical-align: top;
-  margin-left: 2px;
-  letter-spacing: 0;
-}
-
-.brand-swoosh {
-  position: absolute;
-  width: 44px;
-  height: 5px;
-  background: #ff765f;
-  left: 16px;
-  bottom: -7px;
-  clip-path: polygon(0 0,100% 0,64% 100%);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -152,9 +123,6 @@
 }
 
 @media(max-width:500px) {
-  .brand {
-    font-size: 23px;
-  }
   .header-actions .login,.search-link {
     display: none;
   }
@@ -163,11 +131,6 @@
 @media (max-width: 820px) {
   .header-inner {
     gap: 10px;
-  }
-
-  .brand {
-    flex-shrink: 0;
-    font-size: clamp(20px, 4.5vw, 26px);
   }
 
   .header-actions {
@@ -202,10 +165,6 @@
 }
 
 @media (max-width: 360px) {
-  .brand {
-    font-size: 18px;
-  }
-
   .header-actions {
     gap: 5px;
   }

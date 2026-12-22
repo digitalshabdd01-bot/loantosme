@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './Header.css'
+import Logo from '../Logo/Logo'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -15,10 +16,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#top" aria-label="Paisabazaar home">
-          paisabazaar<span className="brand-reg">®</span>
-          <span className="brand-swoosh" />
-        </a>
+        <Logo />
 
         {/* Main navigation */}
         <nav

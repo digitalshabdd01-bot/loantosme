@@ -1,10 +1,11 @@
 import './Footer.css'
+import Logo from '../Logo/Logo'
 const groups = [['Products',['Personal Loan','Home Loan','Business Loan','Credit Cards','Investments']],['Tools & Calculators',['Loan EMI Calculator','Loan Eligibility Calculator','SIP Calculator','FD Calculator','Credit Card EMI Calculator']],['Resources',['Credit Score Guide','Loan Guide','Credit Card Guide','Investment Guide','Personal Finance Blog']],['Company',['About Us','Careers','Contact Us','Partner With Us','Press']]]
   export default function Footer() {return <footer className="footer">
     <div className="container">
       <div className="footer-main">
         <div className="footer-about">
-          <a href="#top" className="footer-logo">paisabazaar®</a>
+          <Logo />
           <p>India's personal finance marketplace for loans, credit cards, investments and credit health.</p>
           <div className="socials">
             <a href="https://www.linkedin.com/company/paisabazaar/" aria-label="LinkedIn">in</a>
