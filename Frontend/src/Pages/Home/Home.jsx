@@ -1,11 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Home.css'
-import heroArt from '../../assets/images/home/hero-dashboard.svg'
 import loanArt from '../../assets/images/home/loans.svg'
 import cardsArt from '../../assets/images/home/cards.svg'
 import investmentArt from '../../assets/images/home/investments.svg'
 import scoreArt from '../../assets/images/home/score.svg'
 import appArt from '../../assets/images/home/app-phone.svg'
+
+// Each slide keeps its text, photograph and category together.
+const heroSlides = [
+  { title: 'Loans', description: 'Find financing options for your business, home and personal goals.', icon: loanArt, color: '#087645', background: '#edf5eb', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85', alt: 'People discussing business documents at a desk', href: '#products' },
+  { title: 'Credit Cards', description: 'Compare credit cards and discover options that fit your everyday spending.', icon: cardsArt, color: '#244e9b', background: '#edf3fc', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=85', alt: 'Customer making a card payment', href: '#products' },
+  { title: 'Investments', description: 'Explore investment options and plan for your financial future.', icon: investmentArt, color: '#925508', background: '#fff4e3', image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1100&q=85', alt: 'Financial market charts on a screen', href: '#products' },
+  { title: 'Credit Score', description: 'Understand your credit health and discover ways to build a stronger credit profile.', icon: scoreArt, color: '#6944a3', background: '#f3effa', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85', alt: 'Financial documents and calculator', href: '#credit-health' },
+]
 
 const products = [
   {title:'Loans',description:'Home, Personal, Business and more',action:'Explore Loans',image:loanArt,shade:'peach'},
@@ -23,31 +30,60 @@ const calculators = [
   
   export default function Home() {
   const [period, setPeriod] = useState('3M')
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [heroHovered, setHeroHovered] = useState(false)
+  const slide = heroSlides[activeSlide]
+
+  useEffect(() => {
+    if (heroPaused || heroHovered) return
+    const timer = setTimeout(() => {
+      setActiveSlide((index) => (index + 1) % heroSlides.length)
+    }, 4000)
+    return () => clearTimeout(timer)
+  }, [activeSlide, heroPaused, heroHovered])
+
   return <main id="top">
-    <section className="hero-section container">
-      <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">India’s personal finance marketplace <span />
-        </p>
-        <h1 className="serif">Compare. Choose.<br />Grow Your Money.</h1>
-               <div className="hero-buttons">
-          <a className="button green" href="#products">Explore Financial Products <Arrow />
-          </a>
-          <a className="how-link" href="#how-it-works">
-            <span className="play">▶</span> How It Works</a>
+    <section className="container finance-hero" aria-label="Financial products"
+      onMouseEnter={() => setHeroHovered(true)} onMouseLeave={() => setHeroHovered(false)}>
+      <div className="finance-banner" style={{ '--accent': slide.color, '--tint': slide.background }}>
+        <div className="finance-copy" key={slide.title}>
+          <p className="finance-eyebrow">YOUR FINANCIAL PARTNER</p>
+          <h1>Discover better<br /><span>{slide.title}.</span></h1>
+          <p className="finance-description">{slide.description}</p>
+          <a className="button green" href={slide.href}>Explore Now <Arrow /></a>
         </div>
-        <div className="hero-benefits">
-          <div>
-            <span className="benefit-icon">♧</span>Compare<br />Top Options</div>
-          <div>
-            <span className="benefit-icon">ϟ</span>Quick &<br />Paperless</div>
-          <div>
-            <span className="benefit-icon">♧</span>Trusted by<br />Millions of Indians</div>
+        <div className="finance-photo">
+          <img key={slide.image} src={slide.image} alt={slide.alt} />
         </div>
       </div>
-      <div className="hero-visual">
-        <div className="hero-shape green-shape"/>
-        <div className="hero-shape coral-shape"/>
-        <img src={heroArt} alt="Illustration of a personal finance dashboard showing a credit score of 782" />
+      <div className="finance-navigation">
+        <button type="button" className="finance-arrow" aria-label="Previous slide"
+          onClick={() => setActiveSlide((activeSlide + heroSlides.length - 1) % heroSlides.length)}>‹</button>
+        <div className="finance-categories">
+          {heroSlides.map((item, index) => (
+            <button type="button" key={item.title} aria-pressed={activeSlide === index}
+              className={'finance-category' + (activeSlide === index ? ' selected' : '')}
+              style={{ '--accent': item.color, '--tint': item.background }}
+              onClick={() => setActiveSlide(index)}>
+              <img src={item.icon} alt="" />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="finance-arrow" aria-label="Next slide"
+          onClick={() => setActiveSlide((activeSlide + 1) % heroSlides.length)}>›</button>
+      </div>
+      <div className="finance-progress">
+        <span>0{activeSlide + 1} / 04</span>
+        {heroSlides.map((item, index) => (
+          <button type="button" key={item.title} aria-label={'Show ' + item.title}
+            aria-pressed={activeSlide === index} className={activeSlide === index ? 'current' : ''}
+            onClick={() => setActiveSlide(index)} />
+        ))}
+        <button type="button" className="finance-pause" onClick={() => setHeroPaused(!heroPaused)}>
+          {heroPaused ? 'Play' : 'Pause'}
+        </button>
       </div>
     </section>
     <section id="products" className="products-section container">
