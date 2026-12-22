@@ -64,7 +64,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 10px 35px 0;
-  font-size: clamp(13px, 1.1vw, 20px);
+  font-size: clamp(13px, 0.9vw, 16px);
   line-height: 1.5;
 }
 
@@ -159,7 +159,7 @@
   }
 
   .footer-bottom {
-    font-size: clamp(13px, 2vw, 16px);
+    font-size: clamp(12px, 2vw, 14px);
   }
 
   .footer-bottom a {
