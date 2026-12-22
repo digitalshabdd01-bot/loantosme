@@ -57,7 +57,7 @@ export default function Footer() {
           <Link to="/#top">Terms of Use</Link>
           <Link to="/#top">Privacy Policy</Link>
           <Link to="/#top">Grievance Redressal</Link>
-          <Link to="/#top">Site Map</Link>
+        
         </div>
       </div>
     </div>
