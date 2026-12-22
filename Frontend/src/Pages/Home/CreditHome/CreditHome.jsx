@@ -9,8 +9,8 @@ import {
   Smartphone,
   UserRound,
 } from 'lucide-react'
-import appPhone from '../../assets/images/home/app-phone.svg'
-import Testimonials from './Testimonials'
+import appPhone from '../../../assets/images/home/app-phone.svg'
+import Testimonials from '../Testimonials/Testimonials'
 
 const calculators = [
   { title: 'Loan EMI', icon: FileText },
