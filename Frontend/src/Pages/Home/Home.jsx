@@ -41,21 +41,20 @@ function HeroIcon({ index }) {
   export default function Home() {
   const [period, setPeriod] = useState('3M')
   const [activeSlide, setActiveSlide] = useState(0)
-  const [heroPaused, setHeroPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [heroHovered, setHeroHovered] = useState(false)
+  const [heroPaused, setHeroPaused] = useState(false)
   const slide = heroSlides[activeSlide]
 
+  // Keep autoplay running even when the pointer is over the hero.
   useEffect(() => {
-    if (heroPaused || heroHovered) return
+    if (heroPaused) return
     const timer = setTimeout(() => {
       setActiveSlide((index) => (index + 1) % heroSlides.length)
     }, 4000)
     return () => clearTimeout(timer)
-  }, [activeSlide, heroPaused, heroHovered])
+  }, [activeSlide, heroPaused])
 
   return <main id="top">
-    <section className="container finance-hero" aria-label="Financial products"
-      onMouseEnter={() => setHeroHovered(true)} onMouseLeave={() => setHeroHovered(false)}>
+    <section className="container finance-hero" aria-label="Financial products">
       <div className="finance-banner" >
         <div className="finance-copy" key={slide.title}>
           <p className="finance-eyebrow">YOUR FINANCIAL PARTNER</p>
