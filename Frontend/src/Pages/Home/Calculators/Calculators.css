@@ -19,6 +19,7 @@
 
 .calculator-intro h2 {
   font-size: var(--h2-size);
+  margin-bottom: 14px;
 }
 
 .calculator-intro>p:not(.eyebrow) {
@@ -27,6 +28,7 @@
   max-width: 240px;
   margin: 9px 0 12px;
 }
+
 
 .calculator-intro .button {
   font-size: 11px;

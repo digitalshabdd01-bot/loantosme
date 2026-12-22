@@ -15,7 +15,7 @@ export default function Calculators() {
       <div className="calculator-intro">
         <p className="eyebrow">Calculators</p>
         <h2 className="serif">Plan better with<br />smart calculators</h2>
-        <p>Estimate EMIs, check eligibility and plan your finances with easy-to-use tools.</p>
+       
         <a className="button outline" href="#calculator-list">Explore All Calculators <Arrow />
         </a>
       </div>
