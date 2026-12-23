@@ -4,7 +4,7 @@ import {
   ArrowLeftRight, ArrowRight, Building2, CalendarDays, Check, Coins,
   FileText, Globe, House, Laptop, MapPin, PaintRoller, Percent, UserRound, BriefcaseBusiness, Layers3, ShieldCheck,
 } from 'lucide-react'
-import heroImage from './assets/hero.webp'
+import heroImage from './assets/hero-couple.webp'
 import overviewImage from './assets/overview.webp'
 import './HomeLoan.css'
 
@@ -95,12 +95,20 @@ export default function HomeLoan() {
       <section className="hl-hero" aria-labelledby="hl-title">
         <img className="hl-hero-image" src={heroImage} alt="" fetchPriority="high" />
         <div className="hl-container hl-hero-content">
-          <span className="hl-kicker">Home Loans</span>
-          <h1 id="hl-title">A home of your<br className="hl-desktop-break" /> own starts here</h1>
-          <p>Explore flexible home loans for buying, building and renovating.</p>
+          <span className="hl-kicker">Home Loan</span>
+          <h1 id="hl-title">Find the Right <span>Home Loan</span> for Your Dream Home</h1>
+          <p>Explore home loans with flexible repayment options and competitive interest rates.</p>
           <div className="hl-actions">
-            <a className="hl-button hl-primary" href="#home-loan-options">Explore Home Loans</a>
+            <Link className="hl-button hl-primary" to="/#app">Apply Now <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="hl-button hl-outline" to="/#calculators">Check Eligibility</Link>
+          </div>
+        </div>
+        <div className="hl-hero-badges" aria-label="Illustrative home loan highlights">
+          <div className="hl-hero-approved"><span><Check aria-hidden="true" /></span><strong>Home Loan<br />Approved</strong></div>
+          <div className="hl-hero-features">
+            {['Flexible Tenure', 'Simple Documents', 'Digital Application'].map((label) => (
+              <div key={label}><Check aria-hidden="true" />{label}</div>
+            ))}
           </div>
         </div>
       </section>
