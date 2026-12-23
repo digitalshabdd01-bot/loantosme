@@ -27,6 +27,7 @@ export default function App() {
       <Route path="/personal-loan" element={<PersonalLoan />} />
       <Route path="/business-loan" element={<BusinessLoan />} />
       <Route path="/home-loan" element={<HomeLoan />} />
+      <Route path="/other-loans" element={<OtherLoans />} />
       <Route path="*" element={<Home />} />
       <Route path="other-loan" element={<OtherLoans/>}/>
     </Routes>
