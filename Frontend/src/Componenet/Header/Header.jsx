@@ -15,7 +15,7 @@ export default function Header() {
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
-          <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Home Loan </Link>
+          <NavLink to="/home-loan" onClick={() => setMenuOpen(false)}>Home Loan</NavLink>
           <Link to="/#partners" onClick={() => setMenuOpen(false)}>Other Loan</Link>
         </nav>
 
