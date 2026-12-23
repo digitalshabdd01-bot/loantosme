@@ -92,3 +92,32 @@
 @media (min-width: 761px) and (max-width: 820px) {
   .personal-loan .pl-hero-inner { --pl-hero-gutter: 18px; }
 }
+
+
+/* Tablet and mobile: preserve the complete image and avoid compressed copy. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .personal-loan .pl-hero-inner {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    min-height: 360px;
+  }
+  .personal-loan .pl-hero-copy { padding: 18px 16px 24px 0; min-width: 0; }
+  .personal-loan .pl-hero h1 { font-size: clamp(32px, 4.2vw, 44px); }
+  .personal-loan .pl-hero-photo { align-self: center; aspect-ratio: 1600 / 893; }
+  .personal-loan .pl-hero-photo img { object-fit: contain; object-position: center; }
+  .personal-loan .pl-hero-photo small { bottom: 0; font-size: 10px; }
+  .personal-loan .pl-hero-actions .pl-button { padding-inline: 16px; font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .personal-loan .pl-hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .personal-loan .pl-hero-copy { min-width: 0; padding-bottom: 20px; }
+  .personal-loan .pl-hero h1 { font-size: clamp(31px, 7.8vw, 46px); overflow-wrap: anywhere; }
+  .personal-loan .pl-hero-photo { overflow: hidden; }
+  .personal-loan .pl-hero-photo img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+  .personal-loan .pl-hero-photo small { font-size: 10px; line-height: 1.4; }
+  .personal-loan .pl-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .personal-loan .pl-hero-actions .pl-button { width: 100%; min-width: 0; min-height: 48px; padding: 10px 8px; font-size: 14px; text-align: center; }
+  .personal-loan .pl-hero-actions svg { flex-shrink: 0; }
+}
+@media (max-width: 350px) {
+  .personal-loan .pl-hero-actions { grid-template-columns: 1fr; }
+}

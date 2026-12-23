@@ -101,3 +101,16 @@
   border-color: var(--pl-green);
   box-shadow: 0 0 0 2px #08764518;
 }
+
+
+/* Keep full loan names readable and aligned on smaller displays. */
+@media (max-width: 760px) {
+  .personal-loan .pl-content > section { min-width: 0; }
+  .personal-loan .pl-grid { grid-auto-rows: 1fr; }
+  .personal-loan .pl-card { min-width: 0; padding: 14px 10px; justify-content: flex-start; }
+  .personal-loan .pl-card span { display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 540px) {
+  .personal-loan .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .personal-loan .pl-card { font-size: 14px; line-height: 1.35; }
+}
