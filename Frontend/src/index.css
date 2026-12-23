@@ -70,6 +70,7 @@ h2 {
   letter-spacing: -.035em;
 }
 
-p {
+#root p {
   margin-top: 0;
+  font-size: 14px;
 }
