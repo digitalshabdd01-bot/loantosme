@@ -165,3 +165,24 @@
     padding-bottom: 12px;
   }
 }
+
+
+/* Use the individual translate property so the desktop centering stays intact. */
+@keyframes pl-dropdown-reveal {
+  from { opacity: 0; translate: 0 -5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .personal-loan-menu.is-open .personal-loan-dropdown:not([hidden]) {
+    animation: pl-dropdown-reveal .2s ease-out both;
+  }
+
+  .personal-loan-menu-toggle svg {
+    transition: transform .2s ease;
+  }
+
+  .nav-links .personal-loan-dropdown a {
+    transition: color .18s ease, background-color .18s ease;
+  }
+}

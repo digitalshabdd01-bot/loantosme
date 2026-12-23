@@ -1,0 +1,108 @@
+/* Personal Loan motion: restrained, one-time entrances and subtle micro-interactions. */
+.personal-loan {
+  --pl-motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes pl-fade-up {
+  from { opacity: .15; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pl-fade-in-right {
+  from { opacity: .15; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pl-icon-reveal {
+  from { opacity: .35; transform: scale(.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .personal-loan .pl-hero-photo {
+    animation: pl-fade-in-right .85s var(--pl-motion-ease) both;
+  }
+
+  .personal-loan .pl-hero-actions {
+    animation: pl-fade-up .65s var(--pl-motion-ease) .12s both;
+  }
+
+  .personal-loan .pl-motion-entered {
+    animation: pl-fade-up .6s var(--pl-motion-ease) var(--pl-reveal-delay, 0ms) backwards;
+  }
+
+  .personal-loan .pl-benefit:nth-child(2),
+  .personal-loan .pl-card:nth-child(2),
+  .personal-loan .pl-card:nth-child(6) { --pl-reveal-delay: 55ms; }
+
+  .personal-loan .pl-benefit:nth-child(3),
+  .personal-loan .pl-card:nth-child(3),
+  .personal-loan .pl-card:nth-child(7) { --pl-reveal-delay: 110ms; }
+
+  .personal-loan .pl-benefit:nth-child(4),
+  .personal-loan .pl-card:nth-child(4),
+  .personal-loan .pl-card:nth-child(8) { --pl-reveal-delay: 165ms; }
+
+  .personal-loan .pl-benefit:nth-child(5),
+  .personal-loan .pl-card:nth-child(5) { --pl-reveal-delay: 220ms; }
+
+  .personal-loan .pl-benefit.pl-motion-entered .pl-benefit-icon {
+    animation: pl-icon-reveal .55s var(--pl-motion-ease) calc(var(--pl-reveal-delay, 0ms) + 65ms) backwards;
+  }
+
+  .personal-loan .pl-button,
+  .personal-loan .pl-card {
+    transition: transform .25s var(--pl-motion-ease), box-shadow .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease;
+  }
+
+  .personal-loan .pl-button svg,
+  .personal-loan .pl-card svg {
+    transition: transform .25s var(--pl-motion-ease);
+  }
+
+  .personal-loan .pl-overview img {
+    transition: scale .45s var(--pl-motion-ease), box-shadow .3s ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .personal-loan .pl-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #08764528;
+  }
+
+  .personal-loan .pl-button:hover svg {
+    transform: translateX(3px);
+  }
+
+  .personal-loan .pl-button.pl-outline:hover {
+    background: var(--pl-green);
+    color: #fff;
+  }
+
+  .personal-loan .pl-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pl-green);
+    box-shadow: 0 9px 20px #08764518;
+  }
+
+  .personal-loan .pl-card:hover svg {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .personal-loan .pl-overview img:hover {
+    scale: 1.015;
+    box-shadow: 0 9px 24px #101c301a;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .personal-loan .pl-hero-photo {
+    animation-name: pl-fade-up;
+  }
+
+  .personal-loan .pl-card,
+  .personal-loan .pl-benefit {
+    --pl-reveal-delay: 0ms !important;
+  }
+}
