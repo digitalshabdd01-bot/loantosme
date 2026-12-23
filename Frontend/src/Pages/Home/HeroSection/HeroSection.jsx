@@ -11,10 +11,10 @@ import creditCardHero from '../../../assets/images/home/credit-card-hero.png'
 
 // Each slide keeps its text, photograph and category together.
 const heroSlides = [
-  { title: 'Loans', description: 'Find financing options for your business, home and personal goals.', icon: loanArt, color: '#087645', background: '#edf5eb', image: loansHero, alt: 'Family meeting with a financial advisor about loans', href: '#products' },
-  { title: 'Credit Cards', description: 'Get cards with exciting rewards, cashback and benefits that match your lifestyle.', icon: cardsArt, color: '#244e9b', background: '#edf3fc', image: creditCardHero, alt: 'Credit card and successful mobile payment', href: '#products' },
-  { title: 'Investments', description: 'Explore investment options and plan for your financial future.', icon: investmentArt, color: '#925508', background: '#fff4e3', image: investmentsHero, alt: 'Financial analyst reviewing investment charts', href: '#products' },
-  { title: 'Credit Score', description: 'Understand your credit health and discover ways to build a stronger credit profile.', icon: scoreArt, color: '#6944a3', background: '#f3effa', image: creditScoreHero, alt: 'Person checking a credit score on a smartphone', href: '#credit-health' },
+  { title: 'Loans', description: 'Find financing options for your business, home and personal goals.', icon: loanArt, color: '#087645', image: loansHero, alt: 'Family meeting with a financial advisor about loans', href: '#products' },
+  { title: 'Credit Cards', description: 'Get cards with exciting rewards, cashback and benefits that match your lifestyle.', icon: cardsArt, color: '#244e9b', image: creditCardHero, alt: 'Credit card and successful mobile payment', href: '#products' },
+  { title: 'Investments', description: 'Explore investment options and plan for your financial future.', icon: investmentArt, color: '#925508', image: investmentsHero, alt: 'Financial analyst reviewing investment charts', href: '#products' },
+  { title: 'Credit Score', description: 'Understand your credit health and discover ways to build a stronger credit profile.', icon: scoreArt, color: '#6944a3', image: creditScoreHero, alt: 'Person checking a credit score on a smartphone', href: '#credit-health' },
 ]
 
 function HeroIcon({ index }) {

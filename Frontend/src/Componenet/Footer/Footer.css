@@ -1,6 +1,5 @@
 .footer {
-  background: #101d31;
-  color: #fff;
+  color: #101d31;
   padding: 27px 0 12px;
   font-size: 11px;
 }
@@ -13,7 +12,7 @@
 }
 
 .footer-about {
-  border-right: 1px solid #ffffff35;
+  border-right: 1px solid #101d3135;
   padding-right: 55px;
 }
 
@@ -29,7 +28,7 @@
 }
 
 .socials a {
-  border: 1px solid #fff8;
+  border: 1px solid #101d3188;
   width: 22px;
   height: 22px;
   border-radius: 4px;
@@ -59,7 +58,7 @@
 }
 
 .footer-bottom {
-  border-top: 1px solid #ffffff2b;
+  border-top: 1px solid #101d312b;
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -75,7 +74,7 @@
 
 .footer-bottom a {
   padding-inline: clamp(4px, 0.8vw, 12px);
-  border-right: 1px solid #ffffff45;
+  border-right: 1px solid #101d3145;
 }
 
 .footer-bottom a:last-child {

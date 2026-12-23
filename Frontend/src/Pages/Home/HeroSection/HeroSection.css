@@ -24,7 +24,6 @@
   display: inline-block;
   width: 48px;
   height: 1px;
-  background: #087645;
 }
 
 .hero-copy h1 {
@@ -120,7 +119,6 @@
 .green-shape {
   width: 45%;
   height: 53%;
-  background: #0b7756;
   left: 5%;
   top: 11%;
 }
@@ -128,7 +126,6 @@
 .coral-shape {
   width: 53%;
   height: 79%;
-  background: #ff927e;
   right: 4%;
   top: 2%;
 }
@@ -305,7 +302,6 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #fbf9f1;
   border-radius: 22px;
   padding: clamp(22px, 4vw, 54px);
   margin-block: 18px 32px;
@@ -318,7 +314,6 @@
   pointer-events: none;
   width: 42%;
   height: 42%;
-  background: linear-gradient(135deg, #b8e391, #39a64c);
   border: 22px solid #dceec5;
 }
 
@@ -338,7 +333,7 @@
 
 .finance-eyebrow { display: flex; align-items: center; gap: 16px; color: #18251e; font-size: 13px; font-weight: 600; letter-spacing: .13em; }
 
-.finance-eyebrow::after { content: ''; width: 48px; height: 4px; border-radius: 8px; background: linear-gradient(90deg,#087645,#8bc5a1); }
+.finance-eyebrow::after { content: ''; width: 48px; height: 4px; border-radius: 8px; }
 
 .finance-copy h1 { font-size: clamp(30px, 3.5vw, 49px); font-weight: 400; line-height: 1.12; letter-spacing: -.035em; margin: 22px 0 16px; color: #17221d; }
 
@@ -350,7 +345,7 @@
 
 .finance-photo { position: relative; min-width: 0; aspect-ratio: 4 / 3; display: grid; place-items: center; isolation: isolate; }
 
-.finance-photo::before { content: ''; position: absolute; inset: 3% 10%; border-radius: 50%; background: #e1efda; z-index: -1; }
+.finance-photo::before { content: ''; position: absolute; inset: 3% 10%; border-radius: 50%; z-index: -1; }
 
 .finance-photo img { display: block; width: 92%; height: 86%; object-fit: cover; border-radius: 22px; box-shadow: 0 16px 32px #123b2620; animation: finance-enter .45s ease both; }
 
@@ -358,27 +353,27 @@
 
 .finance-categories { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 26px); }
 
-.finance-category { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-width: 0; min-height: 104px; padding: 12px 6px; border: 1px solid #e3e9df; border-radius: 18px; background: #f5f9f1; color: #18251e; font: inherit; font-size: clamp(14px, 1.6vw, 21px); font-weight: 650; cursor: pointer; box-shadow: 0 3px 9px #163b2210; transition: background .2s, color .2s; }
+.finance-category { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-width: 0; min-height: 104px; padding: 12px 6px; border: 1px solid #e3e9df; border-radius: 18px; color: #18251e; font: inherit; font-size: clamp(14px, 1.6vw, 21px); font-weight: 650; cursor: pointer; box-shadow: 0 3px 9px #163b2210; transition: background .2s, color .2s; }
 
 .finance-category svg { width: 40px; height: 40px; color: #087645; }
 
-.finance-category.selected { background: #075b36; color: white; border-color: #075b36; }
+.finance-category.selected { color: #075b36; border-color: #075b36; }
 
-.finance-category.selected svg { color: white; }
+.finance-category.selected svg { color: #075b36; }
 
-.finance-category.selected::after { content: ''; position: absolute; bottom: -14px; width: 48px; height: 4px; border-radius: 8px; background: #087645; }
+.finance-category.selected::after { content: ''; position: absolute; bottom: -14px; width: 48px; height: 4px; border-radius: 8px; }
 
 .finance-category:hover { border-color: #087645; }
 
-.finance-arrow { flex: 0 0 46px; height: 46px; border: 0; border-radius: 50%; background: white; color: #087645; font-size: 32px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px #163b2210; }
+.finance-arrow { flex: 0 0 46px; height: 46px; border: 0; border-radius: 50%; color: #087645; font-size: 32px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px #163b2210; }
 
 .finance-progress { position: relative; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px; padding-top: 18px; border-top: 1px solid #eeeae1; color: #17221d; font-size: 14px; }
 
 .finance-count { position: absolute; left: 12%; font-weight: 600; }
 
-.finance-progress > button { width: 40px; height: 7px; border: 0; border-radius: 8px; padding: 0; background: #d9e2dc; cursor: pointer; }
+.finance-progress > button { width: 40px; height: 7px; border: 0; border-radius: 8px; padding: 0; cursor: pointer; }
 
-.finance-progress > button.current { background: #087645; }
+.finance-progress > button.current { }
 
 .finance-hero button:focus-visible, .finance-hero a:focus-visible { outline: 2px solid #172033; outline-offset: 3px; }
 

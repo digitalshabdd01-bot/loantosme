@@ -39,24 +39,22 @@
 }
 
 .button.green {
-  color: #fff;
-  background: #007c49;
+  color: #007c49;
+  border: 1px solid currentColor;
 }
 
 .button.coral {
-  color: #fff;
-  background: #ff644d;
+  color: #d94835;
+  border: 1px solid currentColor;
 }
 
 .button.outline {
   color: #076b42;
-  background: transparent;
   border: 1px solid #168053;
 }
 
 .text-link {
   border: 0;
-  background: none;
   color: #006c3c;
   font-weight: 800;
   display: inline-flex;

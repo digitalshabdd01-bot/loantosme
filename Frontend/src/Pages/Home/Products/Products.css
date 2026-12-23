@@ -34,6 +34,7 @@
   grid-template-columns: repeat(4,1fr);
   gap: 13px;
   margin-top: 24px;
+  
 }
 
 .product-card {
@@ -45,6 +46,7 @@
   align-items: flex-start;
   overflow: hidden;
   transition: transform .2s;
+  border: 2px solid green;
 }
 
 .product-card:hover {
@@ -52,19 +54,15 @@
 }
 
 .product-card.peach {
-  background: #fbe8e2;
 }
 
 .product-card.mint {
-  background: #e3f4e9;
 }
 
 .product-card.cream {
-  background: #fff1db;
 }
 
 .product-card.sage {
-  background: #eaf5e6;
 }
 
 .product-card img {

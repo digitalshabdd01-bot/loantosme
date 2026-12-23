@@ -13,7 +13,6 @@
 .credit-section:before, .credit-section:after {
   content: '';
   position: absolute;
-  background: #b9e7c7;
   opacity: .65;
   filter: blur(.2px);
   z-index: 0;
@@ -73,7 +72,6 @@
 }
 
 .score-panel {
-  background: #fffaf8cc;
   border: 1px solid #efece6;
   box-shadow: 0 12px 35px #44352410;
   border-radius: 21px;
@@ -108,8 +106,7 @@
 
 .score-number span {
   vertical-align: middle;
-  background: #058750;
-  color: white;
+  color: #058750;
   padding: 6px 20px;
   border-radius: 16px;
   font-size: 11px;
@@ -120,7 +117,6 @@
 .score-meter {
   height: 10px;
   border-radius: 10px;
-  background: linear-gradient(90deg,#fa6e5d 0%,#ffb36c 27%,#f5d05b 51%,#80ce78 73%,#00a965 100%);
   position: relative;
 }
 
@@ -131,7 +127,6 @@
   width: 22px;
   height: 22px;
   border: 5px solid #008e54;
-  background: white;
   border-radius: 50%;
   box-shadow: 0 2px 5px #0002;
 }
@@ -167,26 +162,20 @@
   border: 0;
   border-radius: 15px;
   padding: 4px 12px;
-  background: #f4f4f3;
   font-size: 10px;
   font-weight: 800;
 }
 
 .periods button.active {
-  background: #05874e;
-  color: white;
+  color: #05874e;
+  border: 1px solid currentColor;
 }
 
 .chart {
   height: 145px;
   position: relative;
   margin-top: 12px;
-  padding-left: 38px;
-  background: repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#e8e9e5 35px,#e8e9e5 36px);
-  background-size: calc(100% - 38px) 100%;
-  background-repeat: no-repeat;
-  background-position: right top;
-}
+  padding-left: 38px;}
 
 .chart svg {
   width: 100%;
@@ -215,8 +204,7 @@
   position: absolute;
   right: 0;
   top: 5px;
-  background: #087945;
-  color: #fff;
+  color: #087945;
   border-radius: 13px;
   padding: 3px 11px;
   font-size: 10px;

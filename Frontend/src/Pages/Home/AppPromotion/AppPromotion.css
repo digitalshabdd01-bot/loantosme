@@ -1,9 +1,8 @@
 .app-section {
   min-height: 240px;
   border-radius: 24px;
-  background: radial-gradient(circle at 22% 30%,#138a65,#006548 48%,#064a3a 100%);
   position: relative;
-  color: #fff;
+  color: #101c30;
   overflow: visible;
   margin-top: 0;
 }
@@ -12,7 +11,6 @@
   position: absolute;
   width: 310px;
   height: 290px;
-  background: #ff8d78;
   border-radius: 50%;
   left: 80px;
   bottom: -140px;
@@ -37,7 +35,7 @@
 }
 
 .app-content .eyebrow {
-  color: #fff;
+  color: #087645;
   font-size: 10px;
 }
 
@@ -83,8 +81,8 @@
   height: 33px;
   min-width: 113px;
   border-radius: 4px;
-  background: #050505;
-  color: #fff;
+  color: #101c30;
+  border: 1px solid currentColor;
   display: flex;
   align-items: center;
   gap: 5px;
