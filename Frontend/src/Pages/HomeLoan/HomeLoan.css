@@ -127,6 +127,23 @@
   object-fit: cover;
   border-radius: 13px;
 }
+.hl-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.hl-resource {
+  padding: 14px 18px;
+  border: 1px solid #dce5df;
+  border-radius: 9px;
+  background: #fff;
+}
+.hl-resource summary { color: var(--hl-deep); font-weight: 700; cursor: pointer; }
+#root .hl-resource p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
+.hl-resource:target, .hl-card:target { border-color: var(--hl-green); }
+.hl-card, .hl-resource, .hl-overview { scroll-margin-top: 20px; }
+.hl-profession-options { margin-top: 34px; }
 #root .hl-eyebrow {
   margin: 0 0 8px;
   color: var(--hl-green);
@@ -206,6 +223,7 @@
   .hl-benefit:nth-child(even) { border-left: 1px solid #dce5de; }
   .hl-benefit:nth-child(n+3) { border-top: 1px solid #dce5de; }
   .hl-overview { grid-template-columns: 1fr; gap: 20px; margin: 32px 0; }
+  .hl-resources { grid-template-columns: 1fr; margin-bottom: 26px; }
   .hl-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hl-card summary { min-height: 168px; }
   .hl-apply { flex-wrap: wrap; gap: 12px; padding: 20px; }

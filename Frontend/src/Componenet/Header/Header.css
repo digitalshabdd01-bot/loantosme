@@ -1,5 +1,6 @@
 .site-header {
   height: 76px;
+  background: #fff;
   border-top: 3px solid #008640;
   position: relative;
   z-index: 10;
@@ -38,6 +39,74 @@
 .nav-links a:hover {
   color: #007c49;
 }
+
+.home-loan-nav {
+  display: flex;
+  align-items: center;
+  padding-block: 20px;
+  margin-block: -20px;
+}
+.home-loan-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.home-loan-nav-button:hover,
+.home-loan-nav-button[aria-expanded="true"],
+.home-loan-nav-button.active { color: #005d26; background: #e5f6e8; }
+.home-loan-nav-button svg { transition: transform .2s ease; }
+.home-loan-nav-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.home-loan-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, calc(100% - 48px));
+  padding: 25px 28px;
+  background: #fff;
+  border: 1px solid #dce7df;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 14px 30px #12372726;
+}
+.home-loan-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  text-align: left;
+}
+.home-loan-menu-group + .home-loan-menu-group { border-left: 1px solid #e0e8e2; padding-left: 22px; }
+.home-loan-menu-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #075b32;
+  font-size: 17px;
+  letter-spacing: normal;
+}
+.home-loan-menu-group h2 svg { flex: none; color: #087b35; }
+.home-loan-menu-group ul { list-style: none; padding: 0; margin: 0; }
+.home-loan-menu-group li a {
+  display: block;
+  padding: 8px 6px;
+  border-radius: 5px;
+  color: #243548;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: normal;
+  line-height: 1.35;
+}
+.home-loan-menu-group li a:hover,
+.home-loan-menu-group li a:focus-visible { color: #005d26; background: #eaf6ed; }
 
 .nav-links a.active {
   color: #005d26;
@@ -191,6 +260,21 @@
 
 /* Mobile navigation stays within the viewport, including at 320px. */
 @media (max-width: 820px) {
+  .home-loan-nav { width: 100%; padding: 0; margin: 0; flex-direction: column; align-items: stretch; }
+  .home-loan-nav-button { justify-content: space-between; min-height: 44px; font-size: 14px; }
+  .home-loan-dropdown {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 14px 8px 8px 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .home-loan-menu { grid-template-columns: 1fr; gap: 14px; }
+  .home-loan-menu-group + .home-loan-menu-group { border-left: 0; border-top: 1px solid #e0e8e2; padding: 12px 0 0; }
+  .home-loan-menu-group h2 { margin-bottom: 5px; font-size: 15px; }
+  .home-loan-menu-group li a { padding: 9px 6px; }
   .site-header .nav-links.open {
     top: 100%;
     background: #fff;

@@ -4,7 +4,7 @@ import Header from './Componenet/Header/Header'
 import Footer from './Componenet/Footer/Footer'
 import Home from './Pages/Home/Home'
 import PersonalLoan from './Pages/PersonalLoan/PersonalLoan'
-import BusinessLoan from './Pages/Business/BusinessLoan'
+import BusinessLoan from './Pages/business/BusinessLoan'
 import HomeLoan from './Pages/HomeLoan/HomeLoan'
 import './App.css'
 

@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowLeftRight, ArrowRight, Building2, CalendarDays, Check, Coins,
-  FileText, House, Laptop, MapPin, PaintRoller, Percent,
+  FileText, Globe, House, Laptop, MapPin, PaintRoller, Percent, UserRound, BriefcaseBusiness,
 } from 'lucide-react'
 import heroImage from './assets/hero.webp'
 import overviewImage from './assets/overview.webp'
@@ -16,18 +16,55 @@ const benefits = [
 ]
 
 const options = [
-  { icon: House, title: 'Home Purchase Loan', description: 'Finance your dream home with ease.', detail: 'A purchase loan can help finance an eligible new or resale residential property.' },
-  { icon: PaintRoller, title: 'Home Renovation Loan', description: 'Upgrade and add value to your home.', detail: 'Explore financing for eligible repairs, improvements and renovations to an existing home.' },
-  { icon: Building2, title: 'Home Construction Loan', description: 'Build your home the way you envision it.', detail: 'Construction loans can fund an eligible residential build, often in stages as work progresses.' },
-  { icon: MapPin, title: 'Plot Loan', description: 'Buy a residential plot for your future home.', detail: 'A plot loan may help purchase eligible residential land. Lenders may set construction timelines.' },
-  { icon: Coins, title: 'Top Up Home Loan', description: 'Get additional funds on your existing home loan.', detail: 'Eligible existing borrowers may be able to access additional funding, subject to lender terms.' },
-  { icon: ArrowLeftRight, title: 'Balance Transfer', description: 'Move your existing home loan to a better option.', detail: 'A balance transfer moves an existing home loan to another lender. Compare rates and fees before switching.' },
+  { id: 'home-purchase-loan', icon: House, title: 'Home Purchase Loan', description: 'Finance your dream home with ease.', detail: 'A purchase loan can help finance an eligible new or resale residential property.' },
+  { id: 'home-renovation-loan', icon: PaintRoller, title: 'Home Renovation Loan', description: 'Upgrade and add value to your home.', detail: 'Explore financing for eligible repairs, improvements and renovations to an existing home.' },
+  { id: 'home-construction-loan', icon: Building2, title: 'Home Construction Loan', description: 'Build your home the way you envision it.', detail: 'Construction loans can fund an eligible residential build, often in stages as work progresses.' },
+  { id: 'plot-loan', icon: MapPin, title: 'Plot Loan', description: 'Buy a residential plot for your future home.', detail: 'A plot loan may help purchase eligible residential land. Lenders may set construction timelines.' },
+  { id: 'top-up-home-loan', icon: Coins, title: 'Top Up Home Loan', description: 'Get additional funds on your existing home loan.', detail: 'Eligible existing borrowers may be able to access additional funding, subject to lender terms.' },
+  { id: 'home-loan-balance-transfer', icon: ArrowLeftRight, title: 'Home Loan Balance Transfer', description: 'Explore a transfer for your existing home loan.', detail: 'A balance transfer moves an existing home loan to another lender. Compare rates and fees before switching.' },
+  { id: 'nri-home-loan', icon: Globe, title: 'NRI Home Loan', description: 'Explore home financing options for NRIs.', detail: 'NRI borrowers can explore residential property financing in India. Documentation and eligibility vary by lender.' },
+  { id: 'home-extension-loan', icon: House, title: 'Home Extension Loan', description: 'Finance additional space in your home.', detail: 'An extension loan may help fund eligible additions to an existing residential property.' },
 ]
 
+const professionOptions = [
+  { id: 'home-loan-self-employed', icon: BriefcaseBusiness, title: 'Home Loan for Self Employed', description: 'Explore financing for self-employed applicants.', detail: 'Lenders may review business income, tax returns and financial statements when assessing self-employed applicants.' },
+  { id: 'home-loan-women', icon: UserRound, title: 'Home Loan for Women', description: 'Explore home loan options for women borrowers.', detail: 'Some lenders offer special terms to eligible women borrowers. Check individual lender requirements.' },
+]
+
+const overviewOptions = [
+  { id: 'home-loan-interest-rates', title: 'Home Loan Interest Rates', detail: 'Home loan rates may be fixed or floating. Actual rates depend on the lender, credit profile and loan terms.' },
+  { id: 'home-loan-low-cibil', title: 'Home Loan Low CIBIL Score', detail: 'A lower credit score can affect eligibility and pricing. Review your credit report and compare lender requirements before applying.' },
+]
+
+function LoanCards({ items }) {
+  return <div className="hl-card-grid">
+    {items.map(({ id, icon: Icon, title, description, detail }) => (
+      <details className="hl-card" id={id} key={id}>
+        <summary>
+          <Icon className="hl-card-icon" aria-hidden="true" />
+          <span className="hl-card-title">{title}</span>
+          <span className="hl-card-description">{description}</span>
+          <ArrowRight className="hl-card-arrow" aria-hidden="true" />
+        </summary>
+        <p className="hl-card-detail">{detail}</p>
+      </details>
+    ))}
+  </div>
+}
+
 export default function HomeLoan() {
+  const location = useLocation()
   useEffect(() => {
     document.title = 'Home Loan | Loan to SME'
   }, [])
+
+  useEffect(() => {
+    if (!location.hash) return
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target) return
+    if (target instanceof HTMLDetailsElement) target.open = true
+    target.scrollIntoView()
+  }, [location.hash, location.key])
 
   return (
     <main className="home-loan">
@@ -51,7 +88,7 @@ export default function HomeLoan() {
           ))}
         </section>
 
-        <section className="hl-overview" aria-labelledby="hl-overview-title">
+        <section className="hl-overview" id="home-loan-overview" aria-labelledby="hl-overview-title">
           <div>
             <h2 id="hl-overview-title">Home Loan Overview</h2>
             <p>A Home Loan helps you turn your dream home into reality with access to funds, flexible repayment options and a digital experience on Loan to SME.</p>
@@ -64,22 +101,24 @@ export default function HomeLoan() {
           <img src={overviewImage} alt="House keys on architectural plans" loading="lazy" />
         </section>
 
+        <section className="hl-resources" aria-label="Home Loan overview topics">
+          {overviewOptions.map(({ id, title, detail }) => (
+            <details className="hl-resource" id={id} key={id}>
+              <summary>{title}</summary>
+              <p>{detail}</p>
+            </details>
+          ))}
+        </section>
+
         <section id="home-loan-options" className="hl-options" aria-labelledby="hl-options-title">
           <p className="hl-eyebrow">Loan Categories</p>
           <h2 id="hl-options-title">Explore Home Loan Options</h2>
-          <div className="hl-card-grid">
-            {options.map(({ icon: Icon, title, description, detail }) => (
-              <details className="hl-card" key={title}>
-                <summary>
-                  <Icon className="hl-card-icon" aria-hidden="true" />
-                  <span className="hl-card-title">{title}</span>
-                  <span className="hl-card-description">{description}</span>
-                  <ArrowRight className="hl-card-arrow" aria-hidden="true" />
-                </summary>
-                <p className="hl-card-detail">{detail}</p>
-              </details>
-            ))}
-          </div>
+          <LoanCards items={options} />
+        </section>
+
+        <section className="hl-options hl-profession-options" aria-labelledby="hl-profession-title">
+          <h2 id="hl-profession-title">Home Loans by Profession</h2>
+          <LoanCards items={professionOptions} />
         </section>
 
         <section className="hl-apply" aria-labelledby="hl-apply-title">
