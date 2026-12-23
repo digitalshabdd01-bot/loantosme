@@ -5,6 +5,7 @@ import Footer from './Componenet/Footer/Footer'
 import Home from './Pages/Home/Home'
 import PersonalLoan from './Pages/PersonalLoan/PersonalLoan'
 import BusinessLoan from './Pages/business/BusinessLoan'
+import HomeLoan from './Pages/HomeLoan/HomeLoan'
 import './App.css'
 
 export default function App() {
@@ -24,7 +25,9 @@ export default function App() {
       ? <PersonalLoan />
       : location.pathname.replace(/\/$/, '') === '/business-loan'
         ? <BusinessLoan />
-        : <Home />}
+        : location.pathname.replace(/\/$/, '') === '/home-loan'
+          ? <HomeLoan />
+          : <Home />}
     <Footer />
   </>
 }

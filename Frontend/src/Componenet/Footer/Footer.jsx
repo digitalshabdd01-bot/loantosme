@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="footer-group">
           <h3>Products</h3>
           <Link to="/#products">Personal Loan</Link>
-          <Link to="/#products">Home Loan</Link>
+          <Link to="/home-loan">Home Loan</Link>
           <Link to="/business-loan">Business Loan</Link>
           <Link to="/#products">Credit Cards</Link>
           <Link to="/#products">Investments</Link>
