@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
 import Logo from '../Logo/Logo'
 import './Header.css'
 
@@ -20,8 +21,8 @@ export default function Header() {
         <Logo />
 
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <Link to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</Link>
-          <Link to="/#calculators" onClick={() => setMenuOpen(false)}>Business Loan </Link>
+          <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
+          <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Home Loan </Link>
           <Link to="/#partners" onClick={() => setMenuOpen(false)}>Other Loan</Link>
         </nav>
@@ -45,7 +46,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? '?' : '?'}
+          {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
         </button>
       </div>
     </header>

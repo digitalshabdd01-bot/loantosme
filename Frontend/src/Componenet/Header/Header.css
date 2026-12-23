@@ -39,6 +39,13 @@
   color: #007c49;
 }
 
+.nav-links a.active {
+  color: #005d26;
+  background: #e5f6e8;
+  border-radius: 7px;
+  padding: 9px 12px;
+}
+
 .chevron {
   width: 14px;
   height: 14px;

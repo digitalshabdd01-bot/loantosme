@@ -22,7 +22,7 @@ export default function Footer() {
           <h3>Products</h3>
           <Link to="/#products">Personal Loan</Link>
           <Link to="/#products">Home Loan</Link>
-          <Link to="/#products">Business Loan</Link>
+          <Link to="/business-loan">Business Loan</Link>
           <Link to="/#products">Credit Cards</Link>
           <Link to="/#products">Investments</Link>
         </div>
