@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './Componenet/Header/Header'
 import Footer from './Componenet/Footer/Footer'
 import Home from './Pages/Home/Home'
 import PersonalLoan from './Pages/PersonalLoan/PersonalLoan'
-import BusinessLoan from './Pages/business/BusinessLoan'
+import BusinessLoan from './Pages/Business/BusinessLoan'
 import './App.css'
 
 export default function App() {
@@ -20,11 +20,13 @@ export default function App() {
 
   return <>
     <Header />
-    {location.pathname.replace(/\/$/, '') === '/personal-loan'
-      ? <PersonalLoan />
-      : location.pathname.replace(/\/$/, '') === '/business-loan'
-        ? <BusinessLoan />
-        : <Home />}
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/personal-loan" element={<PersonalLoan />} />
+      <Route path="/business-loan" element={<BusinessLoan />} />
+      <Route path="*" element={<Home />} />
+      <Route path="other-Loan" element={<></>}/>
+    </Routes>
     <Footer />
   </>
 }
