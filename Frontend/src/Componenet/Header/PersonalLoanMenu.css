@@ -1,0 +1,167 @@
+/* Personal Loan dropdown only. Other navigation items keep their existing styles. */
+.personal-loan-menu {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.personal-loan-trigger {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.personal-loan-menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  min-height: 34px;
+  border: 0;
+  padding: 0;
+  color: #101c30;
+  border-radius: 6px;
+}
+
+.personal-loan-menu-toggle:hover,
+.personal-loan-menu.is-open .personal-loan-menu-toggle {
+  color: #087645;
+}
+
+.personal-loan-menu.is-open .personal-loan-menu-toggle svg {
+  transform: rotate(180deg);
+}
+
+.personal-loan-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(850px, calc(100% - 48px));
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 38px;
+  background: #fff;
+  border: 1px solid #e4ebe5;
+  border-top: 3px solid #087645;
+  border-radius: 0 0 12px 12px;
+  padding: 24px 30px;
+  box-shadow: 0 14px 32px #101c301c;
+}
+
+.personal-loan-dropdown[hidden] {
+  display: none;
+}
+
+.personal-loan-menu-group {
+  min-width: 0;
+}
+
+.personal-loan-menu-group.overview {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid #e8ede9;
+  padding-bottom: 18px;
+}
+
+.personal-loan-menu-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 0 10px;
+  color: #087645;
+}
+
+.personal-loan-menu-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.personal-loan-menu-group.overview ul {
+  columns: 2;
+  column-gap: 38px;
+}
+
+.personal-loan-menu-group li {
+  break-inside: avoid;
+}
+
+.nav-links .personal-loan-dropdown a {
+  display: block;
+  white-space: normal;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #101c30;
+}
+
+.nav-links .personal-loan-dropdown a:hover,
+.nav-links .personal-loan-dropdown a:focus-visible {
+  color: #087645;
+  background: #f0f8f2;
+}
+
+@media (min-width: 821px) {
+  .nav-links {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links.open:has(.personal-loan-menu.is-open) {
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    background: #fff;
+  }
+
+  .personal-loan-menu {
+    display: block;
+    width: 100%;
+  }
+
+  .personal-loan-trigger {
+    justify-content: space-between;
+  }
+
+  .personal-loan-menu-toggle {
+    width: 40px;
+    min-height: 40px;
+  }
+
+  .personal-loan-dropdown {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: 1fr;
+    border: 1px solid #e4ebe5;
+    border-radius: 9px;
+    box-shadow: none;
+    margin: 6px 0;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .personal-loan-menu-group.overview {
+    grid-column: auto;
+    padding-bottom: 12px;
+  }
+
+  .personal-loan-menu-group.overview ul {
+    columns: 1;
+  }
+
+  .personal-loan-menu-group:not(:last-child) {
+    border-bottom: 1px solid #e8ede9;
+    padding-bottom: 12px;
+  }
+}

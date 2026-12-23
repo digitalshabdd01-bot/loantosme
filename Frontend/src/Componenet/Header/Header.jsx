@@ -2,15 +2,8 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import Logo from '../Logo/Logo'
+import PersonalLoanMenu from './PersonalLoanMenu'
 import './Header.css'
-
-function Chevron() {
-  return (
-    <svg className="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -21,7 +14,7 @@ export default function Header() {
         <Logo />
 
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
+          <PersonalLoanMenu onNavigate={() => setMenuOpen(false)} />
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Home Loan </Link>
           <Link to="/#partners" onClick={() => setMenuOpen(false)}>Other Loan</Link>

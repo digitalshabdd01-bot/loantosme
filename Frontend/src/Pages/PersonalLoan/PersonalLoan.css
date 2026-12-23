@@ -90,3 +90,14 @@
   .personal-loan .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .personal-loan .pl-button { font-size: 14px; padding-inline: 14px; }
 }
+
+/* Keep the selected topic visible when opening a header dropdown link. */
+.personal-loan .pl-card[id] {
+  scroll-margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+
+.personal-loan .pl-card:target {
+  border-color: var(--pl-green);
+  box-shadow: 0 0 0 2px #08764518;
+}
