@@ -1,0 +1,8 @@
+.personal-loan .pl-apply-banner { display: grid; grid-template-columns: 170px 1fr auto; align-items: center; gap: 26px; border-radius: 18px; background: #102c4c; color: #fff; padding: 20px 30px; }
+.personal-loan .pl-apply-banner img { width: 160px; max-height: 130px; object-fit: contain; border-radius: 8px; }
+.personal-loan .pl-apply-copy { border-left: 1px solid #ffffff70; padding-left: 26px; }
+.personal-loan .pl-apply-copy h2 { font-size: clamp(24px, 2.6vw, 34px); margin: 0 0 8px; color: #fff; }
+#root .personal-loan .pl-apply-copy p { font-size: 17px; margin: 0; }
+.personal-loan .pl-apply-banner .pl-button { background: #fff; color: var(--pl-green); border-color: #fff; white-space: nowrap; }
+@media (max-width: 900px) { .personal-loan .pl-apply-banner { grid-template-columns: 110px 1fr; padding: 18px; gap: 16px; } .personal-loan .pl-apply-banner .pl-button { grid-column: 2; justify-self: start; } .personal-loan .pl-apply-copy { padding-left: 16px; } }
+@media (max-width: 480px) { .personal-loan .pl-apply-banner { grid-template-columns: 1fr; text-align: center; justify-items: center; } .personal-loan .pl-apply-copy { border: 0; padding: 0; } .personal-loan .pl-apply-banner .pl-button { grid-column: 1; justify-self: center; } }

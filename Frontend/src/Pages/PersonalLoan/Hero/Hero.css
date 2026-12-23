@@ -1,0 +1,18 @@
+.personal-loan .pl-hero { background: #f7f8f8; }
+.personal-loan .pl-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 0; font-size: 14px; font-weight: 500; }
+.personal-loan .pl-breadcrumb a:hover { color: var(--pl-green); }
+.personal-loan .pl-hero-layout { display: grid; grid-template-columns: 43% 57%; align-items: center; min-height: 360px; }
+.personal-loan .pl-hero-copy { padding: 24px 24px 32px 0; }
+.personal-loan .pl-tag { display: inline-block; border: 1px solid var(--pl-green); border-radius: 9px; padding: 6px 14px; font-size: 18px; font-weight: 700; }
+.personal-loan .pl-hero h1 { font-size: clamp(36px, 4.6vw, 62px); margin: 16px 0; line-height: 1.04; letter-spacing: -.04em; }
+.personal-loan .pl-hero h1 span { display: block; color: var(--pl-green); }
+#root .personal-loan .pl-hero-copy p { max-width: 420px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; margin-bottom: 24px; }
+.personal-loan .pl-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.personal-loan .pl-hero-photo { align-self: stretch; position: relative; display: flex; flex-direction: column; justify-content: end; min-width: 0; }
+.personal-loan .pl-hero-photo img { width: 100%; height: auto; max-height: 460px; object-fit: contain; object-position: bottom; }
+.personal-loan .pl-hero-photo small { display: block; color: #405047; background: #f7f8f8; padding: 6px 8px; font-size: 11px; text-align: center; }
+@media (max-width: 760px) {
+  .personal-loan .pl-hero-layout { grid-template-columns: 1fr; min-height: auto; }
+  .personal-loan .pl-hero-copy { padding: 18px 0 24px; }
+  .personal-loan .pl-hero-photo img { max-height: 350px; }
+}

@@ -20,7 +20,7 @@ export default function Header() {
         <Logo />
 
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <Link to="/#products" onClick={() => setMenuOpen(false)}>Personal Loan</Link>
+          <Link to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</Link>
           <Link to="/#calculators" onClick={() => setMenuOpen(false)}>Business Loan </Link>
           <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Home Loan </Link>
           <Link to="/#partners" onClick={() => setMenuOpen(false)}>Other Loan</Link>

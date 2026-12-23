@@ -1,0 +1,2 @@
+.personal-loan .pl-by-need .pl-card { font-size: 15px; min-height: 116px; }
+@media (max-width: 720px) { .personal-loan .pl-by-need .pl-card { font-size: 14px; } }

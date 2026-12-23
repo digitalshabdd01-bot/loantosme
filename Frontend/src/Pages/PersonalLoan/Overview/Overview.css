@@ -1,0 +1,7 @@
+.personal-loan .pl-overview { display: grid; grid-template-columns: 43% 53%; gap: 4%; align-items: center; }
+#root .personal-loan .pl-overview p { font-size: 17px; line-height: 1.5; margin-bottom: 18px; max-width: 560px; }
+.personal-loan .pl-overview ul { padding: 0; margin: 0; display: grid; gap: 10px; list-style: none; }
+.personal-loan .pl-overview li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.personal-loan .pl-overview li svg { color: #fff; background: var(--pl-green); padding: 3px; border-radius: 50%; width: 22px; height: 22px; flex-shrink: 0; }
+.personal-loan .pl-overview img { width: 100%; border-radius: 14px; aspect-ratio: 2 / 1; object-fit: cover; }
+@media (max-width: 760px) { .personal-loan .pl-overview { grid-template-columns: 1fr; gap: 20px; } #root .personal-loan .pl-overview p { font-size: 16px; } }

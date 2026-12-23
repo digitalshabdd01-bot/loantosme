@@ -1,0 +1,10 @@
+.personal-loan .pl-benefits { border-bottom: 1px solid #eef0ee; padding: 20px 0; }
+.personal-loan .pl-benefits-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.personal-loan .pl-benefit { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-right: 1px solid #e9ece9; }
+.personal-loan .pl-benefit:first-child { padding-left: 0; }
+.personal-loan .pl-benefit:last-child { border-right: 0; }
+.personal-loan .pl-benefit-icon { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f0f8f2; color: var(--pl-green); }
+.personal-loan .pl-benefit strong { display: block; font-size: 14px; line-height: 1.3; }
+#root .personal-loan .pl-benefit p { font-size: 13px; margin: 3px 0 0; line-height: 1.35; color: #404b55; }
+@media (max-width: 1100px) { .personal-loan .pl-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .personal-loan .pl-benefit { border: 0; padding: 4px 0; } }
+@media (max-width: 600px) { .personal-loan .pl-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .personal-loan .pl-benefit { gap: 7px; align-items: flex-start; } .personal-loan .pl-benefit-icon { width: 36px; height: 36px; } .personal-loan .pl-benefit-icon svg { width: 24px; height: 24px; } }

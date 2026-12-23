@@ -1,0 +1,92 @@
+.personal-loan {
+  --pl-green: #087645;
+  --pl-navy: #101c30;
+  color: var(--pl-navy);
+  background: #fff;
+  word-spacing: normal;
+}
+.personal-loan .pl-content {
+  padding-top: 36px;
+  padding-bottom: 36px;
+  display: grid;
+  gap: 38px;
+}
+.personal-loan .pl-title {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: -.035em;
+}
+.personal-loan .pl-title::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 6px;
+  background: var(--pl-green);
+}
+.personal-loan .pl-button {
+  border: 1px solid var(--pl-green);
+  background: var(--pl-green);
+  color: #fff;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.personal-loan .pl-button.pl-outline {
+  background: #fff;
+  color: var(--pl-green);
+}
+.personal-loan .pl-button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.personal-loan .pl-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pl-columns), minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.personal-loan .pl-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #edf0ed;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px #101c3010;
+  min-height: 120px;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.personal-loan .pl-card svg {
+  color: var(--pl-green);
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+@media (max-width: 1100px) {
+  .personal-loan .pl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .personal-loan .pl-content { gap: 28px; padding-block: 24px; }
+  .personal-loan .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .personal-loan .pl-card { font-size: 14px; min-height: 108px; }
+}
+@media (max-width: 450px) {
+  .personal-loan .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .personal-loan .pl-button { font-size: 14px; padding-inline: 14px; }
+}
