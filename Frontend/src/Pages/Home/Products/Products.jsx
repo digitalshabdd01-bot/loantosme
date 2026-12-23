@@ -1,8 +1,8 @@
 import './Products.css'
-import loanArt from '../../../assets/images/home/loans.svg'
-import cardsArt from '../../../assets/images/home/cards.svg'
-import investmentArt from '../../../assets/images/home/investments.svg'
-import scoreArt from '../../../assets/images/home/score.svg'
+import loanArt from './icons/loans.svg'
+import cardsArt from './icons/cards.svg'
+import investmentArt from './icons/investments.svg'
+import scoreArt from './icons/score.svg'
 
 const products = [
   {title:'Loans',description:'Home, Personal, Business and more',action:'Explore Loans',image:loanArt,shade:'peach'},
