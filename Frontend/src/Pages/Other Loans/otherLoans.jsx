@@ -1,3 +1,7 @@
 export default function OtherLoans() {
-  return <></>
+  return <>
+    <div>
+        <p>Home  Loans  Routes</p> 
+    </div>
+  </>
 }
