@@ -16,7 +16,7 @@ export default function Header() {
           <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <NavLink to="/home-loan" onClick={() => setMenuOpen(false)}>Home Loan</NavLink>
-          <Link to="/#partners" onClick={() => setMenuOpen(false)}>Other Loan</Link>
+          <NavLink to="/other-loans" onClick={() => setMenuOpen(false)}>Other Loans</NavLink>
         </nav>
 
         <div className="header-actions">

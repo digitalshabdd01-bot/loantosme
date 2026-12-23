@@ -6,6 +6,7 @@ import Home from './Pages/Home/Home'
 import PersonalLoan from './Pages/PersonalLoan/PersonalLoan'
 import BusinessLoan from './Pages/business/BusinessLoan'
 import HomeLoan from './Pages/HomeLoan/HomeLoan'
+import OtherLoans from './Pages/Other Loans/otherLoans'
 import './App.css'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
       <Route path="/personal-loan" element={<PersonalLoan />} />
       <Route path="/business-loan" element={<BusinessLoan />} />
       <Route path="/home-loan" element={<HomeLoan />} />
+      <Route path="/other-loans" element={<OtherLoans />} />
       <Route path="*" element={<Home />} />
     </Routes>
     <Footer />
