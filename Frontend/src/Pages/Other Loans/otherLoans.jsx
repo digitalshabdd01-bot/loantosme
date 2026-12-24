@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Bike, CarFront, ChevronRight, ChevronDown, Coins, Gem,
-  GraduationCap, House, Wrench, LayoutGrid, ShieldCheck,
+  GraduationCap, House, LayoutGrid, ShieldCheck,
   Laptop, Search, ClipboardCheck,
   IndianRupee, FileText, Target, UserRound, Wallet,
 } from 'lucide-react'
@@ -11,7 +11,6 @@ import educationImage from './assets/education.webp'
 import carImage from './assets/car.webp'
 import goldImage from './assets/gold.webp'
 import propertyImage from './assets/property.webp'
-import equipmentImage from './assets/equipment.webp'
 import bikeImage from './assets/two-wheeler.webp'
 import microImage from './assets/micro.webp'
 import againstCarImage from './assets/against-car.webp'
@@ -23,7 +22,6 @@ const loanRoutes = [
   { id: 'vehicle', title: 'Car Loan', description: 'See financing options for a new or used car.', icon: CarFront, image: carImage, detail: 'Compare down payments, interest rates, repayment periods and vehicle eligibility before choosing a car loan.' },
   { id: 'gold', title: 'Gold Loan', description: 'Find out how eligible gold can support your plans.', icon: Gem, image: goldImage, detail: 'A gold loan uses eligible gold as collateral. The lender assesses its value and sets the loan amount, charges and repayment terms.' },
   { id: 'property', title: 'Loan Against Property', description: 'Explore funding by using your property as security.', icon: House, image: propertyImage, detail: 'Property-backed financing depends on the property valuation, title documents, income and lender requirements. Review the risk to the pledged property.' },
-  { id: 'equipment', title: 'Equipment Loan', description: 'Explore finance for machinery and equipment.', icon: Wrench, image: equipmentImage, detail: 'Equipment financing may help businesses acquire eligible machinery. Compare the equipment cost, repayment terms and security requirements.' },
   { id: 'two-wheeler', title: 'Two-Wheeler Loan', description: 'Explore financing for a new two-wheeler.', icon: Bike, image: bikeImage, detail: 'Compare vehicle prices, down payments, loan terms and total borrowing costs when choosing two-wheeler financing.' },
   { id: 'vehicle', title: 'Loan Against Car', description: 'See loan options backed by a vehicle you own.', icon: CarFront, image: againstCarImage, detail: 'A loan against an existing car uses an eligible vehicle as security. Loan availability depends on ownership, vehicle condition and the lender’s assessment.' },
   { id: 'micro', title: 'Micro Loan', description: 'Consider smaller loans for short-term needs.', icon: Coins, image: microImage, detail: 'Smaller loans can help meet eligible short-term needs. Check the total cost, repayment schedule and whether the loan is affordable.' },
@@ -43,7 +41,7 @@ const steps = [
 ]
 
 const faqs = [
-  ['What types of other loans do you offer?', 'Explore education, car, gold, property-backed, equipment, two-wheeler, vehicle-backed and micro loan information on this page. Availability depends on the lender.'],
+  ['What types of other loans do you offer?', 'Explore education, car, gold, property-backed, two-wheeler, vehicle-backed and micro loan information on this page. Availability depends on the lender.'],
   ['Who is eligible to apply for these loans?', 'Eligibility varies by lender and product. Age, residency, income, credit history and any collateral can affect eligibility.'],
   ['What documents are required?', 'Common requirements may include identity and address proof, income records, bank statements and loan-specific documents. Ask your chosen lender for its checklist.'],
   ['How long does the approval process take?', 'Processing times vary with the lender, product, verification and completeness of your application. An approval time is not guaranteed.'],
@@ -109,7 +107,7 @@ export default function OtherLoans() {
       <div className="ol-hero-photo">
         <img src={heroImage} alt="Woman comparing financial options on her laptop" width="1600" height="900" fetchPriority="high" />
         <div className="ol-hero-features">
-          <span><LayoutGrid aria-hidden="true" /><strong>8 Loan Options</strong></span>
+          <span><LayoutGrid aria-hidden="true" /><strong>7 Loan Options</strong></span>
           <span><Wallet aria-hidden="true" /><strong>Secured & Unsecured</strong></span>
           <span><ShieldCheck aria-hidden="true" /><strong>Compare Loan Terms</strong></span>
         </div>
