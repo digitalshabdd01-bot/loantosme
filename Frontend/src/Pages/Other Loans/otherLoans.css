@@ -82,7 +82,16 @@
 #root .other-loans .ol-journey-track p { font-size: 13px; line-height: 1.4; margin: 0; color: #43534b; }
 .other-loans .ol-how-band { background: #f0f8f1; padding: 22px 0; }
 .other-loans .ol-how { display: grid; grid-template-columns: minmax(0,28%) minmax(0,1fr); gap: 22px; align-items: center; }
-.other-loans .ol-how-photo { width: 100%; aspect-ratio: 2.2 / 1; object-fit: cover; object-position: center; border-radius: 13px; }
+.other-loans .ol-how-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 13px;
+}
 .other-loans .ol-how-copy h2 { margin-bottom: 4px; font-size: 26px; }
 #root .other-loans .ol-how-copy > p { font-size: 13px; margin-bottom: 12px; }
 .other-loans .ol-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; list-style: none; margin: 0; padding: 0; }
