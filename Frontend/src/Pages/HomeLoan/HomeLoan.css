@@ -11,7 +11,7 @@
 
 .home-loan *, .home-loan *::before, .home-loan *::after { box-sizing: border-box; }
 .home-loan .hl-container {
-  width: min(1200px, calc(100% - 96px));
+  width: min(1440px, calc(100% - 150px));
   margin-inline: auto;
 }
 .hl-hero {
@@ -251,16 +251,20 @@
 .hl-apply h2 { margin: 0; color: #fff; font-size: clamp(22px, 2.5vw, 32px); }
 .hl-apply-button { margin-left: auto; color: var(--hl-deep); background: #fff; flex: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .home-loan .hl-container { width: calc(100% - 48px); }
+}
+@media (max-width: 900px) {
   .hl-benefit { gap: 8px; font-size: 13px; }
   .hl-benefit svg { width: 25px; height: 25px; }
   .hl-category-items { padding-inline: 8px; }
   .hl-card summary { gap: 8px; }
   .hl-card-title { font-size: 15px; }
 }
+@media (max-width: 820px) {
+  .home-loan .hl-container { width: calc(100% - 36px); }
+}
 @media (max-width: 700px) {
-  .home-loan .hl-container { width: calc(100% - 32px); }
   .hl-hero { min-height: 0; flex-direction: column; align-items: stretch; }
   .hl-hero::before { display: none; }
   .hl-hero-content { order: 1; padding-block: 28px 20px; }
@@ -283,6 +287,9 @@
   .hl-category-grid { grid-template-columns: 1fr; gap: 12px; }
   .hl-apply { flex-wrap: wrap; gap: 12px; padding: 20px; }
   .hl-apply-button { margin-left: 0; }
+}
+@media (max-width: 500px) {
+  .home-loan .hl-container { width: calc(100% - 24px); }
 }
 @media (max-width: 420px) {
   .hl-button { padding-inline: 14px; font-size: 14px; }
