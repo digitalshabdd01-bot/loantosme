@@ -132,15 +132,26 @@
 
 @media (max-width: 760px) {
   .credit-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(145px, 36%) minmax(0, 1fr);
+    gap: 18px;
   }
 
   .credit-copy {
     padding-left: 0;
   }
+
+  .score-current {
+    min-height: 170px;
+  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 450px) {
+  .credit-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
   .credit-section {
     padding: 20px 0 36px;
   }
