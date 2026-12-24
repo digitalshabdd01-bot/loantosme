@@ -130,7 +130,7 @@
   line-height: 1;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 760px) {
   .credit-layout {
     grid-template-columns: minmax(0, 1fr);
   }
