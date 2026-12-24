@@ -160,3 +160,67 @@
   .business-loan .bl-apply > div { flex-basis: 100%; }
   .business-loan .bl-button { min-height: 44px; padding: 10px 18px; font-size: 14px; }
 }
+
+
+/* Spacious Business Loan layout; keep original image proportions at every size. */
+@media (min-width: 1051px) {
+  .business-loan { padding-bottom: 52px; }
+  .business-loan .bl-container { width: min(1440px, calc(100% - 100px)); }
+  .business-loan .bl-hero-inner {
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    padding-left: max(50px, calc((100% - 1440px) / 2));
+  }
+  .business-loan .bl-breadcrumb { padding-top: 25px; font-size: 14px; }
+  .business-loan .bl-hero-copy { padding: 38px 24px 42px 0; }
+  .business-loan .bl-hero-tag { padding: 8px 17px; font-size: 16px; }
+  .business-loan .bl-hero-copy h1 { font-size: clamp(42px, 4.35vw, 72px); margin: 22px 0; }
+  #root .business-loan .bl-hero-copy p { font-size: clamp(18px, 1.65vw, 23px); margin-bottom: 28px; }
+  .business-loan .bl-button { min-height: 52px; padding: 13px 30px; font-size: 16px; }
+  .business-loan .bl-hero-image { height: auto; max-width: 100%; object-fit: contain; }
+  .business-loan .bl-hero-visual { background: transparent; }
+  .business-loan .bl-hero-notes { padding-block: 18px; gap: 28px; }
+  .business-loan .bl-hero-badge-goal strong { font-size: 15px; }
+  .business-loan .bl-hero-badge-features { gap: 20px; }
+  .business-loan .bl-hero-badge-features span { font-size: 14px; }
+  .business-loan .bl-benefits { margin-top: 28px; margin-bottom: 56px; padding: 28px 16px; border-radius: 16px; }
+  .business-loan .bl-benefit { gap: 15px; padding-inline: 20px; }
+  .business-loan .bl-benefit > svg { width: 40px; height: 40px; }
+  .business-loan .bl-benefit strong { font-size: 17px; }
+  .business-loan .bl-benefit span { font-size: 14px; }
+  .business-loan .bl-overview { gap: 50px; margin-bottom: 56px; grid-template-columns: minmax(0,52%) minmax(0,1fr); }
+  .business-loan .bl-section-title { font-size: clamp(32px, 3.2vw, 42px); margin-bottom: 20px; }
+  #root .business-loan .bl-overview-copy p { font-size: 18px; line-height: 1.65; margin-bottom: 24px; }
+  .business-loan .bl-check-list { gap: 15px; }
+  .business-loan .bl-check-list li { font-size: 16px; }
+  .business-loan .bl-path { padding: 32px 30px; gap: 30px; margin-bottom: 56px; }
+  .business-loan .bl-path h2 { font-size: clamp(28px, 3.05vw, 40px); }
+  #root .business-loan .bl-path p { font-size: 16px; margin-bottom: 18px; }
+  .business-loan .bl-steps { gap: 26px; }
+  .business-loan .bl-steps li { min-height: 104px; padding: 18px 14px; gap: 12px; }
+  .business-loan .bl-step-icon { width: 48px; height: 48px; }
+  .business-loan .bl-step-icon svg { width: 28px; height: 28px; }
+  .business-loan .bl-steps strong { font-size: 16px; }
+  .business-loan .bl-step-arrow { right: -23px; }
+  .business-loan .bl-categories { margin-bottom: 56px; }
+  .business-loan .bl-categories .bl-section-title { margin-bottom: 32px; }
+  .business-loan .bl-category-grid { gap: 24px; }
+  .business-loan .bl-category h3 { min-height: 64px; padding: 18px 22px; font-size: 21px; }
+  .business-loan .bl-category ol, .business-loan .bl-category ul { padding: 6px 22px; }
+  .business-loan .bl-category li { min-height: 60px; padding-block: 16px; font-size: 16px; }
+  .business-loan .bl-category li > svg { width: 25px; height: 25px; }
+  .business-loan .bl-category li .bl-row-arrow { width: 17px; height: 17px; }
+  .business-loan .bl-apply { padding: 34px 36px; gap: 28px; }
+  .business-loan .bl-apply h2 { font-size: clamp(28px, 3vw, 39px); }
+  #root .business-loan .bl-apply p { font-size: 18px; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .business-loan .bl-benefits { margin-bottom: 42px; }
+  .business-loan .bl-overview, .business-loan .bl-path, .business-loan .bl-categories { margin-bottom: 42px; }
+  .business-loan .bl-category li { min-height: 54px; }
+  .business-loan .bl-steps li { min-height: 88px; }
+}
+@media (max-width: 760px) {
+  .business-loan .bl-benefits, .business-loan .bl-overview, .business-loan .bl-path, .business-loan .bl-categories { margin-bottom: 32px; }
+  .business-loan .bl-category li { min-height: 52px; }
+  .business-loan .bl-steps li { min-height: 72px; }
+}
