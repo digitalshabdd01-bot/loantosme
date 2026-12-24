@@ -3,3 +3,14 @@
 .loan-home .lh-final-apply h2 { margin: 0 0 6px; font-size: clamp(23px,2.6vw,32px); }
 #root .loan-home .lh-final-apply p { margin: 0; font-size: 15px; line-height: 1.45; }
 @media (max-width: 600px) { .loan-home .lh-final-apply { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 12px; padding: 20px; } }
+
+
+.loan-home .lh-final-apply img {
+  width: 130px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 600px) {
+  .loan-home .lh-final-apply img { width: 180px; }
+}

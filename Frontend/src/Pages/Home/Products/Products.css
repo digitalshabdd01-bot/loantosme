@@ -30,3 +30,13 @@
   .loan-home .lh-financial-grid img { width: 42px; height: 42px; margin-bottom: 10px; }
 }
 @media (max-width: 350px) { .loan-home .lh-category-grid { grid-template-columns: 1fr; } }
+
+
+/* Consistent photo framing without stretching or cutting off faces. */
+.loan-home .lh-category-image { aspect-ratio: 16 / 10; }
+.loan-home .lh-category-image img { object-position: center 27%; }
+.loan-home .lh-category-card.blue .lh-category-image img { object-position: center 39%; }
+.loan-home .lh-category-card.lavender .lh-category-image img { object-position: center 16%; }
+@media (max-width: 540px) {
+  .loan-home .lh-category-image { aspect-ratio: 4 / 3; }
+}

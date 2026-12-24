@@ -12,3 +12,11 @@
 .loan-home .lh-promo-art > svg:last-child { position: absolute; bottom: 0; right: 0; background: #064c34; border: 1px solid #b9e776; border-radius: 50%; padding: 5px; width: 35px; height: 35px; }
 @media (max-width: 900px) { .loan-home .lh-promo { grid-template-columns: 40% minmax(0,1fr); } .loan-home .lh-promo-art { display: none; } }
 @media (max-width: 600px) { .loan-home .lh-promo { grid-template-columns: 1fr; } .loan-home .lh-promo-photo { aspect-ratio: 750 / 290; min-height: 0; } .loan-home .lh-promo-copy { padding: 22px; } }
+
+
+/* Let the couple photograph breathe rather than compressing it into a thin strip. */
+.loan-home .lh-promo-photo { min-height: clamp(205px, 20vw, 280px); }
+.loan-home .lh-promo-photo img { object-position: center 35%; }
+@media (max-width: 600px) {
+  .loan-home .lh-promo-photo { aspect-ratio: 16 / 10; min-height: 0; }
+}
