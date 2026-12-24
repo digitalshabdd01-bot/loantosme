@@ -21,12 +21,6 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <Link className="search-link" to="/#products" aria-label="Explore products">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 5 5" />
-            </svg>
-          </Link>
           <Link className="login" to="/#app">Log In</Link>
           <Link className="signup" to="/#app">Sign Up</Link>
         </div>
