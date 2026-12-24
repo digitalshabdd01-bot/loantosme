@@ -123,7 +123,8 @@
 .other-loans .ol-story-grid h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.2; }
 #root .other-loans .ol-story-grid p { margin: 0; font-size: 15px; line-height: 1.45; color: #43534b; }
 .other-loans .ol-faq { align-items: start; }
-.other-loans .ol-faq-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; align-items: start; }
+.other-loans .ol-faq-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; align-items: start; }
+.other-loans .ol-faq-column { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .other-loans .ol-faq-grid details { border: 1px solid var(--ol-border); background: #fff; border-radius: 9px; box-shadow: 0 2px 6px #101c3007; }
 .other-loans .ol-faq-grid summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; line-height: 1.3; }
 .other-loans .ol-faq-grid summary svg { color: var(--ol-green); flex-shrink: 0; }
@@ -179,7 +180,9 @@
   .other-loans .ol-side-heading h2 span { display: inline; }
   .other-loans .ol-steps { grid-template-columns: 1fr; gap: 10px; }
   .other-loans .ol-step-arrow { display: none; }
-  .other-loans .ol-faq-grid { grid-template-columns: 1fr; }
+  .other-loans .ol-faq-grid { display: flex; flex-direction: column; }
+  .other-loans .ol-faq-column { display: contents; }
+  .other-loans .ol-faq-grid details { order: var(--faq-order); }
   .other-loans .ol-card-body { padding: 25px 12px 13px; }
   .other-loans .ol-card h3 { font-size: 16px; }
   .other-loans .ol-final { gap: 12px; padding: 20px; }
