@@ -190,7 +190,14 @@ export default function OtherLoans() {
       <section id="other-loan-faq" className="ol-section ol-faq ol-reveal" aria-labelledby="ol-faq-title">
         <div className="ol-side-heading"><h2 id="ol-faq-title">Frequently <span>Asked Questions</span></h2><p>Find answers to common questions about other loans.</p></div>
         <div className="ol-faq-grid">
-          {faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={17} aria-hidden="true" /></summary><p>{answer}</p></details>)}
+          {[0, 1].map(column => <div className="ol-faq-column" key={column}>
+            {faqs.filter((_, index) => index % 2 === column).map(([question, answer], index) =>
+              <details key={question} style={{ '--faq-order': index * 2 + column }}>
+                <summary>{question}<ChevronDown size={17} aria-hidden="true" /></summary>
+                <p>{answer}</p>
+              </details>
+            )}
+          </div>)}
         </div>
       </section>
 
