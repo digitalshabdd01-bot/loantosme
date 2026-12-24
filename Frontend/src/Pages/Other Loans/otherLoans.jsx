@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Bike, CarFront, ChevronRight, ChevronDown, Coins, Gem,
-  GraduationCap, House, Wrench, LayoutGrid, Check, ShieldCheck,
-  Zap, Layers3, Laptop, Search, ClipboardCheck, CalendarDays, Percent,
+  GraduationCap, House, Wrench, LayoutGrid, ShieldCheck,
+  Laptop, Search, ClipboardCheck,
   IndianRupee, FileText, Target, UserRound, Wallet,
 } from 'lucide-react'
 import heroImage from './assets/hero.webp'
@@ -27,21 +27,6 @@ const loanRoutes = [
   { id: 'two-wheeler', title: 'Two-Wheeler Loan', description: 'Explore financing for a new two-wheeler.', icon: Bike, image: bikeImage, detail: 'Compare vehicle prices, down payments, loan terms and total borrowing costs when choosing two-wheeler financing.' },
   { id: 'vehicle', title: 'Loan Against Car', description: 'See loan options backed by a vehicle you own.', icon: CarFront, image: againstCarImage, detail: 'A loan against an existing car uses an eligible vehicle as security. Loan availability depends on ownership, vehicle condition and the lender’s assessment.' },
   { id: 'micro', title: 'Micro Loan', description: 'Consider smaller loans for short-term needs.', icon: Coins, image: microImage, detail: 'Smaller loans can help meet eligible short-term needs. Check the total cost, repayment schedule and whether the loan is affordable.' },
-]
-
-const benefits = [
-  { icon: Percent, title: 'Compare Interest Rates', text: 'Explore rates and total borrowing costs.' },
-  { icon: Zap, title: 'Simple Application Process', text: 'Review the requirements before applying.' },
-  { icon: Layers3, title: 'Flexible Loan Options', text: 'Choose an option suited to your needs.' },
-  { icon: CalendarDays, title: 'Convenient Repayment', text: 'Compare available tenures and instalments.' },
-]
-
-const eligibility = [
-  'Meet the lender’s residency and age requirements.',
-  'Have an eligible source of income or repayment capacity.',
-  'Provide required identity, address and income documents.',
-  'Meet credit and collateral requirements, where applicable.',
-  'Meet the specific criteria for your chosen loan type.',
 ]
 
 const journey = [
@@ -69,7 +54,7 @@ const faqs = [
 function LoanActions({ light = false }) {
   return <div className={'ol-actions' + (light ? ' ol-actions-light' : '')}>
     <a className="ol-button ol-primary" href="#loan-routes">Apply Now <ArrowRight size={17} aria-hidden="true" /></a>
-    <a className="ol-button ol-outline" href="#other-loan-eligibility">Check Eligibility</a>
+    <a className="ol-button ol-outline" href="#other-loan-faq">Check Eligibility</a>
   </div>
 }
 
@@ -139,24 +124,6 @@ export default function OtherLoans() {
         </div>
       </section>
 
-      <div className="ol-section ol-info-grid ol-reveal">
-        <section className="ol-info ol-benefits">
-          <h2><span>Benefits</span> of Choosing Other Loans</h2>
-          <div className="ol-benefits-body">
-            <img src={microImage} alt="Savings jar and coins" loading="lazy" />
-            <ul>{benefits.map(({ icon: Icon, title, text }) => <li key={title}><Icon aria-hidden="true" /><div><strong>{title}</strong><p>{text}</p></div></li>)}</ul>
-          </div>
-        </section>
-        <section id="other-loan-eligibility" className="ol-info ol-eligibility">
-          <h2><span>Eligibility</span> Criteria</h2>
-          <div className="ol-eligibility-body">
-            <ul>{eligibility.map(item => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
-            <span className="ol-check-art" aria-hidden="true"><ClipboardCheck /></span>
-          </div>
-          <small>Requirements vary by lender and loan type.</small>
-        </section>
-      </div>
-
       <section className="ol-section ol-journey ol-reveal" aria-labelledby="ol-journey-title">
         <div className="ol-side-heading"><h2 id="ol-journey-title">Your Loan Journey <span>With Us</span></h2><p>From choosing a loan to the lender’s final decision.</p></div>
         <ol className="ol-journey-track">
@@ -190,7 +157,7 @@ export default function OtherLoans() {
         </div>
       </section>
 
-      <section className="ol-section ol-faq ol-reveal" aria-labelledby="ol-faq-title">
+      <section id="other-loan-faq" className="ol-section ol-faq ol-reveal" aria-labelledby="ol-faq-title">
         <div className="ol-side-heading"><h2 id="ol-faq-title">Frequently <span>Asked Questions</span></h2><p>Find answers to common questions about other loans.</p></div>
         <div className="ol-faq-grid">
           {faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={17} aria-hidden="true" /></summary><p>{answer}</p></details>)}
