@@ -46,11 +46,22 @@
 .other-loans .ol-card-icon svg { width: 23px; height: 23px; }
 .other-loans .ol-card h3 { font-size: 20px; margin: 0 0 6px; line-height: 1.2; }
 #root .other-loans .ol-card-body > p { font-size: 15px; line-height: 1.45; color: #43534b; margin: 0 0 13px; }
-.other-loans .ol-card-detail { margin-top: auto; }
-.other-loans .ol-card-detail summary { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #b8d9c1; background: #f3faf4; border-radius: 6px; padding: 7px 11px; color: var(--ol-green); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.other-loans .ol-card-know-more { display: inline-flex; align-items: center; align-self: flex-start; gap: 7px; margin-top: auto; border: 1px solid #b8d9c1; background: #f3faf4; border-radius: 6px; padding: 7px 11px; color: var(--ol-green); font-size: 14px; font-weight: 600; cursor: pointer; }
 .other-loans summary::-webkit-details-marker { display: none; }
 .other-loans details[open] summary > svg { transform: rotate(180deg); }
-#root .other-loans .ol-card-detail p { margin: 11px 0 0; color: #43534b; font-size: 14px; line-height: 1.5; }
+.other-loans .ol-loan-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--ol-border); border-radius: 16px; background: #fff; color: var(--ol-navy); box-shadow: 0 24px 70px #071a1666; overflow: auto; overscroll-behavior: contain; }
+.other-loans .ol-loan-dialog::backdrop { background: #071a1699; backdrop-filter: blur(3px); }
+.other-loans .ol-dialog-close { position: absolute; z-index: 1; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: var(--ol-navy); box-shadow: 0 3px 12px #101c3033; cursor: pointer; }
+.other-loans .ol-dialog-close svg { width: 21px; height: 21px; }
+.other-loans .ol-dialog-photo { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.other-loans .ol-dialog-copy { position: relative; padding: 28px 30px 30px; }
+.other-loans .ol-dialog-icon { position: absolute; top: -24px; left: 28px; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid #fff; border-radius: 50%; background: #e2f4e4; color: var(--ol-green); }
+.other-loans .ol-dialog-icon svg { width: 25px; height: 25px; }
+.other-loans .ol-dialog-copy h2 { margin: 0 0 10px; font-size: clamp(26px, 3vw, 32px); }
+#root .other-loans .ol-dialog-copy p { margin: 0; color: #43534b; font-size: 16px; line-height: 1.5; }
+#root .other-loans .ol-dialog-copy .ol-dialog-description { margin-bottom: 12px; font-weight: 600; color: var(--ol-navy); }
+@keyframes ol-modal-pop { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: no-preference) { .other-loans .ol-loan-dialog[open] { animation: ol-modal-pop .25s ease-out; } }
 .other-loans .ol-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: stretch; }
 .other-loans .ol-info { border-radius: 14px; padding: 22px; min-width: 0; }
 .other-loans .ol-benefits { background: #edf7ef; }
@@ -183,7 +194,9 @@
   .other-loans .ol-benefits-body > img { max-width: 170px; justify-self: center; }
   .other-loans .ol-eligibility-body { grid-template-columns: 1fr; }
   .other-loans .ol-check-art { display: none; }
-  .other-loans .ol-card-detail summary { padding: 7px 9px; font-size: 13px; }
+  .other-loans .ol-card-know-more { padding: 7px 9px; font-size: 13px; }
+  .other-loans .ol-dialog-copy { padding: 27px 18px 20px; }
+  #root .other-loans .ol-dialog-copy p { font-size: 15px; }
 }
 @media (max-width: 350px) {
   .other-loans .ol-card { flex-basis: 100%; }
