@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Bike, CarFront, ChevronRight, ChevronDown, Coins, Gem,
-  GraduationCap, House, LayoutGrid, ShieldCheck,
+  GraduationCap, House, LayoutGrid, ShieldCheck, X,
   Laptop, Search, ClipboardCheck,
   IndianRupee, FileText, Target, UserRound, Wallet,
 } from 'lucide-react'
@@ -56,7 +56,7 @@ function LoanActions({ light = false }) {
   </div>
 }
 
-function LoanCard({ loan }) {
+function LoanCard({ loan, onKnowMore }) {
   const Icon = loan.icon
   return <article className="ol-card">
     <div className="ol-card-photo"><img src={loan.image} alt="" loading="lazy" decoding="async" width="1200" height="600" /></div>
@@ -64,16 +64,48 @@ function LoanCard({ loan }) {
       <span className="ol-card-icon"><Icon aria-hidden="true" /></span>
       <h3>{loan.title}</h3>
       <p>{loan.description}</p>
-      <details className="ol-card-detail">
-        <summary>Know More <ChevronDown size={15} aria-hidden="true" /></summary>
-        <p>{loan.detail}</p>
-      </details>
+      <button type="button" className="ol-card-know-more" aria-haspopup="dialog" aria-label={`Know more about ${loan.title}`} onClick={() => onKnowMore(loan)}>
+        Know More <ChevronDown size={15} aria-hidden="true" />
+      </button>
     </div>
   </article>
 }
 
+function LoanModal({ loan, dialogRef, onClose }) {
+  const Icon = loan?.icon
+
+  return <dialog
+    ref={dialogRef}
+    className="ol-loan-dialog"
+    aria-labelledby="ol-loan-dialog-title"
+    onClose={onClose}
+    onClick={(event) => {
+      const dialog = event.currentTarget
+      const { left, right, top, bottom } = dialog.getBoundingClientRect()
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close()
+    }}
+  >
+    {loan && <>
+    <button type="button" className="ol-dialog-close" aria-label="Close loan details" onClick={() => dialogRef.current?.close()}><X aria-hidden="true" /></button>
+    <img className="ol-dialog-photo" src={loan.image} alt="" width="1200" height="600" />
+    <div className="ol-dialog-copy">
+      <span className="ol-dialog-icon"><Icon aria-hidden="true" /></span>
+      <h2 id="ol-loan-dialog-title">{loan.title}</h2>
+      <p className="ol-dialog-description">{loan.description}</p>
+      <p>{loan.detail}</p>
+    </div>
+    </>}
+  </dialog>
+}
+
 export default function OtherLoans() {
   const pageRef = useRef(null)
+  const [activeLoan, setActiveLoan] = useState(null)
+  const dialogRef = useRef(null)
+  const showLoan = (loan) => {
+    setActiveLoan(loan)
+    if (!dialogRef.current?.open) dialogRef.current?.showModal()
+  }
 
   useEffect(() => {
     document.title = 'Other Loans | Loan to SME'
@@ -118,7 +150,7 @@ export default function OtherLoans() {
       <section id="loan-routes" className="ol-section ol-options" aria-labelledby="ol-options-title">
         <h2 id="ol-options-title" className="ol-options-title">Choose a Loan Type</h2>
         <div className="ol-card-grid">
-          {loanRoutes.map(loan => <LoanCard key={loan.title} loan={loan} />)}
+          {loanRoutes.map(loan => <LoanCard key={loan.title} loan={loan} onKnowMore={showLoan} />)}
         </div>
       </section>
 
@@ -168,5 +200,6 @@ export default function OtherLoans() {
         <LoanActions light />
       </section>
     </div>
+    <LoanModal loan={activeLoan} dialogRef={dialogRef} onClose={() => setActiveLoan(null)} />
   </main>
 }
