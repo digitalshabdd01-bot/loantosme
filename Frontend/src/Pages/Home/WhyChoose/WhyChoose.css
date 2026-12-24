@@ -1,0 +1,10 @@
+.loan-home .lh-why { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 22px; align-items: center; padding-block: 14px; }
+.loan-home .lh-why-copy { padding-right: 20px; border-right: 1px solid #dce5df; }
+.loan-home .lh-why-copy h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px; }
+.loan-home .lh-why-copy h2 span { display: block; }
+#root .loan-home .lh-why-copy p { margin: 0; line-height: 1.5; }
+.loan-home .lh-feature { display: flex; flex-direction: column; align-items: center; gap: 11px; text-align: center; font-size: 15px; line-height: 1.35; }
+.loan-home .lh-feature-icon { display: grid; place-items: center; width: 65px; height: 65px; background: #e5f5e7; border-radius: 50%; color: var(--lh-green); }
+.loan-home .lh-feature-icon svg { width: 34px; height: 34px; }
+@media (max-width: 900px) { .loan-home .lh-why { grid-template-columns: repeat(4,minmax(0,1fr)); } .loan-home .lh-why-copy { grid-column: 1 / -1; text-align: center; padding: 0; border: 0; } .loan-home .lh-why-copy h2 span { display: inline; } }
+@media (max-width: 540px) { .loan-home .lh-why { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; } }

@@ -1,0 +1,35 @@
+.loan-home {
+  --lh-green: #087645;
+  --lh-navy: #101c30;
+  --lh-light: #edf7ef;
+  color: var(--lh-navy);
+  background: #fff;
+  word-spacing: normal;
+}
+.loan-home .lh-section { margin-block: 38px; }
+.loan-home .lh-heading { text-align: center; margin-bottom: 24px; }
+.loan-home .lh-heading h2 { font-size: clamp(26px, 3.1vw, 36px); margin: 0 0 8px; letter-spacing: -.035em; }
+.loan-home .lh-heading h2 span, .loan-home .lh-accent { color: var(--lh-green); }
+#root .loan-home .lh-heading p { color: #46545a; margin: 0; font-size: 15px; line-height: 1.5; }
+.loan-home .lh-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 24px; min-height: 46px; border-radius: 8px; background: var(--lh-green); border: 1px solid var(--lh-green); color: #fff; font-size: 15px; font-weight: 600; text-align: center; }
+.loan-home .lh-button.outline { background: #fff; color: var(--lh-navy); border-color: #45745d; }
+.loan-home .lh-button.light { background: #fff; color: var(--lh-green); border-color: #fff; }
+.loan-home a:focus-visible, .loan-home button:focus-visible { outline: 2px solid #087645; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .loan-home .lh-button, .loan-home .lh-category-card, .loan-home .lh-feature-icon { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+  .loan-home .lh-button svg { transition: transform .25s ease; }
+  .loan-home .lh-category-card img { transition: transform .5s ease; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .loan-home .lh-button:hover { transform: translateY(-2px); box-shadow: 0 7px 16px #08764525; }
+  .loan-home .lh-button:hover svg { transform: translateX(3px); }
+  .loan-home .lh-button.outline:hover { background: #e6f3e9; }
+  .loan-home .lh-category-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #101c3015; }
+  .loan-home .lh-category-card:hover img { transform: scale(1.04); }
+  .loan-home .lh-feature:hover .lh-feature-icon { transform: translateY(-3px); }
+}
+@media (max-width: 760px) {
+  .loan-home .lh-section { margin-block: 28px; }
+  .loan-home .lh-heading { margin-bottom: 18px; }
+  .loan-home .lh-button { min-height: 44px; padding: 10px 14px; font-size: 14px; }
+}

@@ -46,3 +46,19 @@
   .testimonial-person small { font-size: 14px; }
   .testimonial-stars svg { width: 17px; height: 17px; }
 }
+
+/* Compact homepage variant; the existing testimonials variant remains unchanged. */
+.loan-home .lh-testimonials { position: relative; }
+.loan-home .lh-testimonial-nav { display: flex; gap: 8px; justify-content: flex-end; margin: -8px 0 14px; }
+.loan-home .lh-testimonial-nav button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #087645; border-radius: 50%; color: #087645; background: #fff; }
+.loan-home .lh-testimonial-nav button:last-child { background: #087645; color: #fff; }
+.loan-home .lh-testimonial-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.loan-home .lh-testimonial-card { display: flex; gap: 13px; padding: 18px; border: 1px solid #e6ebe7; box-shadow: 0 4px 12px #101c300b; border-radius: 12px; background: #fff; min-width: 0; }
+.loan-home .lh-testimonial-avatar { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #e5f5e7; color: #087645; }
+.loan-home .lh-testimonial-card > div { min-width: 0; }
+.loan-home .lh-testimonial-card .testimonial-stars svg { width: 15px; height: 15px; }
+.loan-home .lh-testimonial-card h3 { margin: 8px 0; font-size: 16px; }
+#root .loan-home .lh-testimonial-card p { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+.loan-home .lh-testimonial-card strong { font-size: 13px; }
+@media (max-width: 900px) { .loan-home .lh-testimonial-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .loan-home .lh-testimonial-card:nth-child(3) { display: none; } }
+@media (max-width: 600px) { .loan-home .lh-testimonial-grid { grid-template-columns: 1fr; } .loan-home .lh-testimonial-card:nth-child(2) { display: none; } }

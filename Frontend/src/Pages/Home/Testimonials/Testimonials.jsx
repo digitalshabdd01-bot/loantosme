@@ -45,15 +45,33 @@ function Stars() {
   return <span className="testimonial-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={22} fill="currentColor" />)}</span>
 }
 
-export default function Testimonials() {
+export default function Testimonials({ compact = false }) {
   const [activeIndex, setActiveIndex] = useState(1)
+  const [paused, setPaused] = useState(false)
   const total = testimonials.length
   const moveSlide = (direction) => setActiveIndex((index) => (index + direction + total) % total)
 
   useEffect(() => {
-    const timer = setInterval(() => setActiveIndex((index) => (index + 1) % total), 4000)
+    if (compact && (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return
+    const timer = setInterval(() => setActiveIndex((index) => (index + 1) % total), compact ? 6000 : 4000)
     return () => clearInterval(timer)
-  }, [total])
+  }, [total, compact, paused])
+
+  if (compact) return (
+    <section className="container lh-section lh-testimonials" aria-labelledby="lh-testimonials-title" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false) }}>
+      <div className="lh-heading"><h2 id="lh-testimonials-title">What Our <span>Customers Say</span></h2><p>Illustrative testimonials — pending verification.</p></div>
+      <div className="lh-testimonial-nav"><button type="button" aria-label="Previous testimonial" onClick={() => moveSlide(-1)}><ChevronLeft size={20} /></button><button type="button" aria-label="Next testimonial" onClick={() => moveSlide(1)}><ChevronRight size={20} /></button></div>
+      <div className="lh-testimonial-grid">
+        {[0,1,2].map(offset => {
+          const item = testimonials[(activeIndex + offset) % total]
+          return <article className="lh-testimonial-card" key={item.name}>
+            <span className="lh-testimonial-avatar"><UserRound size={25} aria-hidden="true" /></span>
+            <div><Stars /><h3>{item.title}</h3><p>{item.text}</p><strong>{item.name}</strong></div>
+          </article>
+        })}
+      </div>
+    </section>
+  )
 
   return (
     <section className="testimonials container" aria-labelledby="testimonials-title">
