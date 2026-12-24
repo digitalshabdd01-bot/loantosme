@@ -87,7 +87,7 @@ function LoanActions({ light = false }) {
 function LoanCard({ loan }) {
   const Icon = loan.icon
   return <article className="ol-card">
-    <div className="ol-card-photo"><img src={loan.image} alt="" loading="lazy" width="640" height="310" /></div>
+    <div className="ol-card-photo"><img src={loan.image} alt="" loading="lazy" decoding="async" width="1200" height="600" /></div>
     <div className="ol-card-body">
       <span className="ol-card-icon"><Icon aria-hidden="true" /></span>
       <h3>{loan.title}</h3>
