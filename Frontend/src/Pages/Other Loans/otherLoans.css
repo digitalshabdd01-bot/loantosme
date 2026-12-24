@@ -37,8 +37,8 @@
 .other-loans .ol-hero-features { position: absolute; left: 0; top: 22%; width: min(190px, 32%); min-width: 135px; padding: 13px 12px; border: 1px solid #e4eee6; border-radius: 12px; background: #fff; box-shadow: 0 8px 22px #15352a24; }
 .other-loans .ol-hero-features span { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 12px; line-height: 1.25; }
 .other-loans .ol-hero-features svg { width: 21px; height: 21px; color: var(--ol-green); flex-shrink: 0; }
-.other-loans .ol-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; align-items: stretch; }
-.other-loans .ol-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--ol-border); border-radius: 13px; background: #fff; box-shadow: 0 4px 13px #101c300b; }
+.other-loans .ol-card-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 17px; align-items: stretch; }
+.other-loans .ol-card { display: flex; flex: 0 1 calc((100% - 51px) / 4); flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--ol-border); border-radius: 13px; background: #fff; box-shadow: 0 4px 13px #101c300b; }
 .other-loans .ol-card-photo { aspect-ratio: 2 / 1; overflow: hidden; background: #edf3ee; }
 .other-loans .ol-card-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .other-loans .ol-card-body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 26px 17px 17px; }
@@ -138,7 +138,7 @@
 @media (max-width: 1050px) {
   .other-loans .ol-container { width: calc(100% - 48px); }
   .other-loans .ol-hero-copy { padding-left: 24px; }
-  .other-loans .ol-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .other-loans .ol-card { flex-basis: calc((100% - 34px) / 3); }
   .other-loans .ol-how { grid-template-columns: 1fr; }
   .other-loans .ol-how-photo { max-width: 420px; }
   .other-loans .ol-story-grid { grid-template-columns: 1fr; }
@@ -158,7 +158,8 @@
   .other-loans .ol-hero-features { top: auto; bottom: 10px; left: 10px; min-width: 0; width: 150px; padding: 7px 9px; }
   .other-loans .ol-hero-features span { font-size: 10px; gap: 5px; padding: 4px 0; }
   .other-loans .ol-hero-features svg { width: 17px; height: 17px; }
-  .other-loans .ol-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .other-loans .ol-card-grid { gap: 12px; }
+  .other-loans .ol-card { flex-basis: calc((100% - 12px) / 2); }
   .other-loans .ol-info-grid, .other-loans .ol-journey, .other-loans .ol-stories, .other-loans .ol-faq { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .other-loans .ol-journey-track { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
   .other-loans .ol-journey-track::before { display: none; }
@@ -185,7 +186,7 @@
   .other-loans .ol-card-detail summary { padding: 7px 9px; font-size: 12px; }
 }
 @media (max-width: 350px) {
-  .other-loans .ol-card-grid { grid-template-columns: 1fr; }
+  .other-loans .ol-card { flex-basis: 100%; }
   .other-loans .ol-actions { display: grid; grid-template-columns: 1fr; width: 100%; }
 }
 
