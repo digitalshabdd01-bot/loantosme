@@ -185,7 +185,7 @@ export default function OtherLoans() {
 
     <section className="ol-how-band">
       <div className="ol-container ol-how ol-reveal">
-        <img className="ol-how-photo" src={applyImage} alt="Couple reviewing loan information on a laptop" loading="lazy" />
+        <img className="ol-how-photo" src={applyImage} alt="Couple reviewing loan information on a laptop" loading="lazy" decoding="async" width="1440" height="654" />
         <div className="ol-how-copy">
           <h2>How to <span>Apply</span></h2>
           <p>Explore your loan in three simple steps.</p>
