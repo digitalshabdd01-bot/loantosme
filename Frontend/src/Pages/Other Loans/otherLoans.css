@@ -154,7 +154,7 @@
   .other-loans .ol-hero-copy { padding-left: 24px; }
   .other-loans .ol-card { flex-basis: calc((100% - 34px) / 3); }
   .other-loans .ol-how { grid-template-columns: 1fr; }
-  .other-loans .ol-how-photo { max-width: 420px; }
+  .other-loans .ol-how-photo { max-width: 100%; }
   .other-loans .ol-story-grid { grid-template-columns: 1fr; }
   .other-loans .ol-stories { align-items: start; }
   .other-loans .ol-final { flex-wrap: wrap; }
