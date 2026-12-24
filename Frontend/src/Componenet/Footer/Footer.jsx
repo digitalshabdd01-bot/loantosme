@@ -6,7 +6,7 @@ export default function Footer() {
     <div className="container">
       <div className="footer-main">
         <div className="footer-about">
-          <Logo />
+         <Link to="/"><Logo /></Link> 
           <p>
             India’s personal finance marketplace for loans, credit cards, investments, and credit health.
           </p>

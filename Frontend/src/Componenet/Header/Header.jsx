@@ -4,13 +4,14 @@ import { Menu, X } from 'lucide-react'
 import Logo from '../Logo/Logo'
 import './Header.css'
 
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Logo />
+       <Link to="/"><Logo /></Link> 
 
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
