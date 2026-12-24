@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Bike, CarFront, ChevronRight, ChevronDown, Coins, Gem,
@@ -27,17 +27,6 @@ const loanRoutes = [
   { id: 'two-wheeler', title: 'Two-Wheeler Loan', description: 'Explore financing for a new two-wheeler.', icon: Bike, image: bikeImage, detail: 'Compare vehicle prices, down payments, loan terms and total borrowing costs when choosing two-wheeler financing.' },
   { id: 'vehicle', title: 'Loan Against Car', description: 'See loan options backed by a vehicle you own.', icon: CarFront, image: againstCarImage, detail: 'A loan against an existing car uses an eligible vehicle as security. Loan availability depends on ownership, vehicle condition and the lender’s assessment.' },
   { id: 'micro', title: 'Micro Loan', description: 'Consider smaller loans for short-term needs.', icon: Coins, image: microImage, detail: 'Smaller loans can help meet eligible short-term needs. Check the total cost, repayment schedule and whether the loan is affordable.' },
-]
-
-const filters = [
-  { id: 'all', title: 'All Loans', icon: LayoutGrid },
-  { id: 'education', title: 'Education', icon: GraduationCap },
-  { id: 'vehicle', title: 'Vehicle', icon: CarFront },
-  { id: 'gold', title: 'Gold', icon: Gem },
-  { id: 'property', title: 'Property', icon: House },
-  { id: 'equipment', title: 'Equipment', icon: Wrench },
-  { id: 'two-wheeler', title: 'Two-Wheeler', icon: Bike },
-  { id: 'micro', title: 'Micro Loan', icon: Coins },
 ]
 
 const benefits = [
@@ -101,9 +90,7 @@ function LoanCard({ loan }) {
 }
 
 export default function OtherLoans() {
-  const [filter, setFilter] = useState('all')
   const pageRef = useRef(null)
-  const visibleLoans = filter === 'all' ? loanRoutes : loanRoutes.filter(loan => loan.id === filter)
 
   useEffect(() => {
     document.title = 'Other Loans | Loan to SME'
@@ -146,14 +133,9 @@ export default function OtherLoans() {
 
     <div className="ol-container">
       <section id="loan-routes" className="ol-section ol-options" aria-labelledby="ol-options-title">
-        <div className="ol-filter-row">
-          <h2 id="ol-options-title">Choose a Loan Type</h2>
-          <div className="ol-filters" aria-label="Filter loan types">
-            {filters.map(({ id, title, icon: Icon }) => <button type="button" key={id} className={filter === id ? 'selected' : ''} aria-pressed={filter === id} onClick={() => setFilter(id)}><Icon aria-hidden="true" />{title}</button>)}
-          </div>
-        </div>
-        <div className="ol-card-grid" aria-live="polite">
-          {visibleLoans.map(loan => <LoanCard key={loan.title} loan={loan} />)}
+        <h2 id="ol-options-title" className="ol-options-title">Choose a Loan Type</h2>
+        <div className="ol-card-grid">
+          {loanRoutes.map(loan => <LoanCard key={loan.title} loan={loan} />)}
         </div>
       </section>
 

@@ -37,13 +37,6 @@
 .other-loans .ol-hero-features { position: absolute; left: 0; top: 22%; width: min(190px, 32%); min-width: 135px; padding: 13px 12px; border: 1px solid #e4eee6; border-radius: 12px; background: #fff; box-shadow: 0 8px 22px #15352a24; }
 .other-loans .ol-hero-features span { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 12px; line-height: 1.25; }
 .other-loans .ol-hero-features svg { width: 21px; height: 21px; color: var(--ol-green); flex-shrink: 0; }
-.other-loans .ol-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 21px; }
-.other-loans .ol-filter-row h2 { font-size: 22px; margin: 0; padding-right: 18px; border-right: 1px solid #cddbd1; }
-.other-loans .ol-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.other-loans .ol-filters button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--ol-border); border-radius: 9px; color: var(--ol-navy); background: #fff; font-size: 13px; font-weight: 600; min-height: 39px; box-shadow: 0 2px 5px #101c3008; }
-.other-loans .ol-filters svg { width: 18px; height: 18px; color: var(--ol-green); flex-shrink: 0; }
-.other-loans .ol-filters .selected { background: var(--ol-green); border-color: var(--ol-green); color: #fff; }
-.other-loans .ol-filters .selected svg { color: #fff; }
 .other-loans .ol-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; align-items: stretch; }
 .other-loans .ol-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--ol-border); border-radius: 13px; background: #fff; box-shadow: 0 4px 13px #101c300b; }
 .other-loans .ol-card-photo { aspect-ratio: 2 / 1; overflow: hidden; background: #edf3ee; }
@@ -125,7 +118,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .other-loans .ol-hero-photo, .other-loans .ol-hero-copy { animation: ol-entrance .65s ease-out; }
   .other-loans .ol-reveal.ol-visible { animation: ol-entrance .6s ease-out; }
-  .other-loans .ol-card, .other-loans .ol-button, .other-loans .ol-filters button { transition: transform .23s ease, box-shadow .23s ease, background-color .23s ease; }
+  .other-loans .ol-card, .other-loans .ol-button { transition: transform .23s ease, box-shadow .23s ease, background-color .23s ease; }
   .other-loans .ol-card-photo img, .other-loans summary svg { transition: transform .3s ease; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -164,9 +157,6 @@
   .other-loans .ol-steps { grid-template-columns: 1fr; gap: 10px; }
   .other-loans .ol-step-arrow { display: none; }
   .other-loans .ol-faq-grid { grid-template-columns: 1fr; }
-  .other-loans .ol-filter-row h2 { border: 0; padding: 0; }
-  .other-loans .ol-filters { gap: 6px; }
-  .other-loans .ol-filters button { min-height: 40px; padding: 7px 9px; font-size: 12px; }
   .other-loans .ol-card-body { padding: 25px 12px 13px; }
   .other-loans .ol-card h3 { font-size: 16px; }
   .other-loans .ol-final { gap: 12px; padding: 20px; }
@@ -189,3 +179,5 @@
   .other-loans .ol-card-grid { grid-template-columns: 1fr; }
   .other-loans .ol-actions { display: grid; grid-template-columns: 1fr; width: 100%; }
 }
+
+.other-loans .ol-options-title { margin: 0 0 22px; }
