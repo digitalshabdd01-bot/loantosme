@@ -40,12 +40,8 @@ function Hero() {
       </nav>
       <div className="bl-hero-grid">
         <div className="bl-hero-copy">
-          <h1 id="bl-hero-title">Fuel Your Business Growth with a <span>Business Loan</span></h1>
+          <h1 id="bl-hero-title">Fuel Your Business<br className="bl-desktop-break" />Growth with a <span>Business Loan</span></h1>
           <p>Flexible and affordable financing solutions for startups, MSMEs and growing businesses.</p>
-          <div className="bl-actions">
-            <button type="button" className="bl-button bl-button-primary" disabled title="Applications are coming soon">Apply Now <ArrowRight size={18} /></button>
-            <button type="button" className="bl-button bl-button-outline" disabled title="Eligibility checks are coming soon">Check Eligibility</button>
-          </div>
         </div>
         <img className="bl-hero-image" src={heroImage} alt="Business owner working at a laptop in a modern office" />
       </div>
