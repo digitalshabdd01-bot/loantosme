@@ -5,7 +5,7 @@ import {
   ClipboardCheck, FileText, HandCoins, HeartPulse, Layers3, Percent,
   SearchCheck, ShieldCheck, Store, Wallet, Zap,
 } from 'lucide-react'
-import heroImage from './assets/hero.png'
+import heroImage from './assets/hero-shop-owner.png'
 import overviewImage from './assets/overview.png'
 import './BusinessLoan.css'
 
@@ -32,18 +32,29 @@ const needs = [
 
 function Hero() {
   return <section className="bl-hero" aria-labelledby="bl-hero-title">
-    <div className="bl-container">
+    <div className="bl-hero-inner">
       <nav className="bl-breadcrumb" aria-label="Breadcrumb">
         <Link to="/">Home</Link><ChevronRight aria-hidden="true" />
         <Link to="/#products">Loans</Link><ChevronRight aria-hidden="true" />
         <span aria-current="page">Business Loan</span>
       </nav>
-      <div className="bl-hero-grid">
-        <div className="bl-hero-copy">
-          <h1 id="bl-hero-title">Fuel Your Business<br className="bl-desktop-break" />Growth with a <span>Business Loan</span></h1>
-          <p>Flexible and affordable financing solutions for startups, MSMEs and growing businesses.</p>
+      <div className="bl-hero-copy">
+        <span className="bl-hero-tag">Business Loan</span>
+        <h1 id="bl-hero-title">Fuel Your Business<br />Growth with a<br /><span>Business Loan</span></h1>
+        <p>Flexible financing for startups, MSMEs and growing businesses.</p>
+      </div>
+      <div className="bl-hero-visual">
+        <img className="bl-hero-image" src={heroImage} alt="Small business owner reviewing a growth chart at his shop desk" />
+        <div className="bl-hero-badge bl-hero-badge-goal" aria-label="Made for your next move">
+          <span className="bl-hero-check"><Check aria-hidden="true" /></span>
+          <strong>Made for your<br /><span>next move</span></strong>
         </div>
-        <img className="bl-hero-image" src={heroImage} alt="Business owner working at a laptop in a modern office" />
+        <div className="bl-hero-badge bl-hero-badge-features" aria-label="Flexible financing, simple process, growth focused">
+          <span><Check aria-hidden="true" />Flexible financing</span>
+          <span><Check aria-hidden="true" />Simple process</span>
+          <span><Check aria-hidden="true" />Growth focused</span>
+        </div>
+        <small className="bl-hero-disclaimer">Illustrative example. Loan terms depend on the lender.</small>
       </div>
     </div>
   </section>
