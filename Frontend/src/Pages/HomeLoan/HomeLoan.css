@@ -47,7 +47,7 @@
   z-index: 2;
   padding-block: 42px 65px;
 }
-.hl-hero-content > h1, #root .hl-hero-content > p, .hl-hero-content .hl-actions {
+.hl-hero-content > h1, #root .hl-hero-content > p {
   max-width: 49%;
 }
 .hl-kicker {
@@ -70,11 +70,10 @@
 .hl-hero h1 span { display: block; color: var(--hl-green); }
 #root .hl-hero p {
   max-width: 440px;
-  margin: 0 0 24px;
+  margin: 0;
   font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.45;
 }
-.hl-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .hl-button {
   display: inline-flex;
   align-items: center;
@@ -91,10 +90,6 @@
 }
 .hl-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #002c242b; }
 .home-loan a:focus-visible, .home-loan summary:focus-visible { outline: 3px solid #19a65a; outline-offset: 3px; }
-.hl-primary { background: var(--hl-green); color: #fff; }
-.hl-primary:hover { background: var(--hl-deep); }
-.hl-outline { border-color: var(--hl-green); color: var(--hl-deep); background: #ffffff80; }
-.hl-outline:hover { background: var(--hl-mint); }
 .hl-hero-badges {
   position: absolute;
   z-index: 2;
@@ -268,7 +263,7 @@
   .hl-hero { min-height: 0; flex-direction: column; align-items: stretch; }
   .hl-hero::before { display: none; }
   .hl-hero-content { order: 1; padding-block: 28px 20px; }
-  .hl-hero-content > h1, #root .hl-hero-content > p, .hl-hero-content .hl-actions { max-width: 100%; }
+  .hl-hero-content > h1, #root .hl-hero-content > p { max-width: 100%; }
   .hl-hero-image { order: 2; position: static; width: 100%; height: clamp(240px, 58vw, 380px); object-position: right center; }
   .hl-hero-badges { order: 3; position: static; display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; width: auto; margin: 12px 16px 40px; }
   .hl-hero-approved, .hl-hero-features { padding: 9px; border-radius: 9px; }
@@ -293,7 +288,6 @@
 }
 @media (max-width: 420px) {
   .hl-button { padding-inline: 14px; font-size: 14px; }
-  .hl-actions { gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-loan *, .home-loan *::before, .home-loan *::after { transition: none !important; }

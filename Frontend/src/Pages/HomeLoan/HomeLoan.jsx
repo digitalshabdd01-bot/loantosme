@@ -98,10 +98,6 @@ export default function HomeLoan() {
           <span className="hl-kicker">Home Loan</span>
           <h1 id="hl-title">Find the Right <span>Home Loan</span> for Your Dream Home</h1>
           <p>Explore home loans with flexible repayment options and competitive interest rates.</p>
-          <div className="hl-actions">
-            <Link className="hl-button hl-primary" to="/#app">Apply Now <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link className="hl-button hl-outline" to="/#calculators">Check Eligibility</Link>
-          </div>
         </div>
         <div className="hl-hero-badges" aria-label="Illustrative home loan highlights">
           <div className="hl-hero-approved"><span><Check aria-hidden="true" /></span><strong>Home Loan<br />Approved</strong></div>

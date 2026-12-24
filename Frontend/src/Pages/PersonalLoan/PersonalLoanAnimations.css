@@ -23,10 +23,6 @@
     animation: pl-fade-in-right .85s var(--pl-motion-ease) both;
   }
 
-  .personal-loan .pl-hero-actions {
-    animation: pl-fade-up .65s var(--pl-motion-ease) .12s both;
-  }
-
   .personal-loan .pl-motion-entered {
     animation: pl-fade-up .6s var(--pl-motion-ease) var(--pl-reveal-delay, 0ms) backwards;
   }
