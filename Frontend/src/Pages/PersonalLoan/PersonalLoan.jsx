@@ -3,6 +3,7 @@ import Hero from './Hero/Hero'
 import Benefits from './Benefits/Benefits'
 import Overview from './Overview/Overview'
 import Calculator from './Calculator/Calculator'
+import LoanProcess from './LoanProcess/LoanProcess'
 import LoanAtGlance from './LoanAtGlance/LoanAtGlance'
 import LoanByType from './LoanByType/LoanByType'
 import LoanByNeed from './LoanByNeed/LoanByNeed'
@@ -37,6 +38,7 @@ export default function PersonalLoan() {
       <div className="container pl-content">
         <Overview />
         <Calculator />
+        <LoanProcess />
         <LoanAtGlance />
         <LoanByType />
         <LoanByNeed />
