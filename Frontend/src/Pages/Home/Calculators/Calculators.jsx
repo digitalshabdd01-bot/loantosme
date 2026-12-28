@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
 import './Calculators.css'
 
 const calculators = [
-  {icon:'▦',title:'Loan EMI',unit:'Calculator'},
-  {icon:'♙',title:'Loan Eligibility',unit:'Calculator'},
+  {icon:'▦',title:'Loan EMI',unit:'Calculator',to:'/personal-loan#emi-calculator'},
+  {icon:'♙',title:'Loan Eligibility',unit:'Calculator',to:'/personal-loan#eligibility-calculator'},
   {icon:'▥',title:'SIP',unit:'Calculator'},
   {icon:'▤',title:'FD',unit:'Calculator'},
 ]
@@ -20,11 +21,11 @@ export default function Calculators() {
         </a>
       </div>
       <div id="calculator-list" className="calculator-grid">{calculators.map(item=>
-        <a href="#app" className="calculator-card" key={item.title}>
+        <Link to={item.to ?? "/#app"} className="calculator-card" key={item.title}>
           <span className="calculator-icon">{item.icon}</span>
           <b>{item.title}<br />{item.unit}</b>
           <span className="calculator-arrow">→</span>
-        </a>)}</div>
+        </Link>)}</div>
     </section>
   )
 }
