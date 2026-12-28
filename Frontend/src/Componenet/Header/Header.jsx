@@ -1,27 +1,31 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Menu, X, UserRound } from 'lucide-react'
 import Logo from '../Logo/Logo'
 import './Header.css'
 
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
-    <header className="site-header">
+    <header className={'site-header' + (isHome ? ' mobile-home-header' : '')}>
       <div className="container header-inner">
-       <Link to="/"><Logo /></Link> 
+       <Link className="header-brand" to="/"><Logo /></Link> 
 
         <nav id="header-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           <NavLink to="/personal-loan" onClick={() => setMenuOpen(false)}>Personal Loan</NavLink>
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <NavLink to="/home-loan" onClick={() => setMenuOpen(false)}>Home Loan</NavLink>
           <NavLink to="/other-loans" onClick={() => setMenuOpen(false)}>Other Loans</NavLink>
+          {isHome && <div className="mobile-menu-account"><Link to="/#app" onClick={() => setMenuOpen(false)}>Log In</Link><Link to="/#app" onClick={() => setMenuOpen(false)}>Sign Up</Link></div>}
         </nav>
 
         <div className="header-actions">
           <Link className="login" to="/#app">Log In</Link>
+          <Link className="mobile-account-link" to="/#app" aria-label="Explore account and app information"><UserRound size={23} aria-hidden="true" /></Link>
           <Link className="signup" to="/#app">Sign Up</Link>
         </div>
 

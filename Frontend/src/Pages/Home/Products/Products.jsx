@@ -26,8 +26,8 @@ const products = [
 
 export default function Products() {
   return (
-    <section id="products" className="container lh-section lh-products">
-      <div className="lh-heading">
+    <section className="container lh-section lh-products">
+      <div id="products" className="lh-heading">
         <h2>Explore Loans <span>by Category</span></h2>
         <p>Choose from a range of loan options designed for your personal, business and lifestyle needs.</p>
       </div>

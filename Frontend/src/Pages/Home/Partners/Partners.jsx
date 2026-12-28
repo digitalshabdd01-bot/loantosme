@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import './Partners.css'
 import logo0 from './logos/utib.svg'
 import logo1 from './logos/transunion-cibil.svg'
@@ -70,15 +72,21 @@ const institutions = [
   { name: "Shriram Finance", logo: logo24 },
 ]
 
+const featured = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank']
+
 export default function Partners() {
+  const [expanded, setExpanded] = useState(false)
   return (
     <section id="partners" className="partners-section">
       <div className="container partners-inner">
         <p className="partners-kicker">Financial Institutions</p>
-        <h2>Explore Leading Financial Institutions</h2>
-        <div className="partner-logos">
+        <div className="mobile-institutions-heading">
+          <h2>Explore Leading Financial Institutions</h2>
+          <button className="mobile-view-institutions" type="button" aria-expanded={expanded} aria-controls="institution-grid" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show Less' : 'View All'} <ArrowRight size={15} aria-hidden="true" /></button>
+        </div>
+        <div id="institution-grid" className={'partner-logos' + (expanded ? ' mobile-expanded' : '')}>
           {institutions.map(({ name, logo }) => (
-            <div className="partner-logo-card" key={name}>
+            <div className={'partner-logo-card' + (featured.includes(name) ? ' mobile-featured mobile-featured-' + featured.indexOf(name) : '')} key={name}>
               {logo ? <img src={logo} alt={name} loading="lazy" decoding="async" /> : <span className="partner-logo-name">{name}</span>}
             </div>
           ))}

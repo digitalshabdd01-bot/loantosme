@@ -1,0 +1,108 @@
+/* The app-style homepage is limited to phones; tablet and desktop retain their original layout. */
+.mobile-home-navigation,
+.mobile-account-link,
+.mobile-menu-account,
+.loan-home .mobile-credit-card,
+.loan-home .mobile-calculator-icon,
+.loan-home .calculator-mobile-title,
+.loan-home .mobile-view-institutions { display: none; }
+@media (max-width: 600px) {
+  .site-header.mobile-home-header { height: 62px; border-top: 0; box-shadow: 0 2px 12px #101c300d; }
+  .mobile-home-header .header-inner { display: flex; width: calc(100% - 24px); max-width: none; gap: 10px; justify-content: flex-start; }
+  .mobile-home-header .menu-toggle { order: -1; display: grid; place-items: center; width: 40px; height: 44px; padding: 4px; }
+  .mobile-home-header .header-brand { min-width: 0; display: flex; align-items: center; }
+  .mobile-home-header .header-brand .site-logo { width: clamp(120px, 40vw, 175px); max-width: 100%; }
+  .mobile-home-header .header-actions { margin-left: auto; }
+  .mobile-home-header .header-actions .login, .mobile-home-header .header-actions .signup { display: none; }
+  .mobile-home-header .mobile-account-link { display: grid; place-items: center; width: 42px; height: 42px; background: #e5f4e8; color: #064c34; border-radius: 50%; }
+  .mobile-home-header .mobile-menu-account { display: flex; gap: 18px; align-items: center; padding: 10px 0; }
+  .mobile-home-header .mobile-menu-account a { color: #087645; min-height: 44px; }
+  .loan-home { display: flex; flex-direction: column; min-width: 0; padding-bottom: 12px; }
+  .loan-home .container { width: calc(100% - 24px); max-width: calc(100% - 24px); min-width: 0; }
+  .loan-home > section { min-width: 0; order: 8; }
+  .loan-home > .lh-hero { order: 0; margin: 8px 12px 16px; }
+  .loan-home .lh-hero-banner { position: relative; display: grid; grid-template-columns: minmax(0, 56%) minmax(0, 44%); min-height: 240px; border-radius: 18px; background: linear-gradient(135deg,#064c34,#087645); overflow: hidden; }
+  .loan-home .lh-hero-copy { position: relative; z-index: 1; align-self: center; padding: 18px 0 18px 14px; }
+  #root .loan-home .lh-hero-kicker { color: #d5f0d8; font-size: 9px; letter-spacing: .06em; margin: 0 0 8px; }
+  .loan-home .lh-hero h1 { font-size: clamp(23px,6vw,35px); line-height: 1.07; color: #fff; margin: 0 0 10px; }
+  .loan-home .lh-hero h1 span { color: #c9ed9e; }
+  #root .loan-home .lh-hero-description { font-size: 12px; line-height: 1.4; color: #f2fff4; margin: 0 0 12px; }
+  .loan-home .lh-hero-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .loan-home .lh-hero-actions .lh-button { min-height: 36px; font-size: 11px; padding: 8px 10px; gap: 5px; border-radius: 20px; color: #064c34; background: #fff; border-color: #fff; }
+  .loan-home .lh-hero-actions .lh-button.outline { background: transparent; color: #fff; border-color: #b5dfc2; }
+  .loan-home .lh-hero-actions svg { width: 13px; height: 13px; }
+  .loan-home .lh-hero-features { margin-top: 10px; gap: 5px 9px; }
+  .loan-home .lh-hero-features span { color: #fff; font-size: 9px; gap: 3px; }
+  .loan-home .lh-hero-features svg { color: #c9ed9e; width: 13px; height: 13px; }
+  .loan-home .lh-hero .lh-hero-photo, .loan-home .lh-hero .lh-hero-photo.lh-hero-original { aspect-ratio: auto; position: relative; align-self: stretch; min-height: 0; border: 0; border-radius: 35% 0 0 0; }
+  .loan-home .lh-hero .lh-hero-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 65% center; }
+  .loan-home .lh-hero .lh-hero-original img { object-position: 72% 36%; }
+  .loan-home .lh-hero .lh-hero-tabs { width: 100%; max-width: none; margin: 10px 0 0; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0 4px; border: 1px solid #e8eee9; box-shadow: 0 3px 12px #101c300b; }
+  .loan-home .lh-hero-tabs button { flex-direction: column; justify-content: center; gap: 5px; min-width: 0; min-height: 58px; padding: 8px 3px; font-size: 10px; line-height: 1.2; text-align: center; }
+  .loan-home .lh-hero-tabs button svg { width: 21px; height: 21px; }
+  .loan-home .lh-hero-tabs button:not(:last-child)::after { display: none; }
+  .loan-home > .lh-products { display: contents; }
+  .loan-home .lh-products > .lh-heading { order: 1; text-align: left; margin: 0 12px 10px; scroll-margin-top: 12px; }
+  .loan-home .lh-products > .lh-heading h2 { font-size: 21px; margin-bottom: 5px; }
+  #root .loan-home .lh-products > .lh-heading p { font-size: 12px; }
+  .loan-home .lh-category-grid { order: 2; margin: 0 12px 16px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; padding: 7px; background: #fff; border: 1px solid #e9eee9; border-radius: 16px; box-shadow: 0 4px 14px #101c300b; }
+  .loan-home .lh-category-card { border-radius: 11px; min-width: 0; box-shadow: none; }
+  .loan-home .lh-category-image { aspect-ratio: 4 / 3; }
+  .loan-home .lh-category-content { padding: 8px 5px 10px; min-height: 0; text-align: center; }
+  .loan-home .lh-category-icon, .loan-home .lh-category-content h3 svg { display: none; }
+  .loan-home .lh-category-content h3 { font-size: clamp(11px,3.15vw,15px); display: block; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+  #root .loan-home .lh-category-content p { font-size: 10px; margin: 5px 0 0; line-height: 1.3; }
+  .loan-home .lh-financial-products { order: 6; width: calc(100% - 24px); margin: 16px auto; scroll-margin-top: 12px; }
+  .loan-home .lh-financial-products .lh-heading { text-align: left; margin-bottom: 12px; }
+  .loan-home .lh-financial-products h2 { font-size: 22px; }
+  .loan-home .credit-section { order: 3; padding: 0 0 14px; }
+  .loan-home .mobile-credit-card { display: grid; grid-template-columns: minmax(0, 38%) minmax(0,1fr); align-items: center; gap: 12px; padding: 15px 12px; background: #eaf6ed; border-radius: 16px; }
+  .loan-home .mobile-credit-gauge { text-align: center; }
+  .loan-home .mobile-credit-gauge svg { width: 100%; max-width: 135px; height: auto; }
+  .loan-home .mobile-credit-gauge span { display: block; font-size: 10px; color: #087645; font-weight: 600; }
+  .loan-home .mobile-credit-copy { border-left: 1px solid #c8dfcd; padding-left: 12px; min-width: 0; }
+  .loan-home .mobile-credit-copy h2 { font-size: 19px; margin: 0 0 6px; line-height: 1.12; }
+  #root .loan-home .mobile-credit-copy p { font-size: 12px; line-height: 1.35; margin: 0 0 7px; }
+  .loan-home .mobile-credit-copy a { display: inline-flex; align-items: center; gap: 5px; color: #087645; font-size: 12px; font-weight: 700; }
+  .loan-home .credit-layout { display: none; }
+  .loan-home .credit-layout:has(#score-panel:target) { display: grid; margin-top: 12px; }
+  .loan-home .calculators-section { order: 4; display: block; padding: 0 0 16px; }
+  .loan-home .calculator-intro { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0; margin: 0 0 10px; }
+  .loan-home .calculator-intro .eyebrow, .loan-home .calculator-desktop-title { display: none; }
+  .loan-home .calculator-mobile-title { display: block; font-size: 21px; line-height: 1.15; margin: 0; }
+  .loan-home .calculator-intro .button { font-size: 10px; border: 0; padding: 5px; color: #087645; white-space: nowrap; }
+  .loan-home .calculator-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+  .loan-home .calculators-section button.calculator-card { display: flex; flex-direction: column; align-items: center; justify-content: center; height: auto; min-height: 92px; min-width: 0; gap: 8px; padding: 10px 4px; text-align: center; border: 1px solid #dfede2; border-radius: 12px; background: #edf7ef; }
+  .loan-home .calculator-card .calculator-icon, .loan-home .calculator-card .calculator-arrow { display: none; }
+  .loan-home .mobile-calculator-icon { display: block; color: #087645; }
+  .loan-home .calculator-card b { font-size: clamp(10px,3vw,13px); line-height: 1.2; overflow-wrap: anywhere; }
+  .loan-home > .partners-section { order: 5; padding: 0 0 12px; }
+  .loan-home .partners-section::before, .loan-home .partners-section::after, .loan-home .partners-kicker { display: none; }
+  .loan-home .mobile-institutions-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; text-align: left; }
+  .loan-home .mobile-institutions-heading h2 { font-size: 20px; line-height: 1.15; margin: 0; }
+  .loan-home .mobile-view-institutions { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; border: 0; color: #087645; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .loan-home .partner-logos { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .loan-home .partner-logo-card { padding: 7px; min-height: 61px; border-radius: 10px; }
+  .loan-home .partner-logo-card img { height: 32px; width: 100%; object-fit: contain; }
+  .loan-home .partner-logo-card:not(.mobile-featured) { display: none; }
+  .loan-home .partner-logo-card.mobile-featured-0 { order: -4; }
+  .loan-home .partner-logo-card.mobile-featured-1 { order: -3; }
+  .loan-home .partner-logo-card.mobile-featured-2 { order: -2; }
+  .loan-home .partner-logo-card.mobile-featured-3 { order: -1; }
+  .loan-home .partner-logos.mobile-expanded { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .loan-home .partner-logos.mobile-expanded .partner-logo-card { display: grid; }
+  #root .loan-home .partners-note { font-size: 10px; margin-top: 9px; }
+  .loan-home > .lh-why { order: 7; }
+  .loan-home > .lh-section { margin-block: 18px; }
+  .loan-home .lh-heading h2 { font-size: 24px; }
+  .mobile-home-navigation { display: grid; position: fixed; z-index: 50; bottom: 0; left: 0; right: 0; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 7px 8px calc(7px + env(safe-area-inset-bottom,0px)); gap: 4px; background: #064c34; color: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 20px #101c3020; }
+  .mobile-home-navigation a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 5px 2px; gap: 4px; border-radius: 14px; font-size: 11px; line-height: 1.2; text-align: center; }
+  .mobile-home-navigation a.is-active { background: #087645; }
+  .mobile-home-navigation a:focus-visible { outline-color: #fff; outline-offset: -2px; }
+  #root:has(.mobile-home-navigation) { padding-bottom: calc(72px + env(safe-area-inset-bottom,0px)); }
+}
+@media (max-width: 360px) {
+  .loan-home .lh-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .loan-home .lh-hero-banner { min-height: 250px; grid-template-columns: minmax(0,60%) minmax(0,40%); }
+  .loan-home .calculator-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -9,7 +9,9 @@ import Testimonials from './Testimonials/Testimonials'
 import WhyChoose from './WhyChoose/WhyChoose'
 import PromotionalBanner from './PromotionalBanner/PromotionalBanner'
 import ApplyBanner from './ApplyBanner/ApplyBanner'
+import MobileNavigation from './MobileNavigation/MobileNavigation'
 import './Home.css'
+import './MobileHome.css'
 
 export default function Home() {
   return (
@@ -25,6 +27,7 @@ export default function Home() {
       <AppPromotion />
       <Partners />
       <ApplyBanner />
+      <MobileNavigation />
     </main>
   )
 }

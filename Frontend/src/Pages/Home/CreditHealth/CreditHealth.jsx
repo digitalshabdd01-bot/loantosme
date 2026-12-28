@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import './CreditHealth.css'
 
 function Arrow() {
@@ -7,6 +8,17 @@ function Arrow() {
 export default function CreditHealth() {
   return (
     <section id="credit-health" className="credit-section">
+      <div className="container mobile-credit-card">
+        <div className="mobile-credit-gauge" aria-label="Illustrative credit score 782 out of 900">
+          <svg viewBox="0 0 120 76" aria-hidden="true">
+            <path d="M10 61 A50 50 0 0 1 110 61" fill="none" stroke="#d8e8dc" strokeWidth="10" strokeLinecap="round" />
+            <path d="M10 61 A50 50 0 0 1 110 61" pathLength="100" fill="none" stroke="#087645" strokeWidth="10" strokeLinecap="round" strokeDasharray="80.33 100" />
+            <text x="60" y="53" textAnchor="middle" fontSize="26" fontWeight="700" fill="#101c30">782</text>
+          </svg>
+          <span>Example score</span>
+        </div>
+        <div className="mobile-credit-copy"><h2>Know Your Credit Health</h2><p>Explore your credit score and ways to build a stronger credit profile.</p><a href="#score-panel">Learn more <ArrowRight size={15} aria-hidden="true" /></a></div>
+      </div>
       <div className="container credit-layout">
         <div className="credit-copy">
           <p className="eyebrow">Credit Health</p>

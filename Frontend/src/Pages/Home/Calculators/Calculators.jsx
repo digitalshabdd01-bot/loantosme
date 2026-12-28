@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { X, Calculator as CalculatorIcon, ClipboardCheck, TrendingUp, Coins } from 'lucide-react'
 import Calculator from '../../PersonalLoan/Calculator/Calculator'
 import './Calculators.css'
 
 const calculators = [
-  { id: 'emi', icon: '▦', title: 'Loan EMI', unit: 'Calculator' },
-  { id: 'eligibility', icon: '♙', title: 'Loan Eligibility', unit: 'Calculator' },
-  { id: 'sip', icon: '▥', title: 'SIP', unit: 'Calculator' },
-  { id: 'fd', icon: '▤', title: 'FD', unit: 'Calculator' },
+  { id: 'emi', mobileIcon: CalculatorIcon, icon: '▦', title: 'Loan EMI', unit: 'Calculator' },
+  { id: 'eligibility', mobileIcon: ClipboardCheck, icon: '♙', title: 'Loan Eligibility', unit: 'Calculator' },
+  { id: 'sip', mobileIcon: TrendingUp, icon: '▥', title: 'SIP', unit: 'Calculator' },
+  { id: 'fd', mobileIcon: Coins, icon: '▤', title: 'FD', unit: 'Calculator' },
 ]
 
 function CalculatorPopup({ mode, onModeChange, onDismiss }) {
@@ -50,13 +50,15 @@ export default function Calculators() {
     <section id="calculators" className="calculators-section container">
       <div className="calculator-intro">
         <p className="eyebrow">Calculators</p>
-        <h2 className="serif">Plan better with<br />smart calculators</h2>
+        <h2 className="serif calculator-desktop-title">Plan better with<br />smart calculators</h2>
+        <h2 className="calculator-mobile-title">Quick Calculators</h2>
         <a className="button outline" href="#calculator-list">Explore All Calculators <span aria-hidden="true">→</span></a>
       </div>
       <div id="calculator-list" className="calculator-grid">
         {calculators.map(item => (
           <button type="button" className="calculator-card" key={item.id} aria-haspopup="dialog" onClick={() => setMode(item.id)}>
             <span className="calculator-icon" aria-hidden="true">{item.icon}</span>
+            <item.mobileIcon className="mobile-calculator-icon" size={26} aria-hidden="true" />
             <b>{item.title}<br />{item.unit}</b>
             <span className="calculator-arrow" aria-hidden="true">→</span>
           </button>
