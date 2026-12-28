@@ -1,6 +1,5 @@
 import { useId, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { ArrowRight, Calculator as CalculatorIcon, ClipboardCheck } from 'lucide-react'
+import { ArrowRight, Calculator as CalculatorIcon, ClipboardCheck, TrendingUp, Wallet } from 'lucide-react'
 import './Calculator.css'
 
 const rupees = value => '₹' + Math.round(value).toLocaleString('en-IN')
@@ -71,7 +70,7 @@ function TenureField({ months, setMonths }) {
   </RangeField>
 }
 
-function ResultCard({ label, amount, rows, totalLabel, total }) {
+function ResultCard({ label, amount, rows, totalLabel, total, loan = true }) {
   return <div className="pl-calc-result" aria-live="polite" aria-atomic="true">
     <div className="pl-calc-result-heading">
       <p>{label}</p>
@@ -82,15 +81,18 @@ function ResultCard({ label, amount, rows, totalLabel, total }) {
         {rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{rupees(value)}</dd></div>)}
         <div className="pl-calc-total"><dt>{totalLabel}</dt><dd>{rupees(total)}</dd></div>
       </dl>
-      <button type="button" className="pl-button pl-calc-apply" disabled title="Application form coming soon">Apply Now <ArrowRight size={20} aria-hidden="true" /></button>
-      <p className="pl-calc-apply-note">Online application coming soon.</p>
+      {loan && <>
+        <button type="button" className="pl-button pl-calc-apply" disabled title="Application form coming soon">Apply Now <ArrowRight size={20} aria-hidden="true" /></button>
+        <p className="pl-calc-apply-note">Online application coming soon.</p>
+      </>}
     </div>
   </div>
 }
 
-export default function Calculator() {
-  const { hash } = useLocation()
-  const eligibility = hash === '#eligibility-calculator'
+export default function Calculator({ mode, onModeChange }) {
+  const eligibility = mode === 'eligibility'
+  const sip = mode === 'sip'
+  const fd = mode === 'fd'
   const [amount, setAmount] = useState(500000)
   const [rate, setRate] = useState(10)
   const [months, setMonths] = useState(36)
@@ -98,23 +100,42 @@ export default function Calculator() {
   const [existingEmi, setExistingEmi] = useState(5000)
   const [eligibilityRate, setEligibilityRate] = useState(10)
   const [eligibilityMonths, setEligibilityMonths] = useState(36)
+  const [sipAmount, setSipAmount] = useState(5000)
+  const [sipRate, setSipRate] = useState(12)
+  const [sipYears, setSipYears] = useState(10)
+  const [fdAmount, setFdAmount] = useState(100000)
+  const [fdRate, setFdRate] = useState(7)
+  const [fdYears, setFdYears] = useState(3)
 
   const emi = payment(amount, rate, months)
   const total = emi * months
   const affordableEmi = Math.max(0, income * 0.4 - existingEmi)
   const eligibleAmount = principal(affordableEmi, eligibilityRate, eligibilityMonths)
+  const sipMonths = sipYears * 12
+  const invested = sipAmount * sipMonths
+  const growth = Math.pow(1 + sipRate / 100, 1 / 12) - 1
+  const sipValue = growth === 0 ? invested : sipAmount * Math.expm1(sipMonths * Math.log1p(growth)) / growth
+  const fdValue = fdAmount * Math.pow(1 + fdRate / 400, fdYears * 4)
+  const title = eligibility ? 'Estimate Your Personal Loan Eligibility' : sip ? 'Calculate Your SIP Returns' : fd ? 'Calculate Your FD Maturity Amount' : 'Calculate Your Personal Loan EMI'
+  const tabs = [{ id: 'emi', label: 'EMI Calculator', icon: CalculatorIcon }, { id: 'eligibility', label: 'Eligibility Calculator', icon: ClipboardCheck }, { id: 'sip', label: 'SIP Calculator', icon: TrendingUp }, { id: 'fd', label: 'FD Calculator', icon: Wallet }]
 
-  return <section className="pl-calculator" id="emi-calculator" aria-labelledby="pl-calc-heading">
-    <span id="eligibility-calculator" className="pl-calc-anchor" aria-hidden="true" />
-    <nav className="pl-calc-tabs" aria-label="Personal loan calculators">
-      <Link to="/personal-loan#emi-calculator" className={!eligibility ? 'selected' : ''} aria-current={!eligibility ? 'true' : undefined}><CalculatorIcon size={19} aria-hidden="true" />EMI Calculator</Link>
-      <Link to="/personal-loan#eligibility-calculator" className={eligibility ? 'selected' : ''} aria-current={eligibility ? 'true' : undefined}><ClipboardCheck size={19} aria-hidden="true" />Eligibility Calculator</Link>
+  return <section className="pl-calculator" aria-labelledby="pl-calc-heading">
+    <nav className="pl-calc-tabs" aria-label="Choose calculator">
+      {tabs.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={mode === id ? 'selected' : ''} aria-pressed={mode === id} onClick={() => onModeChange(id)}><Icon size={19} aria-hidden="true" />{label}</button>)}
     </nav>
     <div className="pl-calc-panel">
       <div className="pl-calc-inputs">
-        <h2 id="pl-calc-heading">{eligibility ? 'Estimate Your Personal Loan Eligibility' : 'Calculate Your Personal Loan EMI'}</h2>
-        <div className="pl-calc-fields" key={eligibility ? 'eligibility' : 'emi'}>
-          {eligibility ? <>
+        <h2 id="pl-calc-heading">{title}</h2>
+        <div className="pl-calc-fields" key={mode}>
+          {sip ? <>
+            <RangeField label="Monthly Investment" value={sipAmount} onChange={setSipAmount} min={500} max={200000} step={100} format={rupees} minLabel="500" maxLabel="2L" />
+            <RangeField label="Expected Annual Return" value={sipRate} onChange={setSipRate} min={0} max={30} step={0.1} format={value => Number(value.toFixed(1)) + '%'} />
+            <RangeField label="Investment Period" value={sipYears} onChange={setSipYears} min={1} max={40} format={value => value + ' Yrs'} />
+          </> : fd ? <>
+            <RangeField label="Deposit Amount" value={fdAmount} onChange={setFdAmount} min={1000} max={5000000} step={1000} format={rupees} minLabel="1K" maxLabel="50L" />
+            <RangeField label="Interest Rate (Yearly)" value={fdRate} onChange={setFdRate} min={0} max={15} step={0.1} format={value => Number(value.toFixed(1)) + '%'} />
+            <RangeField label="Deposit Tenure" value={fdYears} onChange={setFdYears} min={1} max={10} format={value => value + ' Yrs'} />
+          </> : eligibility ? <>
             <RangeField label="Monthly Take-Home Income" value={income} onChange={setIncome} min={10000} max={500000} step={1} format={rupees} minLabel="10K" maxLabel="5L" />
             <RangeField label="Existing Monthly EMIs" value={existingEmi} onChange={setExistingEmi} min={0} max={200000} step={1} format={rupees} minLabel="0" maxLabel="2L" />
             <RangeField label="Interest Rate (Yearly)" value={eligibilityRate} onChange={setEligibilityRate} min={8} max={30} step={0.01} format={value => Number(value.toFixed(2)) + '%'} />
@@ -127,11 +148,13 @@ export default function Calculator() {
         </div>
       </div>
       <div className="pl-calc-summary">
-        {eligibility
+        {sip ? <ResultCard label="Estimated Investment Value" amount={sipValue} rows={ [['Total Invested', invested], ['Estimated Returns', sipValue - invested]] } totalLabel="Estimated Total Value" total={sipValue} loan={false} />
+          : fd ? <ResultCard label="Estimated Maturity Amount" amount={fdValue} rows={ [['Deposit Amount', fdAmount], ['Estimated Interest', fdValue - fdAmount]] } totalLabel="Total Maturity Amount" total={fdValue} loan={false} />
+          : eligibility
           ? <ResultCard label="Estimated Eligible Loan Amount" amount={eligibleAmount} rows={ [['Monthly Take-Home Income', income], ['Existing Monthly EMIs', existingEmi]] } totalLabel="Estimated Available EMI" total={affordableEmi} />
           : <ResultCard label="Your Monthly EMI Payment" amount={emi} rows={ [['Principal Amount', amount], ['Interest Amount', total - amount]] } totalLabel="Total Amount" total={total} />}
       </div>
     </div>
-    <p className="pl-calc-disclaimer">{eligibility ? 'Illustrative estimate assuming total monthly EMIs can be up to 40% of take-home income. Actual eligibility depends on lender policy, credit profile, income and other obligations; not an approval.' : 'Illustrative reducing-balance EMI calculation. Actual rates, tenure, fees and repayment amounts depend on lender terms. Fees and taxes are excluded.'}</p>
+    <p className="pl-calc-disclaimer">{sip ? 'Illustrative projection assuming monthly investments at the end of each month and a constant effective annual return. Actual market returns may vary or be negative. Fees and taxes excluded.' : fd ? 'Illustrative cumulative FD estimate with quarterly compounding at a constant annual rate. Actual bank terms, taxes and early withdrawal charges may differ.' : eligibility ? 'Illustrative estimate assuming total monthly EMIs can be up to 40% of take-home income. Actual eligibility depends on lender policy, credit profile, income and other obligations; not an approval.' : 'Illustrative reducing-balance EMI calculation. Actual rates, tenure, fees and repayment amounts depend on lender terms. Fees and taxes are excluded.'}</p>
   </section>
 }
