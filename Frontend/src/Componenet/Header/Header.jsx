@@ -8,10 +8,10 @@ import './Header.css'
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
-  const isHome = pathname === '/'
+  const appStyleHeader = ['/', '/personal-loan', '/business-loan', '/home-loan', '/other-loans', '/other-loan'].includes(pathname)
 
   return (
-    <header className={'site-header' + (isHome ? ' mobile-home-header' : '')}>
+    <header className={'site-header' + (appStyleHeader ? ' mobile-home-header' : '')}>
       <div className="container header-inner">
        <Link className="header-brand" to="/"><Logo /></Link> 
 
@@ -20,7 +20,7 @@ export default function Header() {
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <NavLink to="/home-loan" onClick={() => setMenuOpen(false)}>Home Loan</NavLink>
           <NavLink to="/other-loans" onClick={() => setMenuOpen(false)}>Other Loans</NavLink>
-          {isHome && <div className="mobile-menu-account"><Link to="/#app" onClick={() => setMenuOpen(false)}>Log In</Link><Link to="/#app" onClick={() => setMenuOpen(false)}>Sign Up</Link></div>}
+          {appStyleHeader && <div className="mobile-menu-account"><Link to="/#app" onClick={() => setMenuOpen(false)}>Log In</Link><Link to="/#app" onClick={() => setMenuOpen(false)}>Sign Up</Link></div>}
         </nav>
 
         <div className="header-actions">

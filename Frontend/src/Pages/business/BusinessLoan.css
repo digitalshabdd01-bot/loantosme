@@ -266,101 +266,27 @@
   }
 }
 
-
-/* Match the compact, app-style homepage banner on phone screens only. */
+/* Approved light, curved phone hero. Desktop and tablet rules remain above. */
 @media (max-width: 600px) {
   .business-loan .bl-hero { background: #fff; }
-  .business-loan .bl-hero-inner {
-    width: calc(100% - 24px);
-    margin-inline: auto;
-    padding: 0;
-    grid-template-columns: minmax(0, 56%) minmax(0, 44%);
-    grid-template-rows: auto auto auto;
-  }
-  .business-loan .bl-breadcrumb {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    padding: 14px 0 10px;
-    font-size: 11px;
-    gap: 5px;
-  }
-  .business-loan .bl-hero-copy {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: stretch;
-    min-width: 0;
-    padding: 18px 10px 18px 13px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    background: linear-gradient(135deg, #064c34, #087645);
-    border-radius: 16px 0 0 16px;
-    color: #fff;
-  }
-  .business-loan .bl-hero-tag { background: #ffffff20; color: #fff; font-size: 10px; padding: 5px 8px; }
-  .business-loan .bl-hero-copy h1 {
-    font-size: clamp(21px, 5.8vw, 33px);
-    line-height: 1.1;
-    letter-spacing: -.035em;
-    margin: 11px 0 10px;
-    color: #fff;
-    overflow-wrap: break-word;
-  }
-  .business-loan .bl-hero-copy h1 span { color: #c9ed9e; }
-  #root .business-loan .bl-hero-copy p { color: #f3fff6; font-size: clamp(12px, 3.2vw, 15px); line-height: 1.45; margin: 0 0 14px; }
-  .business-loan .bl-hero-copy .bl-button {
-    min-height: 44px;
-    padding: 9px 12px;
-    gap: 6px;
-    border-radius: 22px;
-    color: #064c34;
-    background: #fff;
-    font-size: 12px;
-    max-width: 100%;
-  }
-  .business-loan .bl-hero-copy .bl-button svg { width: 15px; height: 15px; flex-shrink: 0; }
-  .business-loan .bl-hero-visual {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: stretch;
-    min-height: 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow: hidden;
-    border: 0;
-    border-radius: 0 16px 16px 0;
-    background: #edf7ef;
-  }
-  .business-loan .bl-hero-image {
-    flex: 1 1 0;
-    width: 100%;
-    height: 0;
-    min-height: 0;
-    position: static;
-    object-fit: cover;
-    object-position: 76% center;
-  }
-  .business-loan .bl-hero-disclaimer {
-    flex: 0 0 auto;
-    position: static;
-    font-size: 9px;
-    line-height: 1.35;
-    padding: 5px 6px;
-    text-align: center;
-    background: #edf7ef;
-  }
-  .business-loan .bl-hero-notes {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    gap: 9px;
-    padding: 12px 0 4px;
-    border-top: 0;
-  }
+  .business-loan .bl-hero-inner { width: calc(100% - 24px); margin-inline: auto; padding: 0; grid-template-columns: minmax(0,58%) minmax(0,42%); grid-template-rows: auto minmax(236px,auto) auto; }
+  .business-loan .bl-breadcrumb { grid-column: 1 / -1; grid-row: 1; padding: 13px 0 10px; font-size: 12px; gap: 5px; }
+  .business-loan .bl-hero-copy { grid-column: 1; grid-row: 2; align-self: stretch; min-width: 0; padding: 19px 4px 21px 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; background: linear-gradient(120deg,#f7fbf7,#e5f3e7); border-radius: 16px 0 0 16px; color: #101c30; }
+  .business-loan .bl-hero-tag { background: #dceee0; color: #075334; font-size: 11px; padding: 5px 9px; border-radius: 18px; }
+  .business-loan .bl-hero-copy h1 { font-size: clamp(23px,6vw,34px); line-height: 1.1; letter-spacing: -.035em; margin: 12px 0; color: #101c30; overflow-wrap: break-word; }
+  .business-loan .bl-hero-copy h1 span { display: block; color: #087645; }
+  #root .business-loan .bl-hero-copy p { color: #33473c; font-size: clamp(13px,3.3vw,16px); line-height: 1.45; margin: 0 0 14px; }
+  .business-loan .bl-hero-copy .bl-button { min-height: 44px; max-width: 100%; padding: 9px 13px; gap: 6px; border-radius: 8px; color: #fff; background: #087645; font-size: 13px; }
+  .business-loan .bl-hero-copy .bl-button svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .business-loan .bl-hero-visual { grid-column: 2; grid-row: 2; align-self: stretch; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; border: 0; overflow: hidden; border-radius: 0 16px 16px 0; background: #e5f3e7; }
+  .business-loan .bl-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% center; border-left: 4px solid #c5e5c9; border-radius: 42% 0 0 13% / 58% 0 0 20%; }
+  .business-loan .bl-hero-disclaimer { position: relative; z-index: 1; margin-left: 5px; font-size: 10px; line-height: 1.35; padding: 5px 6px; text-align: center; background: #fffffff2; border-radius: 6px 0 0 0; }
+  .business-loan .bl-hero-notes { grid-column: 1 / -1; grid-row: 3; gap: 9px; padding: 12px 0 4px; border-top: 0; }
   .business-loan .bl-hero-badge-goal strong { font-size: 12px; }
   .business-loan .bl-hero-badge-features { gap: 7px 10px; }
   .business-loan .bl-hero-badge-features span { font-size: 11px; gap: 4px; }
   .business-loan .bl-hero-badge-features svg { width: 14px; height: 14px; }
+  .business-loan .bl-benefits { width: calc(100% - 24px); margin-top: 15px; background: #fff; border: 1px solid #e0eae2; box-shadow: 0 4px 12px #101c3009; padding: 6px; }
+  .business-loan .bl-benefit { padding: 12px 8px; }
+  .business-loan .bl-benefit > svg { width: 32px; height: 32px; padding: 5px; background: #e3f3e6; border-radius: 8px; }
 }

@@ -114,27 +114,18 @@
   .personal-loan .pl-hero-photo small { font-size: 10px; line-height: 1.4; }
 }
 
-
-/* Phone-only app-style banner, consistent with Business Loan and Home. */
+/* Approved light, curved phone hero. Desktop and tablet rules remain above. */
 @media (max-width: 600px) {
   .personal-loan .pl-hero { background: #fff; }
   .personal-loan .pl-hero-inner { width: calc(100% - 24px); max-width: none; }
-  .personal-loan .pl-breadcrumb { padding: 14px 0 10px; gap: 5px; font-size: 11px; }
-  .personal-loan .pl-hero-layout {
-    display: grid;
-    grid-template-columns: minmax(0,56%) minmax(0,44%);
-    align-items: stretch;
-    min-height: 0;
-    border-radius: 16px;
-    overflow: hidden;
-    background: linear-gradient(135deg,#064c34,#087645);
-  }
-  .personal-loan .pl-hero-copy { min-width: 0; padding: 20px 10px 20px 13px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; color: #fff; }
-  .personal-loan .pl-tag { color: #fff; background: #ffffff20; border: 0; border-radius: 16px; padding: 5px 8px; font-size: 10px; }
-  .personal-loan .pl-hero h1 { color: #fff; font-size: clamp(21px,5.8vw,33px); line-height: 1.1; margin: 11px 0 10px; overflow-wrap: break-word; }
-  .personal-loan .pl-hero h1 span { color: #c9ed9e; }
-  #root .personal-loan .pl-hero-copy p { color: #f3fff6; font-size: clamp(12px,3.2vw,15px); line-height: 1.45; margin: 0; }
-  .personal-loan .pl-hero-photo { min-width: 0; min-height: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; background: #edf7ef; animation: none; }
-  .personal-loan .pl-hero-photo img { flex: 1 1 0; position: static; width: 100%; height: 0; min-height: 0; max-height: none; object-fit: cover; object-position: 83% center; mask-image: none; }
-  .personal-loan .pl-hero-photo small { flex: 0 0 auto; background: #edf7ef; padding: 5px 6px; font-size: 9px; line-height: 1.35; }
+  .personal-loan .pl-breadcrumb { padding: 13px 0 10px; gap: 5px; font-size: 12px; }
+  .personal-loan .pl-hero-layout { display: grid; grid-template-columns: minmax(0,58%) minmax(0,42%); align-items: stretch; min-height: 228px; background: linear-gradient(120deg,#f7fbf7,#e5f3e7); border-radius: 16px; overflow: hidden; }
+  .personal-loan .pl-hero-copy { min-width: 0; padding: 19px 4px 21px 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .personal-loan .pl-tag { background: #dceee0; color: #075334; border: 0; padding: 5px 9px; border-radius: 18px; font-size: 11px; }
+  .personal-loan .pl-hero h1 { color: #101c30; font-size: clamp(23px,6vw,34px); line-height: 1.1; letter-spacing: -.035em; margin: 12px 0; overflow-wrap: break-word; }
+  .personal-loan .pl-hero h1 span { color: #087645; }
+  #root .personal-loan .pl-hero-copy p { color: #33473c; font-size: clamp(13px,3.3vw,16px); line-height: 1.45; margin: 0; }
+  .personal-loan .pl-hero-photo { min-width: 0; min-height: 0; align-self: stretch; position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; animation: none; }
+  .personal-loan .pl-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 81% center; mask-image: none; border-left: 4px solid #c5e5c9; border-radius: 42% 0 0 13% / 58% 0 0 20%; }
+  .personal-loan .pl-hero-photo small { position: relative; z-index: 1; margin: 0 0 0 5px; background: #fffffff2; padding: 5px 6px; font-size: 10px; line-height: 1.35; border-radius: 6px 0 0 0; }
 }

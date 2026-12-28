@@ -8,3 +8,12 @@
 #root .personal-loan .pl-benefit p { font-size: 13px; margin: 3px 0 0; line-height: 1.35; color: #404b55; }
 @media (max-width: 1100px) { .personal-loan .pl-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .personal-loan .pl-benefit { border: 0; padding: 4px 0; } }
 @media (max-width: 600px) { .personal-loan .pl-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .personal-loan .pl-benefit { gap: 7px; align-items: flex-start; } .personal-loan .pl-benefit-icon { width: 36px; height: 36px; } .personal-loan .pl-benefit-icon svg { width: 24px; height: 24px; } }
+
+@media (max-width: 600px) {
+  .personal-loan .pl-benefits { border-bottom: 0; padding: 15px 0 0; }
+  .personal-loan .pl-benefits-grid { border: 1px solid #e0eae2; background: #fff; border-radius: 14px; box-shadow: 0 4px 12px #101c3009; padding: 9px; gap: 10px; }
+  .personal-loan .pl-benefit { padding: 7px 4px; }
+  .personal-loan .pl-benefit-icon { border-radius: 9px; background: #e3f3e6; }
+  .personal-loan .pl-benefit strong { font-size: 13px; }
+  #root .personal-loan .pl-benefit p { font-size: 12px; }
+}
