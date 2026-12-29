@@ -1,188 +1,111 @@
-.app-section.container {
-  width: min(1760px, calc(100% - 100px));
-  min-height: 400px;
+.loan-home .website-promotion.container {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
   align-items: center;
-  gap: clamp(48px, 5vw, 100px);
-  margin: 20px auto 40px;
-  color: #071327;
-}
-
-.app-visual {
-  position: relative;
-  height: 350px;
-  border-right: 3px solid #c9efcf;
-}
-
-.app-orb {
-  position: absolute;
-  width: min(300px, 85%);
-  aspect-ratio: 1;
-  left: 3%;
-  top: 50%;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: #e1f9e6;
-}
-
-.app-phone {
-  position: absolute;
-  z-index: 1;
-  top: 8px;
-  left: 21%;
-  width: 290px;
-  height: 540px;
-  padding: 10px;
-  border: 4px solid #333938;
-  border-radius: 52px;
-  background: #0d1111;
-  box-shadow: 8px 11px 8px #0003, 16px 22px 18px #0002;
-  transform: rotate(-8deg) scale(.60);
-  transform-origin: top left;
-}
-
-.app-screen {
-  position: relative;
-  height: 100%;
+  gap: clamp(22px,3vw,46px);
+  width: min(1440px,calc(100% - 100px));
+  margin: 28px auto 38px;
+  padding: clamp(22px,3vw,44px);
+  background: linear-gradient(135deg,#f0f8f3,#f7fbfa);
+  border-radius: 24px;
   overflow: hidden;
-  border-radius: 40px;
-  background: #fff;
-  padding: 70px 22px 20px;
+  color: #101c30;
+  box-sizing: border-box;
 }
-
-.app-notch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 106px;
-  height: 25px;
-  transform: translateX(-50%);
-  border-radius: 0 0 17px 17px;
-  background: #0d1111;
-}
-
-.phone-brand {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  margin-bottom: 34px;
-  color: #08120b;
-}
-
-.phone-logo svg { width: 44px; height: 44px; }
-.phone-brand strong { font-size: 25px; line-height: 1; font-weight: 850; white-space: nowrap; }
-
-.phone-menu { display: grid; gap: 6px; }
-.phone-menu div {
-  min-height: 67px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 6px;
-  border-bottom: 5px solid #f7f8f8;
-  color: #101616;
-  font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.phone-menu span { width: 30px; flex: 0 0 30px; text-align: center; font-size: 25px; line-height: 1; }
-.phone-gauge { color: #f3694f; }
-.phone-loan { color: #ff8a62; }
-.phone-card { color: #0ca456; }
-.phone-invest { color: #f4bf2b; }
-
-.app-content { min-width: 0; }
-.app-kicker {
-  width: fit-content;
-  margin: 0 0 14px;
-  padding: 8px 24px;
-  border-radius: 999px;
-  background: #daf8e1;
-  color: #08140d;
-  font-size: clamp(17px, 1.2vw, 23px);
-  line-height: 1.2;
-  font-weight: 750;
-}
-
-.app-content h2 {
-  margin: 0 0 22px;
-  font-size: clamp(36px, 3.1vw, 58px);
-  line-height: 1.04;
-  letter-spacing: -.055em;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.app-content h2 span { color: #00863f; }
-
-.app-features {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 22px;
-}
-.app-feature {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  padding: 0 24px;
-  border-right: 2px solid #c9efcf;
-  color: #0d1421;
-  font-size: clamp(15px, 1vw, 20px);
-  line-height: 1.25;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.app-feature:first-child { padding-left: 0; }
-.app-feature:last-child { padding-right: 0; border-right: 0; }
-.app-feature svg { width: clamp(38px, 2.7vw, 52px); height: clamp(38px, 2.7vw, 52px); flex: 0 0 auto; color: #04ae55; }
-
-.store-buttons { display: flex; flex-wrap: wrap; gap: 32px; }
-.store-badge {
-  min-width: 280px;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 18px;
-  border: 2px solid #131822;
-  border-radius: 10px;
-  color: #07090e;
-}
-.store-badge svg { width: 38px; height: 42px; flex: 0 0 auto; }
-.store-badge span { display: flex; flex-direction: column; }
-.store-badge small { font-size: 12px; line-height: 1.1; }
-.store-badge strong { font-size: 25px; line-height: 1.05; letter-spacing: -.045em; font-weight: 650; white-space: nowrap; }
-
-@media (max-width: 1500px) {
-  .app-section.container { grid-template-columns: minmax(0, 39%) minmax(0, 1fr); gap: 5%; }
-  .app-visual { height: 320px; }
-  .app-phone { left: 17%; top: 10px; transform: rotate(-8deg) scale(.55); transform-origin: top left; }
-  .app-feature { gap: 10px; padding-inline: 14px; }
-  .store-badge { min-width: 190px; height: 58px; padding: 7px 12px; }
-  .store-badge svg { width: 34px; height: 38px; }
-  .store-badge small { font-size: 13px; }
-  .store-badge strong { font-size: 22px; }
-}
-
+.website-promotion::after { content: ''; position: absolute; z-index: -1; pointer-events: none; width: 120%; height: 90px; bottom: -66px; left: -10%; border-radius: 50%; background: #ccebd7; }
+.website-promotion .wp-visual { min-width: 0; margin: 0; container-type: inline-size; }
+.website-promotion .wp-devices { position: relative; width: 100%; aspect-ratio: 1.06; }
+.website-promotion .wp-visual figcaption { margin-top: 9px; text-align: center; font-size: 12px; color: #50645a; }
+.website-promotion .wp-phone { position: absolute; box-sizing: border-box; padding: 5px; border: 2px solid #777e7c; border-radius: 5cqw; background: #131818; box-shadow: 0 7px 16px #153d2830, inset 0 0 0 1px #bac1bc; }
+.website-promotion .wp-phone-screen { position: relative; border-radius: 4cqw; overflow: hidden; width: 100%; height: 100%; background: #fff; font-size: 2cqw; }
+.website-promotion .wp-phone-left { left: 0; top: 17%; width: 36%; height: 77%; z-index: 1; }
+.website-promotion .wp-phone-right { right: 0; top: 17%; width: 36%; height: 77%; z-index: 1; }
+.website-promotion .wp-phone-center { left: 26%; top: 0; width: 48%; height: 100%; z-index: 2; box-shadow: 0 12px 24px #163c3050; }
+.website-promotion .wp-status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 1.3cqw 2cqw 1cqw; font-size: 1.6cqw; font-weight: 600; }
+.website-promotion .wp-status i { position: absolute; left: 50%; transform: translateX(-50%); top: .8cqw; width: 30%; height: 2.6cqw; border-radius: 20px; background: #050808; }
+.website-promotion .wp-phone-brand { display: flex; align-items: center; gap: .7cqw; padding: 1.6cqw 1.8cqw; font-size: 2.3cqw; line-height: 1.2; color: #101c30; }
+.website-promotion .wp-phone-brand b { min-width: 0; overflow-wrap: anywhere; }
+.website-promotion .wp-brand-mark { display: grid; place-items: center; flex: none; width: 3.5cqw; height: 3.5cqw; border-radius: .7cqw; background: #087645; color: #fff; font-weight: 900; font-style: italic; }
+.website-promotion .wp-phone-copy { display: grid; gap: 1.6cqw; padding: 1.8cqw; color: #101c30; }
+.website-promotion .wp-mini-kicker { font-size: 2.3cqw; font-weight: 700; }
+.website-promotion .wp-score-card { text-align: center; border: 1px solid #e4ece6; border-radius: 1.5cqw; background: #f5faf6; padding: 1.5cqw .5cqw; }
+.website-promotion .wp-score-dial { position: relative; width: 85%; margin: 1.5cqw auto 0; }
+.website-promotion .wp-score-dial svg { display: block; width: 100%; }
+.website-promotion .wp-score-dial b { position: absolute; bottom: 0; left: 0; right: 0; font-size: 4cqw; line-height: 1; }
+.website-promotion .wp-score-card small { color: #087645; font-size: 1.5cqw; }
+.website-promotion .wp-side-menu { display: grid; gap: 1cqw; }
+.website-promotion .wp-side-menu > div { display: flex; align-items: center; gap: 1cqw; border: 1px solid #e7eee9; border-radius: 1cqw; padding: 1.3cqw .8cqw; font-size: 1.7cqw; }
+.website-promotion .wp-side-menu svg,.website-promotion .wp-mini-summary svg { width: 3cqw; height: 3cqw; color: #087645; }
+.website-promotion .wp-mini-summary { display: flex; flex-direction: column; gap: .7cqw; background: #eff8f1; border: 1px solid #dfece2; border-radius: 1.5cqw; padding: 1.4cqw; }
+.website-promotion .wp-mini-summary strong { font-size: 3.2cqw; }
+.website-promotion .wp-mini-summary small { font-size: 1.5cqw; }
+.website-promotion .wp-mini-slider { height: .7cqw; background: linear-gradient(90deg,#087645 36%,#d5e8db 36%); border-radius: 8px; }
+.website-promotion .wp-phone-center .wp-status,.website-promotion .wp-phone-center .wp-phone-brand { background: #073923; color: #fff; }
+.website-promotion .wp-phone-center .wp-brand-mark { background: #21ad58; }
+.website-promotion .wp-phone-hero { padding: 2cqw 1.6cqw 2.4cqw; background: radial-gradient(ellipse at 50% 65%,#145e39,#042e1e 65%,#071f17); text-align: center; color: #fff; }
+.website-promotion .wp-phone-hero > span { font-size: 1.45cqw; letter-spacing: .12em; font-weight: 600; color: #c6edb5; }
+.website-promotion .wp-phone-hero h3 { margin: 1.2cqw 0 0; font-size: 3.6cqw; line-height: 1.1; color: #fff; }
+.website-promotion .wp-phone-hero h3 em { color: #a9e99b; font-style: normal; }
+.website-promotion .wp-cash { width: 100%; height: auto; display: block; margin: 1.5cqw auto; }
+.website-promotion .wp-phone-cta { display: flex; justify-content: center; align-items: center; gap: 1.1cqw; background: #fff; color: #075334; border-radius: 1.1cqw; padding: 1.5cqw 0; font-weight: 700; }
+.website-promotion .wp-phone-cta svg { width: 2.7cqw; height: 2.7cqw; }
+.website-promotion .wp-phone-products { display: grid; gap: 1.2cqw; padding: 2cqw 1.5cqw 5cqw; }
+.website-promotion .wp-phone-products > strong { font-size: 2.15cqw; }
+.website-promotion .wp-phone-products > div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5cqw; }
+.website-promotion .wp-phone-products > div > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7cqw; min-height: 8cqw; background: #edf7ef; border-radius: 1.1cqw; text-align: center; padding: .5cqw .2cqw; }
+.website-promotion .wp-phone-products svg { width: 3.1cqw; height: 3.1cqw; color: #087645; }
+.website-promotion .wp-phone-products small { font-size: 1.3cqw; line-height: 1.2; overflow-wrap: anywhere; }
+.website-promotion .wp-phone-bottom { position: absolute; inset: auto 0 0; display: flex; justify-content: space-evenly; padding: 1.4cqw; background: #064c34; color: white; }
+.website-promotion .wp-phone-bottom svg { width: 2.9cqw; height: 2.9cqw; }
+.website-promotion .wp-content { min-width: 0; }
+.website-promotion .wp-content h2 { margin: 0 0 22px; color: #101c30; font-size: clamp(27px,2.7vw,42px); line-height: 1.15; letter-spacing: -.035em; }
+.website-promotion .wp-content h2 span { color: #087645; }
+.website-promotion .wp-features { display: grid; gap: 15px; }
+.website-promotion .wp-feature { display: grid; grid-template-columns: 50px minmax(0,1fr); align-items: center; gap: 13px; }
+.website-promotion .wp-feature-icon { display: grid; place-items: center; width: 50px; height: 50px; background: #fff; border: 1px solid #e0ebe3; border-radius: 12px; color: #087645; }
+.website-promotion .wp-feature-icon svg { width: 30px; height: 30px; stroke-width: 2.1; }
+.website-promotion .wp-tone-offer { color: #2782b1; }
+.website-promotion .wp-tone-rewards { color: #b98716; }
+.website-promotion .wp-feature h3 { margin: 0 0 4px; font-size: clamp(16px,1.4vw,20px); line-height: 1.25; }
+#root .website-promotion .wp-feature p { margin: 0; font-size: 14px; line-height: 1.45; color: #40534a; }
+.website-promotion .wp-actions { display: grid; grid-template-columns: minmax(0,152px) 28px minmax(0,1fr); align-items: center; gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #dce9df; }
+.website-promotion .wp-qr { display: grid; justify-items: center; gap: 4px; padding: 7px; background: #fff; border: 1px solid #cde5d4; border-radius: 13px; min-width: 0; }
+.website-promotion .wp-qr img { display: block; max-width: 100%; height: auto; }
+.website-promotion .wp-qr small { font-size: 10px; color: #41564a; text-align: center; }
+.website-promotion .wp-or { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; align-self: stretch; font-size: 12px; color: #607269; }
+.website-promotion .wp-or::before,.website-promotion .wp-or::after { content: ''; flex: 1; max-height: 48px; border-left: 1px dashed #b3cbb9; }
+.website-promotion .wp-links { display: grid; gap: 12px; min-width: 0; }
+.website-promotion .wp-button { display: flex; min-height: 49px; align-items: center; justify-content: center; gap: 9px; padding: 10px 12px; border: 1px solid #087645; border-radius: 10px; font-size: clamp(14px,1.25vw,18px); font-weight: 700; line-height: 1.2; text-align: center; }
+.website-promotion .wp-button svg { width: 19px; height: 19px; flex: none; }
+.website-promotion .wp-button svg:last-child { margin-left: auto; }
+.website-promotion .wp-primary { background: #087645; color: #fff; }
+.website-promotion .wp-outline { background: #fff; color: #087645; }
+.website-promotion .wp-button:focus-visible { outline: 2px solid #087645; outline-offset: 3px; }
+@media (prefers-reduced-motion:no-preference) { .website-promotion .wp-button { transition: transform .2s ease,box-shadow .2s ease; } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .website-promotion .wp-button:hover { transform: translateY(-2px); box-shadow: 0 5px 13px #08764524; } }
 @media (max-width: 1050px) {
-  .app-section.container { width: calc(100% - 48px); min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 30px; margin-block: 60px; }
-  .app-visual { width: min(580px, 100%); height: 320px; justify-self: center; border-right: 0; }
-  .app-visual::after { content: ''; position: absolute; right: 0; top: 10%; height: 80%; border-right: 2px solid #c9efcf; }
-  .app-phone { left: 25%; }
-  .app-content { max-width: 850px; margin-inline: auto; }
-  .app-content h2 { white-space: normal; }
+  .loan-home .website-promotion.container { width: calc(100% - 48px); gap: 24px; padding: 24px; }
+  .website-promotion .wp-actions { grid-template-columns: minmax(0,112px) 20px minmax(0,1fr); gap: 8px; }
+  .website-promotion .wp-button { font-size: 13px; gap: 6px; padding-inline: 8px; }
 }
-
-@media (max-width: 650px) {
-  .app-section.container { width: calc(100% - 32px); gap: 20px; }
-  .app-visual { height: 260px; }
-  .app-orb { width: min(230px, 90%); }
-  .app-phone { top: 14px; left: 25%; transform: rotate(-8deg) scale(.45); }
-  .app-content h2 { font-size: clamp(32px, 8vw, 42px); margin-bottom: 22px; }
-  .app-kicker { margin-bottom: 18px; }
-  .app-features { grid-template-columns: 1fr; gap: 20px; margin-bottom: 30px; }
-  .app-feature { padding: 0; border-right: 0; white-space: normal; }
-  .app-feature svg { width: 46px; height: 46px; }
-  .store-buttons { gap: 12px; }
+@media (max-width: 800px) {
+  .loan-home .website-promotion.container { grid-template-columns: minmax(0,1fr); width: calc(100% - 36px); padding: 24px; gap: 20px; }
+  .website-promotion .wp-visual { width: min(460px,100%); justify-self: center; }
+  .website-promotion .wp-actions { grid-template-columns: minmax(0,140px) 25px minmax(0,1fr); }
+  .website-promotion .wp-button { font-size: 15px; }
 }
+@media (max-width: 600px) {
+  .loan-home .website-promotion.container { width: calc(100% - 24px); padding: 16px; margin-block: 18px; border-radius: 16px; }
+  .website-promotion .wp-content h2 { font-size: 25px; margin-bottom: 18px; }
+  .website-promotion .wp-features { gap: 13px; }
+  .website-promotion .wp-feature { grid-template-columns: 40px minmax(0,1fr); gap: 10px; }
+  .website-promotion .wp-feature-icon { width: 40px; height: 40px; border-radius: 9px; }
+  .website-promotion .wp-feature-icon svg { width: 25px; height: 25px; }
+  #root .website-promotion .wp-feature p { font-size: 13px; }
+  .website-promotion .wp-actions { grid-template-columns: minmax(0,100px) 18px minmax(0,1fr); }
+  .website-promotion .wp-button { font-size: 12px; gap: 5px; min-height: 44px; }
+  .website-promotion .wp-button svg { width: 15px; height: 15px; }
+}
+@media (max-width: 350px) { .website-promotion .wp-actions { grid-template-columns: minmax(0,1fr); } .website-promotion .wp-or { display: none; } .website-promotion .wp-qr { width: 130px; justify-self: center; } }

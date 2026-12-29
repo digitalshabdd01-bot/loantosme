@@ -1,60 +1,122 @@
+import { ArrowRight, Globe, Gauge, ClipboardList, ShieldCheck, Gift, Wallet, House, BriefcaseBusiness, Layers3, Calculator, ChartNoAxesColumnIncreasing, CreditCard, Smartphone } from 'lucide-react'
 import { COMPANY_NAME } from '../../../config/company.js'
+import websiteQr from './website-qr.svg'
 import './AppPromotion.css'
 
 const features = [
-  {
-    label: <>Track your<br />credit health</>,
-    icon: <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 47a23 23 0 1 1 46 0" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/><path d="M32 24v-5M16 32l-4-4M48 32l4-4M13 46H8M56 46h-5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/><path d="m32 45 12-17" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/><circle cx="32" cy="45" r="5" fill="currentColor"/></svg>,
-  },
-  {
-    label: <>Explore &amp; compare<br />financial products</>,
-    icon: <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 20 32 34 6 20 32 6Zm-22 29 22 12 22-12-10-6-12 7-12-7-10 6Zm0 13 22 12 22-12-10-6-12 7-12-7-10 6Z" fill="currentColor"/></svg>,
-  },
-  {
-    label: <>Apply on the go<br />with a simple flow</>,
-    icon: <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M29 3h20L35 28h16L19 61l7-27H12L29 3Z" fill="currentColor"/></svg>,
-  },
+  { icon: Gauge, title: 'Understand Your Credit Score', description: 'Explore credit health information and ways to improve your credit profile.', tone: 'score' },
+  { icon: ClipboardList, title: 'Explore Loan Offers', description: 'Discover loan options, including pre-approved offers if available from lenders.', tone: 'offer' },
+  { icon: ShieldCheck, title: 'Understand Your Loan Eligibility', description: 'Use our calculators to estimate repayment and eligibility before applying.', tone: 'approval' },
+  { icon: Gift, title: 'Rewards & Cashback', description: 'Reward and cashback offers are not currently available on this website.', tone: 'rewards' },
 ]
 
-function PlayIcon() {
-  return <svg viewBox="0 0 48 52" aria-hidden="true"><path d="M4 3v46l24-23L4 3Z" fill="#12c77b"/><path d="m4 3 31 18-7 5L4 3Z" fill="#26a8ff"/><path d="m4 49 31-18-7-5L4 49Z" fill="#ff4e65"/><path d="m28 26 7-5 9 5-9 5-7-5Z" fill="#ffc82f"/></svg>
+const loanTypes = [
+  { icon: Wallet, label: 'Personal Loan' },
+  { icon: BriefcaseBusiness, label: 'Business Loan' },
+  { icon: House, label: 'Home Loan' },
+  { icon: Layers3, label: 'Other Loans' },
+]
+
+function CashArtwork() {
+  return <svg className="wp-cash" viewBox="0 0 240 130" aria-hidden="true">
+    <defs>
+      <linearGradient id="wp-cash-top" x2="1" y2="1"><stop stopColor="#d4f4ab"/><stop offset="1" stopColor="#48b577"/></linearGradient>
+      <radialGradient id="wp-cash-glow"><stop stopColor="#57ec8b" stopOpacity=".65"/><stop offset="1" stopColor="#57ec8b" stopOpacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="120" cy="100" rx="117" ry="28" fill="url(#wp-cash-glow)"/>
+    <ellipse cx="120" cy="105" rx="100" ry="17" fill="none" stroke="#70d995" strokeWidth="2" opacity=".65"/>
+    {[[20,65],[82,78],[138,60],[62,35],[116,25]].map(([x,y],i)=><g key={i} transform={`translate(${x} ${y})`}>
+      <path d="M0 14 57 0 93 14 36 29Z" fill="url(#wp-cash-top)"/>
+      <path d="M0 14 36 29v19L0 33Z" fill="#297f4b"/>
+      <path d="M36 29 93 14v19L36 48Z" fill="#195d3a"/>
+      <path d="M0 20 36 35 93 20M0 26 36 41 93 26" fill="none" stroke="#9bd5a8" strokeWidth="1.2"/>
+      <path d="m24 8 15-4 36 14-15 4-36-14Z" fill="#f4f7d7"/>
+      <path d="m60 22 15-4v19l-15 4Z" fill="#d9e6bd"/>
+      <ellipse cx="53" cy="13" rx="10" ry="5" fill="#258b56"/>
+      <text x="53" y="16" textAnchor="middle" fontSize="8" fill="#fff">₹</text>
+    </g>)}
+    <ellipse cx="202" cy="99" rx="14" ry="7" fill="#f0ad31"/>
+    <ellipse cx="202" cy="96" rx="14" ry="7" fill="#ffda69"/>
+    <ellipse cx="27" cy="99" rx="10" ry="6" fill="#ffcf58"/>
+  </svg>
 }
 
-function AppleIcon() {
-  return <svg viewBox="0 0 52 62" aria-hidden="true"><path fill="currentColor" d="M36 14c-5 0-7 3-11 3s-6-3-11-3C5 14 0 23 1 34c1 10 7 24 15 25 4 0 6-2 10-2s6 2 10 2c7-1 13-13 15-22-7-3-11-8-11-15 0-3 1-5 3-7-2-1-4-1-7-1ZM32 3c-6 2-10 7-10 13 6 0 11-4 13-9 1-2 1-4 1-6-1 0-2 1-4 2Z"/></svg>
+function PhoneFrame({ type, children }) {
+  return <div className={'wp-phone wp-phone-' + type}>
+    <div className="wp-phone-screen">
+      <div className="wp-status"><span>9:41</span><i/><span>••• ▰</span></div>
+      <div className="wp-phone-brand"><span className="wp-brand-mark">L</span><b>{COMPANY_NAME}</b></div>
+      {children}
+    </div>
+  </div>
+}
+
+function PhonePreview() {
+  return <figure className="wp-visual" aria-label="Illustrative mobile website previews">
+    <div className="wp-devices" aria-hidden="true">
+      <PhoneFrame type="left">
+        <div className="wp-phone-copy">
+          <span className="wp-mini-kicker">Credit Health</span>
+          <div className="wp-score-card">
+            <span>Example credit score</span>
+            <div className="wp-score-dial"><svg viewBox="0 0 120 68"><path d="M10 59A50 50 0 0 1 110 59" fill="none" stroke="#e7eee9" strokeWidth="11" strokeLinecap="round"/><path d="M10 59A50 50 0 0 1 110 59" fill="none" stroke="#1ba75d" strokeWidth="11" strokeLinecap="round" pathLength="100" strokeDasharray="80 100"/></svg><b>782</b></div>
+            <small>Illustrative score</small>
+          </div>
+          <strong>Explore your options</strong>
+          <div className="wp-side-menu">{[Wallet, CreditCard, ChartNoAxesColumnIncreasing].map((Icon,i)=><div key={i}><Icon/><span>{['Loans','Credit Cards','Investments'][i]}</span></div>)}</div>
+        </div>
+      </PhoneFrame>
+      <PhoneFrame type="right">
+        <div className="wp-phone-copy">
+          <span className="wp-mini-kicker">Smart Calculators</span>
+          <div className="wp-mini-summary"><Calculator/><b>Loan EMI</b><small>Illustrative estimate</small><strong>₹16,134</strong></div>
+          <div className="wp-mini-summary"><span>Loan Amount</span><b>₹5,00,000</b><div className="wp-mini-slider"/></div>
+          <div className="wp-mini-summary"><span>Interest Rate</span><b>10%</b><div className="wp-mini-slider"/></div>
+          <div className="wp-mini-summary"><span>Tenure</span><b>3 Years</b><div className="wp-mini-slider"/></div>
+        </div>
+      </PhoneFrame>
+      <PhoneFrame type="center">
+        <div className="wp-phone-hero">
+          <span>LOANS MADE SIMPLE</span>
+          <h3>Find the Right Loan<br/>for Your <em>Next Big Goal</em></h3>
+          <CashArtwork/>
+          <div className="wp-phone-cta">Explore Loans <ArrowRight/></div>
+        </div>
+        <div className="wp-phone-products">
+          <strong>Explore Loan Solutions</strong>
+          <div>{loanTypes.map(({icon:Icon,label})=><span key={label}><Icon/><small>{label}</small></span>)}</div>
+          <strong>Quick Calculators</strong>
+          <div>{[Calculator,ClipboardList,ChartNoAxesColumnIncreasing,Wallet].map((Icon,i)=><span key={i}><Icon/><small>{['EMI','Eligibility','SIP','FD'][i]}</small></span>)}</div>
+        </div>
+        <div className="wp-phone-bottom"><House/><Layers3/><Calculator/><Smartphone/></div>
+      </PhoneFrame>
+    </div>
+    <figcaption>Illustrative mobile website previews</figcaption>
+  </figure>
 }
 
 export default function AppPromotion() {
   return (
-    <section id="app" className="app-section container" aria-labelledby="app-title">
-      <div className="app-visual" aria-label={`${COMPANY_NAME} app preview`}>
-        <div className="app-orb" />
-        <div className="app-phone">
-          <div className="app-screen">
-            <div className="app-notch" />
-            <div className="phone-brand">
-              <span className="phone-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 8c0-3 2-5 5-5h22c3 0 5 2 5 5v22c0 3-2 5-5 5H9c-3 0-5-2-5-5V8Z" fill="#0aaa55"/><path d="M11 29 25 9l-2 12 8-4-15 13 3-11-8 10Z" fill="#fff"/></svg></span>
-              <strong>{COMPANY_NAME}</strong>
-            </div>
-            <div className="phone-menu">
-              <div><span className="phone-gauge">?</span>Check Credit Score</div>
-              <div><span className="phone-loan">?</span>Explore Loans</div>
-              <div><span className="phone-card">?</span>Credit Cards</div>
-              <div><span className="phone-invest">?</span>Investments</div>
-            </div>
+    <section id="app" className="app-section website-promotion container" aria-labelledby="app-title">
+      <PhonePreview/>
+      <div className="wp-content">
+        <h2 id="app-title">Get the <span>{COMPANY_NAME}</span> Experience</h2>
+        <div className="wp-features">
+          {features.map(({icon:Icon,title,description,tone})=><div className="wp-feature" key={title}>
+            <span className={'wp-feature-icon wp-tone-' + tone}><Icon aria-hidden="true"/></span>
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </div>)}
+        </div>
+        <div className="wp-actions">
+          <div className="wp-qr">
+            <img src={websiteQr} alt="QR code to open loantosme.onrender.com" width="152" height="152" loading="lazy"/>
+            <small>Scan to visit website</small>
           </div>
-        </div>
-      </div>
-
-      <div className="app-content">
-        <p className="app-kicker">{COMPANY_NAME} App</p>
-        <h2 id="app-title">Your financial companion,<br /><span>anytime, anywhere</span></h2>
-        <div className="app-features">
-          {features.map((feature) => <div className="app-feature" key={String(feature.label.props.children[0])}>{feature.icon}<span>{feature.label}</span></div>)}
-        </div>
-        <div className="store-buttons" aria-label="Available app stores">
-          <div className="store-badge"><PlayIcon /><span><small>GET IT ON</small><strong>Google Play</strong></span></div>
-          <div className="store-badge"><AppleIcon /><span><small>Download on the</small><strong>App Store</strong></span></div>
+          <span className="wp-or" aria-hidden="true">OR</span>
+          <div className="wp-links">
+            <a className="wp-button wp-primary" href="#top"><Globe aria-hidden="true"/>Visit Website<ArrowRight aria-hidden="true"/></a>
+            <a className="wp-button wp-outline" href="#products"><Layers3 aria-hidden="true"/>Explore Loans<ArrowRight aria-hidden="true"/></a>
+          </div>
         </div>
       </div>
     </section>
