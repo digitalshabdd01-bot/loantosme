@@ -1,0 +1,206 @@
+/* Shared mobile loan hero treatment, based on the homepage banner.
+   Keep the original photo aspect ratio; do not crop or stretch source images. */
+.other-loans .ol-hero-main { display: contents; }
+
+@media (max-width: 600px) {
+  :is(.personal-loan,.business-loan,.home-loan,.other-loans) {
+    --phone-hero-bg: linear-gradient(135deg,#064c34,#087645);
+    --phone-hero-photo-bg: #eaf6ed;
+    --phone-hero-columns: minmax(0,54%) minmax(0,46%);
+    --phone-hero-height: 224px;
+    --phone-hero-radius: 14px;
+  }
+
+  .personal-loan .pl-hero-layout,
+  .business-loan .bl-hero-inner,
+  .home-loan .hl-hero,
+  .other-loans .ol-hero {
+    display: grid;
+    grid-template-columns: var(--phone-hero-columns);
+    align-items: stretch;
+    min-width: 0;
+    min-height: 0;
+    gap: 0;
+    background: #fff;
+  }
+  .personal-loan .pl-hero-layout { grid-template-rows: minmax(var(--phone-hero-height),auto) auto; border-radius: 0; overflow: visible; }
+  .business-loan .bl-hero-inner { grid-template-rows: auto minmax(var(--phone-hero-height),auto) auto auto; }
+  .home-loan .hl-hero { grid-template-rows: minmax(var(--phone-hero-height),auto) auto; margin: 8px 12px 0; overflow: visible; }
+  .other-loans .ol-hero { grid-template-rows: auto minmax(var(--phone-hero-height),auto) auto auto; margin: 8px 12px 0; padding: 0; border-radius: 0; overflow: visible; }
+
+  .personal-loan .pl-hero-copy,
+  .business-loan .bl-hero-copy,
+  .home-loan .hl-hero-content,
+  .other-loans .ol-hero-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 14px 8px 14px 13px;
+    background: var(--phone-hero-bg);
+    border-radius: var(--phone-hero-radius) 0 0 var(--phone-hero-radius);
+    color: #fff;
+    box-sizing: border-box;
+  }
+  .personal-loan .pl-hero-copy, .home-loan .hl-hero-content { grid-column: 1; grid-row: 1; }
+  .business-loan .bl-hero-copy, .other-loans .ol-hero-main { grid-column: 1; grid-row: 2; }
+  .other-loans .ol-hero-copy,
+  .personal-loan .pl-hero-photo,
+  .business-loan .bl-hero-visual,
+  .other-loans .ol-hero-photo { display: contents; }
+  .home-loan .hl-hero::before { display: none; }
+
+  .personal-loan .pl-tag,
+  .business-loan .bl-hero-tag,
+  .home-loan .hl-kicker,
+  .other-loans .ol-hero .ol-kicker {
+    display: inline-block;
+    grid-column: auto; grid-row: auto;
+    width: fit-content;
+    margin: 0;
+    padding: 4px 7px;
+    border: 0;
+    border-radius: 14px;
+    background: #ffffff18;
+    color: #e4f7db;
+    font-size: 10px;
+    line-height: 1.25;
+    letter-spacing: .025em;
+    font-weight: 700;
+  }
+
+  .personal-loan .pl-hero h1,
+  .business-loan .bl-hero-copy h1,
+  .home-loan .hl-hero h1,
+  .other-loans .ol-hero h1 {
+    grid-column: auto; grid-row: auto;
+    max-width: 100%;
+    color: #fff;
+    font-size: clamp(20px,5.4vw,32px);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    margin: 9px 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .personal-loan .pl-hero h1 span,
+  .business-loan .bl-hero-copy h1 span,
+  .home-loan .hl-hero h1 span,
+  .other-loans .ol-hero h1 span { display: inline; color: #c9ed9e; }
+  #root .personal-loan .pl-hero-copy p,
+  #root .business-loan .bl-hero-copy p,
+  #root .home-loan .hl-hero-content > p,
+  #root .other-loans .ol-hero-main > p {
+    grid-column: auto; grid-row: auto;
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(12px,3.2vw,15px);
+    line-height: 1.4;
+    color: #f2fff4;
+  }
+
+  /* Each complete photograph fits its right-hand cell. No cover, zoom or mask. */
+  .personal-loan .pl-hero-photo img,
+  .business-loan .bl-hero-image,
+  .home-loan .hl-hero-image,
+  .other-loans .ol-hero-photo > img {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    display: block;
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: none;
+    contain: size;
+    aspect-ratio: auto;
+    padding: 4px;
+    border: 0;
+    border-radius: 0 var(--phone-hero-radius) var(--phone-hero-radius) 0;
+    box-sizing: border-box;
+    background: var(--phone-hero-photo-bg);
+    object-fit: contain;
+    object-position: center;
+    mask-image: none;
+    transform: none;
+    animation: none;
+  }
+  .business-loan .bl-hero-image, .other-loans .ol-hero-photo > img { grid-row: 2; }
+
+  .personal-loan .pl-breadcrumb,
+  .business-loan .bl-breadcrumb,
+  .other-loans .ol-hero .ol-breadcrumb {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    padding: 10px 0;
+    color: #33473c;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .business-loan .bl-hero-copy .bl-button,
+  .other-loans .ol-hero-copy .ol-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: #fff;
+    color: #064c34;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .business-loan .bl-hero-copy .bl-button { margin-top: 12px; }
+  .business-loan .bl-hero-copy .bl-button svg,
+  .other-loans .ol-hero-copy .ol-button svg { flex: none; width: 14px; height: 14px; }
+  .other-loans .ol-hero-copy .ol-actions {
+    grid-column: auto; grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+    margin: 12px 0 0;
+  }
+  .other-loans .ol-hero-copy .ol-outline { background: transparent; color: #fff; border-color: #b5dfc2; }
+
+  /* Notes never cover the photo or squeeze into a narrow image column. */
+  .personal-loan .pl-hero-photo small,
+  .business-loan .bl-hero-disclaimer,
+  .other-loans .ol-hero .ol-application-note {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: block;
+    position: static;
+    margin: 0;
+    padding: 6px 8px;
+    max-width: none;
+    background: #fff;
+    color: #43554b;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.35;
+    border: 0;
+    border-radius: 0;
+  }
+  .personal-loan .pl-hero-photo small { grid-row: 2; }
+  .business-loan .bl-hero-notes,
+  .other-loans .ol-hero-features { grid-column: 1 / -1; grid-row: 4; }
+  .home-loan .hl-hero-badges { grid-column: 1 / -1; grid-row: 2; }
+  .other-loans .ol-hero-features { margin-top: 5px; }
+}

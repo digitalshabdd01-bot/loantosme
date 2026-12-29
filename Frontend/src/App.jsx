@@ -9,6 +9,7 @@ import BusinessLoan from './Pages/business/BusinessLoan'
 import HomeLoan from './Pages/HomeLoan/HomeLoan'
 import OtherLoans from './Pages/Other Loans/otherLoans'
 import './App.css'
+import './MobileLoanHero.css'
 
 export default function App() {
   const location = useLocation()

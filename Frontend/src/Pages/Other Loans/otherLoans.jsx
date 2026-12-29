@@ -129,10 +129,12 @@ export default function OtherLoans() {
           <Link to="/#products">Loans</Link><ChevronRight aria-hidden="true" />
           <span aria-current="page">Other Loans</span>
         </nav>
+        <div className="ol-hero-main">
         <span className="ol-kicker">OTHER LOANS</span>
         <h1 id="ol-hero-title">Explore Multiple Loan Options for <span>Your Financial Goals</span></h1>
         <p>Flexible, secured and unsecured loan options designed for your personal and business needs — all in one place.</p>
         <LoanActions />
+        </div>
         <small className="ol-application-note">Choose a loan type to get started. Applications and eligibility decisions depend on the lender.</small>
       </div>
       <div className="ol-hero-photo">
