@@ -84,7 +84,7 @@
   .loan-home .partner-logos { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
   .loan-home .partner-logo-card { padding: 7px; min-height: 61px; border-radius: 10px; }
   .loan-home .partner-logo-card img { height: 32px; width: 100%; object-fit: contain; }
-  .loan-home .partner-logo-card:not(.mobile-featured) { display: none; }
+  .loan-home .partner-logos:not(.mobile-expanded) { display: none; }
   .loan-home .partner-logo-card.mobile-featured-0 { order: -4; }
   .loan-home .partner-logo-card.mobile-featured-1 { order: -3; }
   .loan-home .partner-logo-card.mobile-featured-2 { order: -2; }
@@ -105,4 +105,21 @@
   .loan-home .lh-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .loan-home .lh-hero-banner { min-height: 250px; grid-template-columns: minmax(0,60%) minmax(0,40%); }
   .loan-home .calculator-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Phone-only continuous logo strip; View All retains the existing grid. */
+@media (max-width: 600px) {
+  .loan-home .partner-mobile-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .loan-home .partner-slider-toggle { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #dce9de; border-radius: 50%; background: #fff; color: #087645; cursor: pointer; }
+  .loan-home .partner-slider { display: block; width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-inline: contain; touch-action: pan-x pan-y; container-type: inline-size; scroll-behavior: auto; direction: ltr; }
+  .loan-home .partner-slider::-webkit-scrollbar { display: none; }
+  .loan-home .partner-slider.partner-slider-hidden { display: none; }
+  .loan-home .partner-slider-track, .loan-home .partner-slider-group { display: flex; width: max-content; flex: none; }
+  .loan-home .partner-slider-group { gap: 8px; padding-right: 8px; padding-bottom: 3px; }
+  .loan-home .partner-slider .partner-logo-card { flex: 0 0 auto; width: calc((100vw - 48px) / 4); width: calc((100cqw - 24px) / 4); min-width: 0; box-sizing: border-box; }
+  .loan-home .partner-slider .partner-logo-name { font-size: 10px; line-height: 1.2; }
+  .loan-home .partner-slider:focus-visible, .loan-home .partner-slider-toggle:focus-visible { outline: 2px solid #087645; outline-offset: 2px; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .loan-home .partner-slider-toggle { display: none; }
 }

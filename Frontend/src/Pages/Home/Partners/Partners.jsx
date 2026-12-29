@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Pause, Play } from 'lucide-react'
 import './Partners.css'
 import logo0 from './logos/utib.svg'
 import logo1 from './logos/transunion-cibil.svg'
@@ -74,16 +74,99 @@ const institutions = [
 
 const featured = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank']
 
+const sliderInstitutions = [
+  ...featured.map(name => institutions.find(item => item.name === name)).filter(Boolean),
+  ...institutions.filter(item => !featured.includes(item.name)),
+]
+
+function MobilePartnerSlider({ expanded, paused }) {
+  const viewportRef = useRef(null)
+  const groupRef = useRef(null)
+  const manualUntil = useRef(0)
+  const touching = useRef(false)
+
+  useEffect(() => {
+    if (expanded || paused) return
+    const viewport = viewportRef.current
+    const group = groupRef.current
+    const phone = window.matchMedia('(max-width: 600px)')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let previous = 0
+    let position = viewport.scrollLeft
+    let written = position
+    let visible = true
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting }) : null
+    observer?.observe(viewport)
+
+    function tick(now) {
+      const elapsed = previous ? Math.min(now - previous, 50) : 0
+      previous = now
+      const actual = viewport.scrollLeft
+      const period = group.offsetWidth
+      // Preserve manual swipes, keyboard scrolling and inertial scrolling.
+      if (Math.abs(actual - written) > 1) {
+        position = actual
+        written = actual
+        manualUntil.current = now + 1600
+      }
+      if (phone.matches && !reduced.matches && visible && !document.hidden && period > 0 && !touching.current && now >= manualUntil.current && !viewport.matches(':focus-within')) {
+        position = (position + elapsed * 0.028) % period
+        viewport.scrollLeft = position
+        written = viewport.scrollLeft
+      } else {
+        position = actual
+        written = actual
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(frame); observer?.disconnect() }
+  }, [expanded, paused])
+
+  function endInteraction() {
+    touching.current = false
+    manualUntil.current = performance.now() + 1800
+  }
+
+  return (
+    <div className={'partner-slider' + (expanded ? ' partner-slider-hidden' : '')}
+      ref={viewportRef} tabIndex={expanded ? -1 : 0} role="region"
+      aria-label="Financial institutions, swipe to browse"
+      onPointerDown={() => { touching.current = true }}
+      onPointerUp={endInteraction} onPointerCancel={endInteraction}
+      onPointerLeave={endInteraction}
+      onWheel={() => { manualUntil.current = performance.now() + 1800 }}>
+      <div className="partner-slider-track">
+        {[0, 1].map(copy => (
+          <div key={copy} ref={copy === 0 ? groupRef : undefined} className="partner-slider-group" aria-hidden={copy === 1 ? true : undefined}>
+            {sliderInstitutions.map(({ name, logo }) => (
+              <div className="partner-logo-card" key={name}>
+                {logo ? <img src={logo} alt={name} decoding="async" draggable={false} /> : <span className="partner-logo-name">{name}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Partners() {
   const [expanded, setExpanded] = useState(false)
+  const [paused, setPaused] = useState(false)
   return (
     <section id="partners" className="partners-section">
       <div className="container partners-inner">
         <p className="partners-kicker">Financial Institutions</p>
         <div className="mobile-institutions-heading">
           <h2>Explore Leading Financial Institutions</h2>
+          <div className="partner-mobile-controls">
+            {!expanded && <button className="partner-slider-toggle" type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Resume logo animation' : 'Pause logo animation'} title={paused ? 'Resume animation' : 'Pause animation'}>{paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}</button>}
           <button className="mobile-view-institutions" type="button" aria-expanded={expanded} aria-controls="institution-grid" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show Less' : 'View All'} <ArrowRight size={15} aria-hidden="true" /></button>
+          </div>
         </div>
+        <MobilePartnerSlider expanded={expanded} paused={paused} />
         <div id="institution-grid" className={'partner-logos' + (expanded ? ' mobile-expanded' : '')}>
           {institutions.map(({ name, logo }) => (
             <div className={'partner-logo-card' + (featured.includes(name) ? ' mobile-featured mobile-featured-' + featured.indexOf(name) : '')} key={name}>
