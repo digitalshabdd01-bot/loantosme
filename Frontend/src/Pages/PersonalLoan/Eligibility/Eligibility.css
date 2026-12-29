@@ -1,0 +1,71 @@
+.personal-loan .pl-eligibility {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.personal-loan .pl-eligibility .pl-title {
+  color: var(--pl-navy);
+  margin-bottom: 20px;
+}
+.personal-loan .pl-eligibility-panel {
+  padding: clamp(18px, 2.5vw, 32px);
+  background: #fff;
+  border: 1px solid #dfe9e2;
+  border-radius: 14px;
+}
+#root .personal-loan .pl-eligibility-intro {
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+  color: #26382e;
+}
+.personal-loan .pl-eligibility-list {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.personal-loan .pl-eligibility-list li {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+}
+.personal-loan .pl-eligibility-check {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-top: 3px;
+  color: #fff;
+  background: var(--pl-green);
+  border-radius: 50%;
+}
+#root .personal-loan .pl-eligibility-list p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+  color: #26382e;
+  overflow-wrap: break-word;
+}
+.personal-loan .pl-eligibility-list strong {
+  font-weight: 600;
+  color: var(--pl-navy);
+}
+#root .personal-loan .pl-eligibility-note {
+  margin: 20px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ee;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #536459;
+}
+@media (max-width: 600px) {
+  .personal-loan .pl-eligibility .pl-title { margin-bottom: 14px; }
+  .personal-loan .pl-eligibility-panel { padding: 16px; border-radius: 12px; }
+  #root .personal-loan .pl-eligibility-intro,
+  #root .personal-loan .pl-eligibility-list p { font-size: 15px; }
+  .personal-loan .pl-eligibility-list { gap: 14px; }
+  .personal-loan .pl-eligibility-list li { grid-template-columns: 20px minmax(0,1fr); gap: 10px; }
+  .personal-loan .pl-eligibility-check { width: 20px; height: 20px; }
+}

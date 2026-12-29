@@ -4,6 +4,7 @@ import Benefits from './Benefits/Benefits'
 import Overview from './Overview/Overview'
 import LoanProcess from './LoanProcess/LoanProcess'
 import HowToApply from './HowToApply/HowToApply'
+import Eligibility from './Eligibility/Eligibility'
 import LoanAtGlance from './LoanAtGlance/LoanAtGlance'
 import LoanByType from './LoanByType/LoanByType'
 import LoanByNeed from './LoanByNeed/LoanByNeed'
@@ -39,6 +40,7 @@ export default function PersonalLoan() {
         <Overview />
         <LoanProcess />
         <HowToApply />
+        <Eligibility />
         <LoanAtGlance />
         <LoanByType />
         <LoanByNeed />
