@@ -1,8 +1,5 @@
 .calculator-modal .pl-calculator { min-width: 0; position: relative; scroll-margin-top: 90px; }
 .calculator-modal .pl-calc-anchor { position: absolute; top: 0; scroll-margin-top: 90px; }
-.calculator-modal .pl-calc-tabs { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
-.calculator-modal .pl-calc-tabs button { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border: 1px solid #dce5df; border-radius: 28px; font-size: 16px; font-weight: 500; background: #fff; }
-.calculator-modal .pl-calc-tabs button.selected { color: var(--pl-green); border-color: var(--pl-green); background: #edf7ef; }
 .calculator-modal .pl-calc-panel { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); border: 1px solid #e0e8e2; border-radius: 18px; background: #fff; }
 .calculator-modal .pl-calc-inputs { min-width: 0; padding: clamp(20px, 2.5vw, 36px); display: flex; flex-direction: column; }
 .calculator-modal .pl-calc-inputs h2 { margin: 0 0 28px; font-size: clamp(23px, 2.25vw, 32px); line-height: 1.22; }
@@ -46,9 +43,6 @@
   .calculator-modal .pl-calc-fields { gap: 30px; }
 }
 @media (max-width: 500px) {
-  .calculator-modal .pl-calc-tabs { gap: 8px; margin-bottom: 16px; }
-  .calculator-modal .pl-calc-tabs button { font-size: 13px; padding: 10px 11px; gap: 6px; }
-  .calculator-modal .pl-calc-tabs svg { width: 16px; height: 16px; }
   .calculator-modal .pl-calc-inputs, .calculator-modal .pl-calc-summary { padding: 16px; }
   .calculator-modal .pl-calc-label-group label { font-size: 14px; }
   .calculator-modal .pl-calc-number { font-size: 15px; max-width: 46%; }
@@ -57,6 +51,5 @@
   #root .calculator-modal .pl-calc-result-heading p { font-size: 16px; }
 }
 
-.calculator-modal .pl-calc-tabs button { cursor: pointer; color: var(--pl-navy); }
 .calculator-modal .pl-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; border: 1px solid var(--pl-green); background: var(--pl-green); color: #fff; font-weight: 700; font-size: 16px; }
 .calculator-modal .pl-button:disabled { cursor: not-allowed; opacity: 1; }

@@ -10,7 +10,8 @@ const calculators = [
   { id: 'fd', mobileIcon: Coins, icon: '▤', title: 'FD', unit: 'Calculator' },
 ]
 
-function CalculatorPopup({ mode, onModeChange, onDismiss }) {
+function CalculatorPopup({ mode, onDismiss }) {
+  const selectedCalculator = calculators.find(item => item.id === mode)
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
 
@@ -36,10 +37,10 @@ function CalculatorPopup({ mode, onModeChange, onDismiss }) {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onDismiss()
       } }}>
       <div className="calculator-popup-header">
-        <h2 id="calculator-popup-title">Financial Calculators</h2>
+        <h2 id="calculator-popup-title">{selectedCalculator.title} {selectedCalculator.unit}</h2>
         <button ref={closeRef} type="button" className="calculator-popup-close" aria-label="Close calculator" onClick={onDismiss}><X size={23} aria-hidden="true" /></button>
       </div>
-      <Calculator mode={mode} onModeChange={onModeChange} />
+      <Calculator mode={mode} />
     </dialog>
   )
 }
@@ -64,7 +65,7 @@ export default function Calculators() {
           </button>
         ))}
       </div>
-      {mode && <CalculatorPopup mode={mode} onModeChange={setMode} onDismiss={() => setMode(null)} />}
+      {mode && <CalculatorPopup mode={mode} onDismiss={() => setMode(null)} />}
     </section>
   )
 }

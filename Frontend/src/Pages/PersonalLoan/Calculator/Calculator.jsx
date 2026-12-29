@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ArrowRight, Calculator as CalculatorIcon, ClipboardCheck, TrendingUp, Wallet } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import './Calculator.css'
 
 const rupees = value => '₹' + Math.round(value).toLocaleString('en-IN')
@@ -89,7 +89,7 @@ function ResultCard({ label, amount, rows, totalLabel, total, loan = true }) {
   </div>
 }
 
-export default function Calculator({ mode, onModeChange }) {
+export default function Calculator({ mode }) {
   const eligibility = mode === 'eligibility'
   const sip = mode === 'sip'
   const fd = mode === 'fd'
@@ -117,12 +117,8 @@ export default function Calculator({ mode, onModeChange }) {
   const sipValue = growth === 0 ? invested : sipAmount * Math.expm1(sipMonths * Math.log1p(growth)) / growth
   const fdValue = fdAmount * Math.pow(1 + fdRate / 400, fdYears * 4)
   const title = eligibility ? 'Estimate Your Personal Loan Eligibility' : sip ? 'Calculate Your SIP Returns' : fd ? 'Calculate Your FD Maturity Amount' : 'Calculate Your Personal Loan EMI'
-  const tabs = [{ id: 'emi', label: 'EMI Calculator', icon: CalculatorIcon }, { id: 'eligibility', label: 'Eligibility Calculator', icon: ClipboardCheck }, { id: 'sip', label: 'SIP Calculator', icon: TrendingUp }, { id: 'fd', label: 'FD Calculator', icon: Wallet }]
 
   return <section className="pl-calculator" aria-labelledby="pl-calc-heading">
-    <nav className="pl-calc-tabs" aria-label="Choose calculator">
-      {tabs.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={mode === id ? 'selected' : ''} aria-pressed={mode === id} onClick={() => onModeChange(id)}><Icon size={19} aria-hidden="true" />{label}</button>)}
-    </nav>
     <div className="pl-calc-panel">
       <div className="pl-calc-inputs">
         <h2 id="pl-calc-heading">{title}</h2>
