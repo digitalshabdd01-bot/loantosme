@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '../../config/company.js'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
@@ -78,9 +79,6 @@ function LoanCategories() {
 
 export default function HomeLoan() {
   const location = useLocation()
-  useEffect(() => {
-    document.title = 'Home Loan | Loan to SME'
-  }, [])
 
   useEffect(() => {
     if (!location.hash) return
@@ -119,7 +117,7 @@ export default function HomeLoan() {
         <section className="hl-overview" id="home-loan-overview" aria-labelledby="hl-overview-title">
           <div>
             <h2 id="hl-overview-title">Home Loan Overview</h2>
-            <p>A Home Loan helps you turn your dream home into reality with access to funds, flexible repayment options and a digital experience on Loan to SME.</p>
+            <p>A Home Loan helps you turn your dream home into reality with access to funds, flexible repayment options and a digital experience on {COMPANY_NAME}.</p>
             <ul>
               <li><Check aria-hidden="true" />Finance for buying, building or renovating a home</li>
               <li><Check aria-hidden="true" />Flexible repayment tenure to suit your needs</li>

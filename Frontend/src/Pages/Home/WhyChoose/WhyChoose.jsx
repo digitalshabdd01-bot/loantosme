@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '../../../config/company.js'
 import { Rocket, Percent, Coins, ShieldCheck } from 'lucide-react'
 import './WhyChoose.css'
 
@@ -11,7 +12,7 @@ const features = [
 export default function WhyChoose() {
   return <section className="container lh-section lh-why">
     <div className="lh-why-copy">
-      <h2>Why Choose <span className="lh-accent">Loan to SME?</span></h2>
+      <h2>Why Choose <span className="lh-accent">{COMPANY_NAME}?</span></h2>
       <p>Explore and compare financial products in one place, with a simple approach to choosing a loan.</p>
     </div>
     {features.map(({ icon: Icon, title }) => <div className="lh-feature" key={title}>

@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '../../../config/company.js'
 import { ArrowRight } from 'lucide-react'
 import eligibility from './assets/eligibility.webp'
 import compare from './assets/compare.webp'
@@ -43,7 +44,7 @@ export default function LoanProcess() {
   return (
     <section id="personal-loan-process" className="pl-process" aria-labelledby="pl-process-title">
       <h2 id="pl-process-title" className="pl-title">How Does a Personal Loan Work?</h2>
-      <p className="pl-process-intro">Whether you're salaried or self-employed, Loan to SME helps you explore and compare personal loan options based on your eligibility and credit profile.</p>
+      <p className="pl-process-intro">Whether you're salaried or self-employed, {COMPANY_NAME} helps you explore and compare personal loan options based on your eligibility and credit profile.</p>
       <ol className="pl-process-grid">
         {steps.map((step, index) => (
           <li className="pl-process-step" key={step.title}>

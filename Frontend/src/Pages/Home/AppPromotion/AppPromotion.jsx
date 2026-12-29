@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '../../../config/company.js'
 import './AppPromotion.css'
 
 const features = [
@@ -26,14 +27,14 @@ function AppleIcon() {
 export default function AppPromotion() {
   return (
     <section id="app" className="app-section container" aria-labelledby="app-title">
-      <div className="app-visual" aria-label="Loan to SME app preview">
+      <div className="app-visual" aria-label={`${COMPANY_NAME} app preview`}>
         <div className="app-orb" />
         <div className="app-phone">
           <div className="app-screen">
             <div className="app-notch" />
             <div className="phone-brand">
               <span className="phone-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 8c0-3 2-5 5-5h22c3 0 5 2 5 5v22c0 3-2 5-5 5H9c-3 0-5-2-5-5V8Z" fill="#0aaa55"/><path d="M11 29 25 9l-2 12 8-4-15 13 3-11-8 10Z" fill="#fff"/></svg></span>
-              <strong>Loan to SME</strong>
+              <strong>{COMPANY_NAME}</strong>
             </div>
             <div className="phone-menu">
               <div><span className="phone-gauge">?</span>Check Credit Score</div>
@@ -46,7 +47,7 @@ export default function AppPromotion() {
       </div>
 
       <div className="app-content">
-        <p className="app-kicker">Loan to SME App</p>
+        <p className="app-kicker">{COMPANY_NAME} App</p>
         <h2 id="app-title">Your financial companion,<br /><span>anytime, anywhere</span></h2>
         <div className="app-features">
           {features.map((feature) => <div className="app-feature" key={String(feature.label.props.children[0])}>{feature.icon}<span>{feature.label}</span></div>)}

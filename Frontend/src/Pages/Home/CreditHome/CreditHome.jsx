@@ -1,3 +1,4 @@
+import { COMPANY_NAME, brandedSvg } from '../../../config/company.js'
 import './CreditHome.css'
 import {
   ArrowRight,
@@ -9,7 +10,7 @@ import {
   Smartphone,
   UserRound,
 } from 'lucide-react'
-import appPhone from '../../../assets/images/home/app-phone.svg'
+import appPhoneTemplate from '../../../assets/images/home/app-phone.svg?raw'
 import Testimonials from '../Testimonials/Testimonials'
 
 const calculators = [
@@ -87,7 +88,7 @@ export default function CreditHome() {
       <Testimonials />
 
       <section className="app-banner container">
-        <div className="app-banner-phone"><img src={appPhone} alt="Paisabazaar app preview" /></div>
+        <div className="app-banner-phone"><img src={brandedSvg(appPhoneTemplate)} alt={`${COMPANY_NAME} app preview`} /></div>
         <div className="app-banner-copy"><h2>Get Our App</h2><p>Manage your credit, anytime.</p></div>
         <div className="app-buttons"><a href="#app"><Smartphone size={20} /> App Store</a><a href="#app"><Smartphone size={20} /> Google Play</a></div>
       </section>

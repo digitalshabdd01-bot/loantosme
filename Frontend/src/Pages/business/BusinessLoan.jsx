@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, BadgeCheck, BriefcaseBusiness, Check, ChevronRight,
@@ -150,7 +149,6 @@ function ApplyBanner() {
 }
 
 export default function BusinessLoan() {
-  useEffect(() => { document.title = 'Business Loan | Loan to SME' }, [])
   return <main className="business-loan">
     <Hero />
     <Benefits />

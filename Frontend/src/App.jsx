@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from './config/company.js'
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './Componenet/Header/Header'
@@ -11,6 +12,12 @@ import './App.css'
 
 export default function App() {
   const location = useLocation()
+
+  useEffect(() => {
+    const pageTitles = { '/personal-loan': 'Personal Loan', '/business-loan': 'Business Loan', '/home-loan': 'Home Loan', '/other-loans': 'Other Loans', '/other-loan': 'Other Loans' }
+    const title = pageTitles[location.pathname.replace(/\/$/, '')]
+    document.title = title ? `${title} | ${COMPANY_NAME}` : `${COMPANY_NAME} | Compare, Choose, Grow Your Money`
+  }, [location.pathname])
 
   useEffect(() => {
     if (location.hash) {

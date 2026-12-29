@@ -1,3 +1,4 @@
+import { COMPANY_NAME, COMPANY_SOCIALS } from '../../config/company.js'
 import './Footer.css'
 import Logo from '../Logo/Logo'
 import { Link } from 'react-router-dom'
@@ -10,13 +11,9 @@ export default function Footer() {
           <p>
             India’s personal finance marketplace for loans, credit cards, investments, and credit health.
           </p>
-          <div className="socials">
-            <a href="https://www.facebook.com/PaisaBazaarIndia" aria-label="Facebook" target="_blank" rel="noreferrer">f</a>
-            <a href="https://www.linkedin.com/company/paisabazaar/" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a>
-            <a href="https://x.com/PaisaBazaar_in" aria-label="X" target="_blank" rel="noreferrer">𝕏</a>
-            <a href="https://www.youtube.com/@Paisabazaar" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a>
-            <a href="https://www.instagram.com/paisabazaar/" aria-label="Instagram" target="_blank" rel="noreferrer">◎</a>
-          </div>
+          {COMPANY_SOCIALS.length > 0 && <div className="socials">
+            {COMPANY_SOCIALS.map(({ label, url, symbol }) => <a key={label} href={url} aria-label={label} target="_blank" rel="noreferrer">{symbol}</a>)}
+          </div>}
         </div>
         <div className="footer-group">
           <h3>Products</h3>
@@ -54,7 +51,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Paisabazaar. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved.</span>
         <div>
           <Link to="/#top">Terms of Use</Link>
           <Link to="/#top">Privacy Policy</Link>

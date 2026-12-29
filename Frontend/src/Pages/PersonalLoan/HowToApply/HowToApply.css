@@ -1,0 +1,51 @@
+.personal-loan .pl-how-apply {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(24px,3.4vw,46px) clamp(16px,2.4vw,34px);
+  background: linear-gradient(125deg,#f0f9f4 0%,#fff 48%,#f2faf5 100%);
+  border-radius: 16px;
+}
+.personal-loan .pl-how-apply::before,
+.personal-loan .pl-how-apply::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 140px;
+  border-radius: 50%;
+  background: #e5f5e9;
+  pointer-events: none;
+}
+.personal-loan .pl-how-apply::before { top: -110px; left: -85px; }
+.personal-loan .pl-how-apply::after { bottom: -95px; right: -95px; }
+.personal-loan .pl-how-apply h2 { margin: 0 0 14px; font-size: clamp(25px,2.9vw,40px); line-height: 1.18; letter-spacing: -.035em; }
+.personal-loan .pl-how-apply h2 span { color: var(--pl-green); }
+#root .personal-loan .pl-how-intro { margin: 0; font-size: 16px; line-height: 1.6; color: #344039; }
+.personal-loan .pl-how-track { position: relative; margin-top: 32px; }
+.personal-loan .pl-how-steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0; padding: 0; gap: 0; }
+.personal-loan .pl-how-steps li { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 12px; text-align: center; }
+.personal-loan .pl-how-wave { position: absolute; left: 12.5%; top: 42px; width: 75%; height: 64px; pointer-events: none; }
+.personal-loan .pl-how-icon { width: 90px; height: 90px; display: grid; place-items: center; background: #fff; border: 1px solid #e2eae4; border-radius: 20px; box-shadow: 0 3px 12px #153e2512; }
+.personal-loan .pl-how-icon svg { width: 69px; height: 69px; }
+.personal-loan .pl-how-label { display: inline-block; margin: 20px 0 12px; color: #075334; background: #e3f5e8; border-radius: 20px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
+#root .personal-loan .pl-how-steps li p { max-width: 260px; font-size: 17px; line-height: 1.5; margin: 0; }
+.personal-loan .pl-how-action { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 30px; text-align: center; }
+.personal-loan .pl-how-button { min-height: 54px; min-width: min(275px,100%); border-radius: 10px; font-size: 19px; box-shadow: 0 5px 14px #08764520; }
+.personal-loan .pl-how-action small { color: #52645a; font-size: 12px; line-height: 1.4; }
+@media (max-width: 800px) {
+  .personal-loan .pl-how-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 8px; }
+  .personal-loan .pl-how-wave { display: none; }
+  .personal-loan .pl-how-icon { width: 76px; height: 76px; border-radius: 16px; }
+  .personal-loan .pl-how-icon svg { width: 58px; height: 58px; }
+  .personal-loan .pl-how-label { margin-top: 12px; }
+  #root .personal-loan .pl-how-steps li p { font-size: 15px; }
+}
+@media (max-width: 400px) {
+  .personal-loan .pl-how-apply { padding-inline: 14px; }
+  .personal-loan .pl-how-steps li { padding-inline: 3px; }
+  .personal-loan .pl-how-label { font-size: 12px; }
+  #root .personal-loan .pl-how-intro { font-size: 14px; }
+  #root .personal-loan .pl-how-steps li p { font-size: 14px; }
+}

@@ -108,7 +108,6 @@ export default function OtherLoans() {
   }
 
   useEffect(() => {
-    document.title = 'Other Loans | Loan to SME'
     const page = pageRef.current
     if (!page || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(entries => {
