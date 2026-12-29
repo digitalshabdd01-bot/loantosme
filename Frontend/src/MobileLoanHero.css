@@ -204,3 +204,18 @@
   .home-loan .hl-hero-badges { grid-column: 1 / -1; grid-row: 2; }
   .other-loans .ol-hero-features { margin-top: 5px; }
 }
+
+/* Focus the wide Personal Loan image on the person at phone widths. */
+@media (max-width: 600px) {
+  .personal-loan .pl-hero-layout {
+    grid-template-columns: minmax(0,54%) minmax(0,46%);
+    border-radius: var(--phone-hero-radius);
+  }
+  .personal-loan .pl-hero-photo img {
+    padding: 0;
+    object-fit: cover;
+    object-position: 59% center;
+    border-radius: 16% var(--phone-hero-radius) var(--phone-hero-radius) 0 / 28% var(--phone-hero-radius) var(--phone-hero-radius) 0;
+    background: #eaf6ed;
+  }
+}
