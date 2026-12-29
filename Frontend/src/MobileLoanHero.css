@@ -1,5 +1,5 @@
 /* Shared mobile loan hero treatment, based on the homepage banner.
-   Keep the original photo aspect ratio; do not crop or stretch source images. */
+   Fill the right panel without stretching; individual focal points keep faces in frame. */
 .other-loans .ol-hero-main { display: contents; }
 
 @media (max-width: 600px) {
@@ -103,7 +103,7 @@
     color: #f2fff4;
   }
 
-  /* Each complete photograph fits its right-hand cell. No cover, zoom or mask. */
+  /* Fill the photo panel edge to edge. Preserve aspect ratio and use asset-specific focal points. */
   .personal-loan .pl-hero-photo img,
   .business-loan .bl-hero-image,
   .home-loan .hl-hero-image,
@@ -122,18 +122,26 @@
     max-height: none;
     contain: size;
     aspect-ratio: auto;
-    padding: 4px;
+    padding: 0;
     border: 0;
-    border-radius: 0 var(--phone-hero-radius) var(--phone-hero-radius) 0;
+    border-radius: 16% var(--phone-hero-radius) var(--phone-hero-radius) 0 / 28% var(--phone-hero-radius) var(--phone-hero-radius) 0;
     box-sizing: border-box;
     background: var(--phone-hero-photo-bg);
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: var(--phone-photo-position, center);
     mask-image: none;
     transform: none;
     animation: none;
   }
   .business-loan .bl-hero-image, .other-loans .ol-hero-photo > img { grid-row: 2; }
+
+  /* Focal points chosen from the original photo compositions:
+     man with phone, shop owner, couple with keys, woman with laptop. */
+  .personal-loan { --phone-photo-position: 59% center; }
+  .business-loan { --phone-photo-position: 83% center; }
+  .home-loan { --phone-photo-position: 86% center; }
+  .other-loans { --phone-photo-position: 76% center; }
+  .personal-loan .pl-hero-layout { border-radius: var(--phone-hero-radius); }
 
   .personal-loan .pl-breadcrumb,
   .business-loan .bl-breadcrumb,
@@ -203,19 +211,4 @@
   .other-loans .ol-hero-features { grid-column: 1 / -1; grid-row: 4; }
   .home-loan .hl-hero-badges { grid-column: 1 / -1; grid-row: 2; }
   .other-loans .ol-hero-features { margin-top: 5px; }
-}
-
-/* Focus the wide Personal Loan image on the person at phone widths. */
-@media (max-width: 600px) {
-  .personal-loan .pl-hero-layout {
-    grid-template-columns: minmax(0,54%) minmax(0,46%);
-    border-radius: var(--phone-hero-radius);
-  }
-  .personal-loan .pl-hero-photo img {
-    padding: 0;
-    object-fit: cover;
-    object-position: 59% center;
-    border-radius: 16% var(--phone-hero-radius) var(--phone-hero-radius) 0 / 28% var(--phone-hero-radius) var(--phone-hero-radius) 0;
-    background: #eaf6ed;
-  }
 }
