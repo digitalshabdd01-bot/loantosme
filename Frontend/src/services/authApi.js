@@ -62,4 +62,10 @@ export const logoutCustomer = () => request("/auth/logout", {
   body: JSON.stringify({}),
 });
 
+export const updateCustomerProfilePicture = (profilePicture) =>
+  request("/auth/profile-picture", {
+    method: "PATCH",
+    body: JSON.stringify({ profilePicture }),
+  });
+
 export { ApiError, API_BASE_URL };

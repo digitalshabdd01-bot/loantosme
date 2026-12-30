@@ -100,3 +100,18 @@
   .cd-main { padding: 16px 14px 0; }.cd-topbar { min-height: 64px; padding: 10px 14px; gap: 8px; }.cd-topbar-start,.cd-topbar-actions,.cd-profile-link { gap: 8px; }.cd-topbar-title { font-size: 14px; }.cd-notification { display: none; }.cd-profile-label { display: none; }.cd-profile-link { border: 0; padding: 0; }.cd-profile-link > svg { display: none; }.cd-avatar { width: 36px; height: 36px; }.cd-avatar-large { width: 56px; height: 56px; }.cd-welcome { grid-template-columns: minmax(0,1fr); }.cd-welcome-content { padding: 23px 20px; }.cd-welcome-image { min-height: 150px; }.cd-welcome-image img { object-position: center 35%; }.cd-welcome-image::after { background: linear-gradient(180deg,#d8efe0 0%,transparent 28%); }.cd-section { margin-top: 25px; }.cd-section h2 { font-size: 20px; }.cd-summary-grid,.cd-category-grid { gap: 10px; }.cd-category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.cd-category-image { height: 110px; }.cd-category-body { padding: 12px; }.cd-category-body h3 { font-size: 15px; }.customer-dashboard .cd-category-body p { font-size: 12px; }.cd-summary-card { padding: 13px; }.cd-summary-card h3 { font-size: 12px; }.cd-profile-fields { grid-template-columns: minmax(0,1fr); }.cd-profile-card,.cd-settings-card { padding: 16px; }.cd-settings-card { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 340px) { .cd-category-grid { grid-template-columns: minmax(0,1fr); }.cd-topbar-title { font-size: 12px; }.cd-section-heading { align-items: flex-start; }.cd-summary-card { padding: 10px; } }
+
+/* Customer-owned profile photo controls. */
+.cd-avatar { overflow: hidden; }
+.cd-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cd-profile-info { flex: 1; min-width: 0; }
+.cd-photo-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cd-photo-button, .cd-photo-remove { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px; padding: 9px 13px; font-size: 13px; font-weight: 600; }
+.cd-photo-button { background: #087645; color: #fff; border: 1px solid #087645; }
+.cd-photo-button:hover { background: #065f38; }
+.cd-photo-remove { background: white; border: 1px solid #e5ebec; color: #526175; }
+.cd-photo-remove:hover { background: #f5f7f9; }
+.customer-dashboard .cd-photo-help { color: #66758a; font-size: 12px; margin: 12px 0 0; }
+.customer-dashboard .cd-photo-error { color: #ae3042; font-size: 13px; margin: 10px 0 0; }
+.customer-dashboard .cd-photo-success { color: #087645; font-size: 13px; margin: 10px 0 0; }
+@media (max-width: 600px) { .cd-profile-intro { flex-wrap: wrap; }.cd-photo-actions { flex-basis: 100%; } }

@@ -42,6 +42,13 @@ const userSchema = new mongoose.Schema(
       match: /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/,
     },
 
+    // Small, private avatar; the browser converts photos to a bounded JPEG.
+    profilePicture: {
+      type: String,
+      default: null,
+      maxlength: 65559,
+    },
+
     accountStatus: {
       type: String,
       enum: ["active", "inactive"],

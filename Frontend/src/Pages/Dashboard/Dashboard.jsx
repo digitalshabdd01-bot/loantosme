@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
-  ArrowRight, Bell, Bookmark, ChevronDown, CircleHelp,
+  ArrowRight, Bell, Bookmark, Camera, ChevronDown, CircleHelp,
   ClipboardList, CreditCard, House, LayoutDashboard, LogOut, Mail,
   Menu, Phone, Settings, ShieldCheck, UserRound, Wallet, X, TrendingUp,
 } from 'lucide-react'
 import Logo from '../../Componenet/Logo/Logo'
 import { useAuth } from '../../context/useAuth'
-import { getCurrentCustomer, logoutCustomer } from '../../services/authApi'
+import { getCurrentCustomer, logoutCustomer, updateCustomerProfilePicture } from '../../services/authApi'
+import { prepareProfilePicture } from './profilePicture'
 import personalImage from '../Home/assets/personal.webp'
 import businessImage from '../Home/assets/business.webp'
 import homeImage from '../Home/assets/home.webp'
@@ -50,6 +51,11 @@ export default function Dashboard() {
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState('')
   const [sessionError, setSessionError] = useState('')
+  const [pictureBusy, setPictureBusy] = useState(false)
+  const [pictureError, setPictureError] = useState('')
+  const [pictureMessage, setPictureMessage] = useState('')
+  const fileInput = useRef(null)
+  const pictureInProgress = useRef(false)
   const logoutInProgress = useRef(false)
   const sessionGeneration = useRef(0)
 
@@ -57,16 +63,16 @@ export default function Dashboard() {
     let active = true
     let checking = false
     const verifySession = async () => {
-      if (!active || checking || logoutInProgress.current) return
+      if (!active || checking || logoutInProgress.current || pictureInProgress.current) return
       checking = true
       const generation = sessionGeneration.current
       try {
         const response = await getCurrentCustomer()
-        if (!active || logoutInProgress.current || generation !== sessionGeneration.current) return
+        if (!active || logoutInProgress.current || pictureInProgress.current || generation !== sessionGeneration.current) return
         setUser(response.user || null)
         setSessionError('')
       } catch (error) {
-        if (!active || logoutInProgress.current || generation !== sessionGeneration.current) return
+        if (!active || logoutInProgress.current || pictureInProgress.current || generation !== sessionGeneration.current) return
         if (error.status === 401) setUser(null)
         else setSessionError('Unable to recheck your session. Please check your connection.')
       } finally {
@@ -84,7 +90,7 @@ export default function Dashboard() {
   }, [setUser])
 
   const handleLogout = async () => {
-    if (logoutInProgress.current) return
+    if (logoutInProgress.current || pictureInProgress.current) return
     logoutInProgress.current = true
     sessionGeneration.current += 1
     setLoggingOut(true)
@@ -101,6 +107,34 @@ export default function Dashboard() {
     }
     setUser(null)
     navigate('/login', { replace: true })
+  }
+
+  const savePicture = async (file) => {
+    if (pictureInProgress.current || logoutInProgress.current) return
+    pictureInProgress.current = true
+    sessionGeneration.current += 1
+    setPictureBusy(true)
+    setPictureError('')
+    setPictureMessage('')
+    try {
+      const picture = file === null ? null : await prepareProfilePicture(file)
+      const response = await updateCustomerProfilePicture(picture)
+      if (!response.user) throw new Error('Photo could not be saved. Please try again.')
+      setUser(response.user)
+      setPictureMessage(file === null ? 'Profile photo removed.' : 'Profile photo updated.')
+    } catch (error) {
+      if (error.status === 401) setUser(null)
+      else setPictureError(error.message || 'Could not update photo. Please try again.')
+    } finally {
+      pictureInProgress.current = false
+      setPictureBusy(false)
+    }
+  }
+
+  const onPictureChange = event => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (file) savePicture(file)
   }
 
   const name = user?.fullName || 'Customer'
@@ -122,7 +156,7 @@ export default function Dashboard() {
         <div className="cd-sidebar-bottom">
           <div className="cd-sidebar-note"><ShieldCheck size={21} /><span>Your account is protected</span></div>
           <Link to="/" className="cd-sidebar-home"><House size={19} /> Visit website</Link>
-          <button type="button" className="cd-sidebar-logout" onClick={handleLogout} disabled={loggingOut}><LogOut size={19} /> {loggingOut ? 'Signing out…' : 'Log out'}</button>
+          <button type="button" className="cd-sidebar-logout" onClick={handleLogout} disabled={loggingOut || pictureBusy}><LogOut size={19} /> {loggingOut ? 'Signing out…' : 'Log out'}</button>
         </div>
       </aside>
       <div className="cd-workspace">
@@ -134,7 +168,7 @@ export default function Dashboard() {
           <div className="cd-topbar-actions">
             <span className="cd-notification" title="Notifications — coming soon" aria-label="Notifications coming soon"><Bell size={21} aria-hidden="true" /></span>
             <Link className="cd-profile-link" to="/dashboard#profile">
-              <span className="cd-avatar">{initials}</span>
+              <span className="cd-avatar">{user?.profilePicture ? <img src={user.profilePicture} alt="" /> : initials}</span>
               <span className="cd-profile-label"><strong>{name}</strong><small>Customer account</small></span>
               <ChevronDown size={16} aria-hidden="true" />
             </Link>
@@ -174,7 +208,18 @@ export default function Dashboard() {
           <section id="profile" className="cd-section">
             <div className="cd-section-heading"><div><h2>My Profile</h2><p>Your registered account information</p></div></div>
             <div className="cd-profile-card">
-              <div className="cd-profile-intro"><span className="cd-avatar cd-avatar-large">{initials}</span><div><h3>{name}</h3><p>Customer account</p></div></div>
+              <div className="cd-profile-intro">
+                <span className="cd-avatar cd-avatar-large">{user?.profilePicture ? <img src={user.profilePicture} alt="" /> : initials}</span>
+                <div className="cd-profile-info"><h3>{name}</h3><p>Customer account</p></div>
+                <div className="cd-photo-actions">
+                  <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPictureChange} hidden />
+                  <button type="button" className="cd-photo-button" onClick={() => fileInput.current?.click()} disabled={pictureBusy || loggingOut}><Camera size={17} />{pictureBusy ? 'Saving…' : 'Change photo'}</button>
+                  {user?.profilePicture && <button type="button" className="cd-photo-remove" disabled={pictureBusy || loggingOut} onClick={() => savePicture(null)}>Remove photo</button>}
+                </div>
+              </div>
+              <p className="cd-photo-help">JPG, PNG or WebP · Up to 5 MB · Cropped to a square</p>
+              {pictureError && <p className="cd-photo-error" role="alert">{pictureError}</p>}
+              {pictureMessage && <p className="cd-photo-success" role="status">{pictureMessage}</p>}
               <dl className="cd-profile-fields">
                 <div><UserRound size={20} /><div><dt>Full name</dt><dd>{name}</dd></div></div>
                 <div><Mail size={20} /><div><dt>Email address</dt><dd>{user?.email || 'Not available'}</dd></div></div>
@@ -184,7 +229,7 @@ export default function Dashboard() {
           </section>
           <section id="settings" className="cd-section">
             <div className="cd-section-heading"><div><h2>Account Settings</h2><p>Manage access to your account.</p></div></div>
-            <div className="cd-settings-card"><div><h3>Session and security</h3><p>Sign out securely when you finish using your account.</p></div><button className="cd-logout-button" type="button" onClick={handleLogout} disabled={loggingOut}><LogOut size={18} />{loggingOut ? 'Signing out…' : 'Log out'}</button></div>
+            <div className="cd-settings-card"><div><h3>Session and security</h3><p>Sign out securely when you finish using your account.</p></div><button className="cd-logout-button" type="button" onClick={handleLogout} disabled={loggingOut || pictureBusy}><LogOut size={18} />{loggingOut ? 'Signing out…' : 'Log out'}</button></div>
             <p className="cd-settings-note"><CircleHelp size={16} /> Password recovery is not yet available in the dashboard.</p>
           </section>
           <footer className="cd-footer">Loan to SME · Customer workspace</footer>

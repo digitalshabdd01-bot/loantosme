@@ -19,6 +19,7 @@ const {
   getPasswordResetFrontendUrl,
 } = require("../config/auth");
 const { getTokenDigest } = require("../middleware/authMiddleware");
+const { isValidProfilePicture } = require("../utils/profilePicture");
 
 // Used for nonexistent identifiers so those requests still perform a bcrypt
 // comparison and are less distinguishable by response timing.
@@ -34,6 +35,7 @@ const safeUser = (user) => ({
   mobileNumber: user.mobileNumber,
   accountStatus: user.accountStatus,
   isEmailVerified: user.isEmailVerified,
+  profilePicture: user.profilePicture || null,
 });
 
 const login = async (req, res, next) => {
@@ -161,6 +163,39 @@ const getMe = (req, res) => {
     success: true,
     user: safeUser(req.user),
   });
+};
+
+const updateProfilePicture = async (req, res, next) => {
+  try {
+    const picture = req.body?.profilePicture;
+
+    if (!req.is("application/json") ||
+        (picture !== null && !isValidProfilePicture(picture))) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a valid profile photo.",
+      });
+    }
+
+    // Never accept a customer ID or other account fields from the request.
+    const user = await User.findOneAndUpdate(
+      { _id: req.user._id, accountStatus: "active" },
+      { $set: { profilePicture: picture } },
+      { returnDocument: "after", runValidators: true }
+    );
+
+    if (!user) {
+      return res.status(401).json({ success: false, message: "Authentication required" });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: picture === null ? "Profile photo removed" : "Profile photo updated",
+      user: safeUser(user),
+    });
+  } catch (error) {
+    return next(error);
+  }
 };
 
 const logout = async (req, res, next) => {
@@ -379,4 +414,5 @@ module.exports = {
   logout,
   register,
   resetPassword,
+  updateProfilePicture,
 };

@@ -9,6 +9,7 @@ const {
   logout,
   register,
   resetPassword,
+  updateProfilePicture,
 } = require("../controllers/authController");
 const { authMiddleware } = require("../middleware/authMiddleware");
 const { getPasswordValidationError } = require("../utils/passwordPolicy");
@@ -273,6 +274,24 @@ router.post(
   resetPasswordValidation,
   validateRequest,
   resetPassword
+);
+
+const profilePictureLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many photo updates. Please try again later." },
+});
+
+// Only the authenticated customer can change or remove their own photo.
+router.patch(
+  "/profile-picture",
+  noStoreResponse,
+  validateRequestOrigin,
+  authMiddleware,
+  profilePictureLimiter,
+  updateProfilePicture
 );
 
 // Return the currently authenticated customer.
