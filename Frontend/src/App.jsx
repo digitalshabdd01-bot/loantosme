@@ -8,6 +8,9 @@ import PersonalLoan from './Pages/PersonalLoan/PersonalLoan'
 import BusinessLoan from './Pages/business/BusinessLoan'
 import HomeLoan from './Pages/HomeLoan/HomeLoan'
 import OtherLoans from './Pages/Other Loans/otherLoans'
+import Login from './Pages/Auth/Login'
+import Signup from './Pages/Auth/Signup'
+import PasswordRecoveryPending from './Pages/Auth/PasswordRecoveryPending'
 import './App.css'
 import './MobileLoanHero.css'
 
@@ -15,7 +18,7 @@ export default function App() {
   const location = useLocation()
 
   useEffect(() => {
-    const pageTitles = { '/personal-loan': 'Personal Loan', '/business-loan': 'Business Loan', '/home-loan': 'Home Loan', '/other-loans': 'Other Loans', '/other-loan': 'Other Loans' }
+    const pageTitles = { '/personal-loan': 'Personal Loan', '/business-loan': 'Business Loan', '/home-loan': 'Home Loan', '/other-loans': 'Other Loans', '/other-loan': 'Other Loans', '/login': 'Log In', '/signup': 'Sign Up', '/forgot-password': 'Password Recovery' }
     const title = pageTitles[location.pathname.replace(/\/$/, '')]
     document.title = title ? `${title} | ${COMPANY_NAME}` : `${COMPANY_NAME} | Compare, Choose, Grow Your Money`
   }, [location.pathname])
@@ -36,6 +39,9 @@ export default function App() {
       <Route path="/business-loan" element={<BusinessLoan />} />
       <Route path="/home-loan" element={<HomeLoan />} />
       <Route path="/other-loans" element={<OtherLoans />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/forgot-password" element={<PasswordRecoveryPending />} />
       <Route path="*" element={<Home />} />
       <Route path="other-loan" element={<OtherLoans/>}/>
     </Routes>

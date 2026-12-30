@@ -20,13 +20,13 @@ export default function Header() {
           <NavLink to="/business-loan" onClick={() => setMenuOpen(false)}>Business Loan</NavLink>
           <NavLink to="/home-loan" onClick={() => setMenuOpen(false)}>Home Loan</NavLink>
           <NavLink to="/other-loans" onClick={() => setMenuOpen(false)}>Other Loans</NavLink>
-          {appStyleHeader && <div className="mobile-menu-account"><Link to="/#app" onClick={() => setMenuOpen(false)}>Log In</Link><Link to="/#app" onClick={() => setMenuOpen(false)}>Sign Up</Link></div>}
+          {appStyleHeader && <div className="mobile-menu-account"><Link to="/login" onClick={() => setMenuOpen(false)}>Log In</Link><Link to="/signup" onClick={() => setMenuOpen(false)}>Sign Up</Link></div>}
         </nav>
 
         <div className="header-actions">
-          <Link className="login" to="/#app">Log In</Link>
+          <Link className="login" to="/login">Log In</Link>
           <Link className="mobile-account-link" to="/#app" aria-label="Explore account and app information"><UserRound size={23} aria-hidden="true" /></Link>
-          <Link className="signup" to="/#app">Sign Up</Link>
+          <Link className="signup" to="/signup">Sign Up</Link>
         </div>
 
         <button
