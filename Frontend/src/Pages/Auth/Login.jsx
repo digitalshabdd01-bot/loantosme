@@ -9,7 +9,7 @@ import './Auth.css'
 export default function Login() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { setUser } = useAuth()
+  const { setUser, loading } = useAuth()
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -31,13 +31,13 @@ export default function Login() {
   const handleSubmit = async event => {
     event.preventDefault()
     setServerError('')
-    if (!validate()) return
+    if (loading || submitting || !validate()) return
 
     setSubmitting(true)
     try {
       const response = await loginCustomer({ identifier: identifier.trim(), password })
       setUser(response.user || null)
-      navigate(location.state?.from || '/', { replace: true })
+      navigate(location.state?.from === '/dashboard' ? location.state.from : '/dashboard', { replace: true })
     } catch (error) {
       setServerError(error.message)
     } finally {
@@ -86,7 +86,7 @@ export default function Login() {
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '-2px 0 22px' }}><Link className="auth-inline-link" to="/forgot-password">Forgot password?</Link></div>
-          <button className="auth-submit" type="submit" disabled={submitting}>{submitting ? 'Logging in…' : <>Log in <ArrowRight size={18} aria-hidden="true" /></>}</button>
+          <button className="auth-submit" type="submit" disabled={submitting || loading}>{loading ? 'Checking session…' : submitting ? 'Logging in…' : <>Log in <ArrowRight size={18} aria-hidden="true" /></>}</button>
           <p className="auth-form-footer">New to {COMPANY_NAME}? <Link className="auth-inline-link" to="/signup">Create an account</Link></p>
         </form>
       </section>

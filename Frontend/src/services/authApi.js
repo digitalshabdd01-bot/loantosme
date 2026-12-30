@@ -55,6 +55,11 @@ export const loginCustomer = (payload) =>
     body: JSON.stringify(payload),
   });
 
-export const getCurrentCustomer = () => request("/auth/me");
+export const getCurrentCustomer = () => request("/auth/me", { cache: "no-store" });
+
+export const logoutCustomer = () => request("/auth/logout", {
+  method: "POST",
+  body: JSON.stringify({}),
+});
 
 export { ApiError, API_BASE_URL };
