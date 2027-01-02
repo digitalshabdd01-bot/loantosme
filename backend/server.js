@@ -114,10 +114,7 @@ const startServer = async () => {
       );
     });
   } catch (error) {
-    console.error(
-      "Server startup failed:",
-      error.name
-    );
+    console.error("Server startup failed:", error.name, error.message);
     process.exit(1);
   }
 };
