@@ -25,7 +25,7 @@ async function request(path, options = {}) {
     });
   } catch {
     throw new ApiError(
-      "Backend se connection nahi ho pa raha. Please try again.",
+      "Unable to connect to the server. Please try again later.",
       0
     );
   }
