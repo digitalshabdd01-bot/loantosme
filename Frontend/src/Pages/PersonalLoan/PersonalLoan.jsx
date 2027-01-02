@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import Hero from './Hero/Hero'
 import Benefits from './Benefits/Benefits'
 import Overview from './Overview/Overview'
+import InlineCalculator from './Calculator/InlineCalculator'
+import LoanGuidance from './LoanGuidance/LoanGuidance'
+import Eligibility from './Eligibility/Eligibility'
 import LoanProcess from './LoanProcess/LoanProcess'
 import HowToApply from './HowToApply/HowToApply'
 import LoanAtGlance from './LoanAtGlance/LoanAtGlance'
@@ -36,10 +39,13 @@ export default function PersonalLoan() {
       <Hero />
       <Benefits />
       <div className="container pl-content">
+        <InlineCalculator />
         <Overview />
         <LoanProcess />
+        <LoanGuidance />
         <HowToApply />
         <LoanAtGlance />
+        <Eligibility />
         <LoanByType />
         <LoanByNeed />
         <ApplyBanner />

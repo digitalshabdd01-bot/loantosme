@@ -1,71 +1,22 @@
-.personal-loan .pl-eligibility {
-  min-width: 0;
-  scroll-margin-top: 24px;
+.personal-loan .pl-eligibility { min-width: 0; scroll-margin-top: 24px; }
+.personal-loan .pl-eligibility .pl-title { color: var(--pl-navy); margin-bottom: 14px; }
+#root .personal-loan .pl-eligibility-intro { color: #425548; font-size: 16px; line-height: 1.6; margin: 0 0 20px; }
+.pl-eligibility-panel { border: 1px solid #e0eae3; border-radius: 16px; background: #fbfdfb; padding: clamp(16px,2.5vw,27px); }
+.pl-eligibility-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.pl-eligibility-list li { display: flex; align-items: flex-start; gap: 14px; background: #fff; border: 1px solid #e3ece6; border-radius: 12px; padding: clamp(15px,2vw,23px); min-width: 0; }
+.pl-eligibility-check { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 11px; background: #e8f5eb; color: var(--pl-green); }
+.pl-eligibility-list h3 { margin: 1px 0 7px; font-size: 17px; line-height: 1.3; }
+#root .pl-eligibility-list p { font-size: 14px; line-height: 1.6; margin: 0; color: #526459; overflow-wrap: anywhere; }
+.pl-eligibility-note { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 15px; background: #eef7f0; border-radius: 10px; color: #365342; }
+.pl-eligibility-note > svg { color: var(--pl-green); flex-shrink: 0; }
+#root .pl-eligibility-note p { flex: 1; font-size: 13px; line-height: 1.5; margin: 0; }
+.pl-eligibility-note a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; color: var(--pl-green); font-size: 13px; font-weight: 700; }
+.pl-eligibility-note a:hover { text-decoration: underline; }
+.pl-eligibility-note a:focus-visible { outline: 2px solid var(--pl-green); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .pl-eligibility-list { grid-template-columns: minmax(0,1fr); }
+  .pl-eligibility-note { flex-wrap: wrap; align-items: flex-start; }
+  .pl-eligibility-note p { min-width: 70%; }
+  .pl-eligibility-note a { margin-left: 31px; }
 }
-.personal-loan .pl-eligibility .pl-title {
-  color: var(--pl-navy);
-  margin-bottom: 20px;
-}
-.personal-loan .pl-eligibility-panel {
-  padding: clamp(18px, 2.5vw, 32px);
-  background: #fff;
-  border: 1px solid #dfe9e2;
-  border-radius: 14px;
-}
-#root .personal-loan .pl-eligibility-intro {
-  font-size: 17px;
-  line-height: 1.65;
-  margin: 0 0 22px;
-  color: #26382e;
-}
-.personal-loan .pl-eligibility-list {
-  display: grid;
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.personal-loan .pl-eligibility-list li {
-  display: grid;
-  grid-template-columns: 23px minmax(0, 1fr);
-  align-items: start;
-  gap: 13px;
-}
-.personal-loan .pl-eligibility-check {
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  margin-top: 3px;
-  color: #fff;
-  background: var(--pl-green);
-  border-radius: 50%;
-}
-#root .personal-loan .pl-eligibility-list p {
-  font-size: 17px;
-  line-height: 1.6;
-  margin: 0;
-  color: #26382e;
-  overflow-wrap: break-word;
-}
-.personal-loan .pl-eligibility-list strong {
-  font-weight: 600;
-  color: var(--pl-navy);
-}
-#root .personal-loan .pl-eligibility-note {
-  margin: 20px 0 0;
-  padding-top: 13px;
-  border-top: 1px solid #edf1ee;
-  font-size: 12px;
-  line-height: 1.55;
-  color: #536459;
-}
-@media (max-width: 600px) {
-  .personal-loan .pl-eligibility .pl-title { margin-bottom: 14px; }
-  .personal-loan .pl-eligibility-panel { padding: 16px; border-radius: 12px; }
-  #root .personal-loan .pl-eligibility-intro,
-  #root .personal-loan .pl-eligibility-list p { font-size: 15px; }
-  .personal-loan .pl-eligibility-list { gap: 14px; }
-  .personal-loan .pl-eligibility-list li { grid-template-columns: 20px minmax(0,1fr); gap: 10px; }
-  .personal-loan .pl-eligibility-check { width: 20px; height: 20px; }
-}
+@media (max-width: 450px) { .pl-eligibility-check { width: 38px; height: 38px; flex-basis: 38px; } .pl-eligibility-check svg { width: 20px; } .pl-eligibility-list li { gap: 11px; } }

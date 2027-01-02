@@ -1,7 +1,22 @@
-.personal-loan .pl-overview { display: grid; grid-template-columns: 43% 53%; gap: 4%; align-items: center; }
-#root .personal-loan .pl-overview p { font-size: 17px; line-height: 1.5; margin-bottom: 18px; max-width: 560px; }
-.personal-loan .pl-overview ul { padding: 0; margin: 0; display: grid; gap: 10px; list-style: none; }
-.personal-loan .pl-overview li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.personal-loan .pl-overview { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(24px,4vw,56px); align-items: center; padding: clamp(23px,3vw,38px); border: 1px solid #e0eae3; border-radius: 18px; background: #fff; scroll-margin-top: 24px; }
+.pl-overview-copy, .pl-overview-media { min-width: 0; }
+.pl-overview-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--pl-green); margin-bottom: 12px; }
+#root .personal-loan .pl-overview p { font-size: 16px; line-height: 1.65; margin: 0 0 14px; color: #425548; }
+.personal-loan .pl-overview ul { padding: 0; margin: 18px 0 20px; display: grid; gap: 10px; list-style: none; }
+.personal-loan .pl-overview li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
 .personal-loan .pl-overview li svg { color: #fff; background: var(--pl-green); padding: 3px; border-radius: 50%; width: 22px; height: 22px; flex-shrink: 0; }
-.personal-loan .pl-overview img { width: 100%; border-radius: 14px; aspect-ratio: 2 / 1; object-fit: cover; }
-@media (max-width: 760px) { .personal-loan .pl-overview { grid-template-columns: 1fr; gap: 20px; } #root .personal-loan .pl-overview p { font-size: 16px; } }
+.pl-overview-link { display: inline-flex; align-items: center; gap: 8px; color: var(--pl-green); font-size: 14px; font-weight: 700; }
+.pl-overview-link:hover { text-decoration: underline; }
+.pl-overview-link:focus-visible { outline: 2px solid var(--pl-green); outline-offset: 4px; }
+.pl-overview-media { margin: 0; overflow: hidden; background: #eff7f1; border: 1px solid #dfeae3; border-radius: 15px; }
+.personal-loan .pl-overview img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px 14px 0 0; }
+.pl-overview-media figcaption { display: flex; gap: 12px; align-items: center; padding: 18px; }
+.pl-overview-media-icon { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: #dcefe2; color: var(--pl-green); }
+.pl-overview-media figcaption strong, .pl-overview-media figcaption div > span { display: block; }
+.pl-overview-media figcaption strong { font-size: 15px; margin-bottom: 5px; }
+.pl-overview-media figcaption div > span { font-size: 12px; color: #526459; line-height: 1.5; }
+@media (max-width: 760px) {
+  .personal-loan .pl-overview { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 20px; }
+  #root .personal-loan .pl-overview p { font-size: 15px; }
+}
+@media (max-width: 450px) { .personal-loan .pl-overview { padding: 16px; } .pl-overview-media figcaption { padding: 12px; } }

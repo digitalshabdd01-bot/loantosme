@@ -1,0 +1,13 @@
+.personal-loan .pl-guidance { min-width: 0; scroll-margin-top: 24px; border: 1px solid #dcebe0; border-left: 4px solid var(--pl-green); border-radius: 16px; background: #f1f8f3; padding: clamp(20px,3vw,34px); }
+.pl-guidance-head { display: flex; gap: 13px; align-items: center; margin-bottom: 16px; }
+.pl-guidance-icon { display: grid; place-items: center; width: 53px; height: 53px; flex: 0 0 53px; border-radius: 13px; color: #fff; background: var(--pl-green); }
+.pl-guidance-kicker { display: block; color: var(--pl-green); font-size: 10px; letter-spacing: .12em; font-weight: 700; margin-bottom: 5px; }
+.pl-guidance-head h2 { font-size: clamp(23px,2.6vw,30px); margin: 0; letter-spacing: -.025em; }
+#root .pl-guidance-intro { font-size: 16px; line-height: 1.65; color: #425548; margin: 0 0 20px; }
+.pl-guidance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.pl-guidance-grid article { background: #fff; border: 1px solid #e1ebe4; padding: 19px; border-radius: 12px; min-width: 0; }
+.pl-guidance-grid svg { color: var(--pl-green); margin-bottom: 10px; }
+.pl-guidance-grid h3 { font-size: 16px; margin: 0 0 8px; line-height: 1.3; }
+#root .pl-guidance-grid p { color: #526459; line-height: 1.55; margin: 0; font-size: 14px; }
+#root .pl-guidance-note { margin: 15px 0 0; color: #607065; font-size: 12px; line-height: 1.5; }
+@media (max-width: 760px) { .pl-guidance-grid { grid-template-columns: minmax(0,1fr); } .pl-guidance-grid article { padding: 15px; } }
