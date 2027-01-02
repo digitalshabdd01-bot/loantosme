@@ -13,6 +13,7 @@ import Signup from './Pages/Auth/Signup'
 import PasswordRecoveryPending from './Pages/Auth/PasswordRecoveryPending'
 import ProtectedRoute from './auth/ProtectedRoute'
 import Dashboard from './Pages/Dashboard/Dashboard'
+import AdminPortal from './Pages/Admin/AdminPortal'
 import './App.css'
 import './MobileLoanHero.css'
 
@@ -21,7 +22,7 @@ export default function App() {
 
   useEffect(() => {
     const pageTitles = { '/personal-loan': 'Personal Loan', '/business-loan': 'Business Loan', '/home-loan': 'Home Loan', '/other-loans': 'Other Loans', '/other-loan': 'Other Loans', '/login': 'Log In', '/signup': 'Sign Up', '/forgot-password': 'Password Recovery', '/dashboard': 'Dashboard' }
-    const title = pageTitles[location.pathname.replace(/\/$/, '')]
+    const title = /^\/admin(?:\/|$)/i.test(location.pathname) ? 'Admin Panel' : pageTitles[location.pathname.replace(/\/$/, '')]
     document.title = title ? `${title} | ${COMPANY_NAME}` : `${COMPANY_NAME} | Compare, Choose, Grow Your Money`
   }, [location.pathname])
 
@@ -33,7 +34,7 @@ export default function App() {
     }
   }, [location.pathname, location.hash, location.key])
 
-  const dashboardLayout = location.pathname.replace(/\/$/, '') === '/dashboard'
+  const dashboardLayout = location.pathname.replace(/\/$/, '') === '/dashboard' || /^\/admin(?:\/|$)/i.test(location.pathname)
 
   return <>
     {!dashboardLayout && <Header />}
@@ -47,6 +48,7 @@ export default function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/forgot-password" element={<PasswordRecoveryPending />} />
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/admin/*" element={<AdminPortal />} />
       <Route path="*" element={<Home />} />
       <Route path="other-loan" element={<OtherLoans/>}/>
     </Routes>

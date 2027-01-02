@@ -12,6 +12,8 @@ const User = require("./models/user");
 dotenv.config();
 
 const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const { Admin, AdminSession, AdminAudit } = require("./models/admin");
 
 // Initialize Express
 const app = express();
@@ -68,6 +70,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
 // Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({
@@ -100,6 +103,7 @@ const startServer = async () => {
   try {
     await connectDB();
     await User.init();
+    await Promise.all([Admin.init(), AdminSession.init(), AdminAudit.init()]);
 
     app.listen(PORT, "127.0.0.1", () => {
       console.log(
