@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { registerCustomer } from '../../services/authApi'
 import { COMPANY_NAME } from '../../config/company.js'
+import TermsDialog from './TermsDialog'
 import './Auth.css'
 
 const initialForm = {
@@ -57,6 +58,8 @@ function AuthVisual() {
 
 export default function Signup() {
   const navigate = useNavigate()
+  const termsDialog = useRef(null)
+  const termsTrigger = useRef(null)
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [serverError, setServerError] = useState('')
@@ -175,11 +178,11 @@ export default function Signup() {
             <FieldError>{errors.confirmPassword}</FieldError>
           </div>
 
-          <label className={`auth-check-row${errors.termsAccepted ? ' has-error' : ''}`}>
-            <input type="checkbox" checked={form.termsAccepted} onChange={event => updateField('termsAccepted', event.target.checked)} />
-            <span>I agree to the <a href="#terms" onClick={event => event.preventDefault()}>Terms and Conditions</a>.</span>
-          </label>
-          <FieldError>{errors.termsAccepted}</FieldError>
+          <div className={`auth-check-row${errors.termsAccepted ? ' has-error' : ''}`}>
+            <input id="signup-terms" type="checkbox" checked={form.termsAccepted} onChange={event => updateField('termsAccepted', event.target.checked)} aria-describedby={errors.termsAccepted ? 'signup-terms-error' : undefined} />
+            <span><label htmlFor="signup-terms">I agree to the</label>{' '}<button ref={termsTrigger} type="button" className="auth-terms-trigger" aria-haspopup="dialog" onClick={() => termsDialog.current?.showModal()}>Terms and Conditions</button>.</span>
+          </div>
+          {errors.termsAccepted && <span id="signup-terms-error" className="auth-field-error" role="alert">{errors.termsAccepted}</span>}
 
           <button className="auth-submit" type="submit" disabled={submitting}>{submitting ? 'Creating account…' : <>Create account <ArrowRight size={18} aria-hidden="true" /></>}</button>
           <p className="auth-form-footer">Already have an account? <Link className="auth-inline-link" to="/login">Log in</Link></p>
@@ -187,5 +190,6 @@ export default function Signup() {
         </form>
       </section>
     </div>
+    <TermsDialog dialogRef={termsDialog} onClose={() => termsTrigger.current?.focus()} />
   </main>
 }
