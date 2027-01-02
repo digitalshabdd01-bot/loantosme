@@ -9,12 +9,11 @@ const getJwtAudience = () =>
 const getAuthCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
 });
 
 const getPasswordResetFrontendUrl = () =>
-  process.env.PASSWORD_RESET_FRONTEND_URL ||
   process.env.FRONTEND_URL ||
   "http://localhost:5173";
 

@@ -1,5 +1,6 @@
 // Run locally from the backend directory: node scripts/createAdmin.js
 // No public registration route and no default or committed credentials.
+const path = require("node:path");
 require("dotenv").config();
 const readline = require("node:readline/promises");
 const { Writable } = require("node:stream");

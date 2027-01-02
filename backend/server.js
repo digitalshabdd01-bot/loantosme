@@ -105,7 +105,7 @@ const startServer = async () => {
     await User.init();
     await Promise.all([Admin.init(), AdminSession.init(), AdminAudit.init()]);
 
-    app.listen(PORT, "127.0.0.1", () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(
         `Backend server running on port ${PORT}`
       );

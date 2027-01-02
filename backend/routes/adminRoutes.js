@@ -12,7 +12,7 @@ const TTL = 8 * 60 * 60 * 1000;
 const dummyHash = "$2b$12$OzMgoPYeR30b5X8G/4j1nejDRqQa6ZbtfoqUrH2Xr5F5zbz3pkuUG";
 const cookieOptions = () => ({
   httpOnly: true, secure: process.env.NODE_ENV === "production",
-  sameSite: "strict", path: "/api/admin",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "strict", path: "/api/admin",
 });
 const digest = token => crypto.createHash("sha256").update(token).digest("hex");
 const isToken = token => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
